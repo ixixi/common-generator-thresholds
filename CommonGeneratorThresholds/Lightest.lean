@@ -63,6 +63,30 @@ theorem light_spokes (h : Lightest I i m R) (hb : (leaves I).Nontrivial) :
   rw [Finset.sum_pair hji.symm,h.sum,h.weight] at hl
   linarith [h.lower j hj]
 
+/-- The singleton cut at a lightest active leaf attains the minimum. -/
+theorem lightest_cut (h : Lightest I i m R) (hb : (leaves I).Nontrivial) :
+    let U : Finset (leaves I) := {⟨i,h.active⟩}
+    let W (V : Finset (leaves I)) := ∑ a ∈ V, ∑ b ∈ Vᶜ, mass I a.val * mass I b.val
+    U.Nonempty ∧ Uᶜ.Nonempty ∧ W U = (m : ℝ)*R ∧
+      ∀ V, V.Nonempty → Vᶜ.Nonempty → W U ≤ W V := by
+  intro U W
+  let v (j : leaves I) := mass I j.val
+  have S := light_spokes h hb
+  have ht : ∑ j, v j = (m : ℝ) + R := (active_sum _ S.off).trans S.total
+  have hU : ∑ j ∈ U, v j = (m : ℝ) := by simp [U,v,h.weight]
+  have hV : ∑ j ∈ Uᶜ, v j = (R : ℝ) := by
+    have he := (Finset.sum_add_sum_compl U v).trans ht
+    rw [hU] at he
+    exact add_left_cancel he
+  have he : W U = (m : ℝ)*R := by
+    change ∑ a ∈ U, ∑ b ∈ Uᶜ, v a * v b = _
+    simp_rw [← Finset.mul_sum,← Finset.sum_mul,hU,hV]
+  obtain ⟨j,hj,hji⟩ := leaves_other hb i
+  refine ⟨Finset.singleton_nonempty _,⟨⟨j,hj⟩,?_⟩,he,?_⟩
+  · exact Finset.mem_compl.mpr (fun e => hji (congrArg Subtype.val (Finset.mem_singleton.mp e)))
+  rw [he]
+  exact product_cut_lower S.pos (fun x => S.min x x.property) ht
+
 theorem price_of_star (Z : SpectralInput) [Nonempty ι]
     {w : J → ι → Prop} (hw : Allowed I w) :
     IsGreatest ((fun p => edgePrice (onLeaves p) w + starPrice p (mass I)) ''

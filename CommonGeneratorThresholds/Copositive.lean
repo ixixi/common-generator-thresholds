@@ -43,14 +43,12 @@ theorem active_prices (Z : SpectralInput) (hp : p ∈ Z.points (Option ι)) (hb 
     exact ⟨fun ⟨i,h⟩ => ⟨i.val,i.property,h⟩,fun ⟨i,hi,h⟩ => ⟨⟨i,hi⟩,h⟩⟩
   simpa only [hi,hr,onLeaves] using he (r '' S)
 
-theorem cut_minimum [Nontrivial κ] [DecidableEq κ] {v : κ → ℝ} {u : Profile κ}
-    (hu : u ∈ Z.points κ) (hm : 0 < m) (hR : m ≤ R)
-    (hv : ∀ i, m ≤ v i) (ht : ∑ i, v i = m+R) :
-    2*(m*R) ≤ quadPrice u v := by
+/-- A lower bound for each cut, counting each crossing pair once. -/
+theorem product_cut_lower [DecidableEq κ] {v : κ → ℝ} (hm : 0 < m)
+    (hv : ∀ i, m ≤ v i) (ht : ∑ i, v i = m+R)
+    (U : Finset κ) (hU : U.Nonempty) (hV : Uᶜ.Nonempty) :
+    m*R ≤ ∑ i ∈ U, ∑ j ∈ Uᶜ, v i * v j := by
   have hn (i) := hm.le.trans (hv i)
-  apply Z.cut hu (fun i j => v i * v j) (fun i j => mul_nonneg (hn i) (hn j))
-    (fun i j => mul_comm _ _) _ (mul_nonneg hm.le (hm.le.trans hR))
-  intro U hU hV
   have hL (V : Finset κ) (h : V.Nonempty) : m ≤ ∑ i ∈ V, v i := by
     obtain ⟨k,hk⟩ := h
     exact (hv k).trans (Finset.single_le_sum (fun i _ => hn i) hk)
@@ -58,6 +56,15 @@ theorem cut_minimum [Nontrivial κ] [DecidableEq κ] {v : κ → ℝ} {u : Profi
   simp_rw [← Finset.mul_sum,← Finset.sum_mul]
   nlinarith [mul_nonneg (sub_nonneg.mpr (hL U hU)) (sub_nonneg.mpr (hL _ hV)),
     congrArg (fun t : ℝ => m*t) he]
+
+theorem cut_minimum [Nontrivial κ] [DecidableEq κ] {v : κ → ℝ} {u : Profile κ}
+    (hu : u ∈ Z.points κ) (hm : 0 < m) (hR : m ≤ R)
+    (hv : ∀ i, m ≤ v i) (ht : ∑ i, v i = m+R) :
+    2*(m*R) ≤ quadPrice u v := by
+  have hn (i) := hm.le.trans (hv i)
+  apply Z.cut hu (fun i j => v i * v j) (fun i j => mul_nonneg (hn i) (hn j))
+    (fun i j => mul_comm _ _) _ (mul_nonneg hm.le (hm.le.trans hR))
+  exact product_cut_lower hm hv ht
 
 theorem active_sum (B : Set ι) {v : ι → ℝ} (hv : ∀ i ∉ B, v i = 0) :
     ∑ i : B, v i.val = ∑ i, v i :=

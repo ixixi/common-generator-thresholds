@@ -1394,6 +1394,10 @@ open CommonGeneratorThresholds
 #print CommonGeneratorThresholds.active_prices
 #print axioms CommonGeneratorThresholds.active_prices
 
+#check CommonGeneratorThresholds.product_cut_lower
+#print CommonGeneratorThresholds.product_cut_lower
+#print axioms CommonGeneratorThresholds.product_cut_lower
+
 #check CommonGeneratorThresholds.cut_minimum
 #print CommonGeneratorThresholds.cut_minimum
 #print axioms CommonGeneratorThresholds.cut_minimum
@@ -1489,6 +1493,10 @@ open CommonGeneratorThresholds
 #check CommonGeneratorThresholds.grouped_star
 #print CommonGeneratorThresholds.grouped_star
 #print axioms CommonGeneratorThresholds.grouped_star
+
+#check CommonGeneratorThresholds.grouped_graph_lower
+#print CommonGeneratorThresholds.grouped_graph_lower
+#print axioms CommonGeneratorThresholds.grouped_graph_lower
 
 #check CommonGeneratorThresholds.grouped_lower
 #print CommonGeneratorThresholds.grouped_lower
@@ -1802,6 +1810,10 @@ open CommonGeneratorThresholds
 #print CommonGeneratorThresholds.light_spokes
 #print axioms CommonGeneratorThresholds.light_spokes
 
+#check CommonGeneratorThresholds.lightest_cut
+#print CommonGeneratorThresholds.lightest_cut
+#print axioms CommonGeneratorThresholds.lightest_cut
+
 #check CommonGeneratorThresholds.price_of_star
 #print CommonGeneratorThresholds.price_of_star
 #print axioms CommonGeneratorThresholds.price_of_star
@@ -1950,6 +1962,14 @@ open CommonGeneratorThresholds
 #print CommonGeneratorThresholds.schur_project
 #print axioms CommonGeneratorThresholds.schur_project
 
+#check CommonGeneratorThresholds.schur_off_field
+#print CommonGeneratorThresholds.schur_off_field
+#print axioms CommonGeneratorThresholds.schur_off_field
+
+#check CommonGeneratorThresholds.schur_copy_field
+#print CommonGeneratorThresholds.schur_copy_field
+#print axioms CommonGeneratorThresholds.schur_copy_field
+
 #check CommonGeneratorThresholds.schur_minor
 #print CommonGeneratorThresholds.schur_minor
 #print axioms CommonGeneratorThresholds.schur_minor
@@ -2073,6 +2093,18 @@ open CommonGeneratorThresholds
 #check CommonGeneratorThresholds.second_degree_real
 #print CommonGeneratorThresholds.second_degree_real
 #print axioms CommonGeneratorThresholds.second_degree_real
+
+#check CommonGeneratorThresholds.second_degree_third
+#print CommonGeneratorThresholds.second_degree_third
+#print axioms CommonGeneratorThresholds.second_degree_third
+
+#check CommonGeneratorThresholds.sharp_window
+#print CommonGeneratorThresholds.sharp_window
+#print axioms CommonGeneratorThresholds.sharp_window
+
+#check CommonGeneratorThresholds.sharp_power_order
+#print CommonGeneratorThresholds.sharp_power_order
+#print axioms CommonGeneratorThresholds.sharp_power_order
 
 #check CommonGeneratorThresholds.phase_integer
 #print CommonGeneratorThresholds.phase_integer

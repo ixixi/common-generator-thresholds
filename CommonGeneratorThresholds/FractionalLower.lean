@@ -47,20 +47,20 @@ theorem grouped_star {q : Profile (Option Bool)} (hq : q ∈ Z.points (Option Bo
   simp [h.weight,c,b]
   ring
 
-variable [Nonempty ι] [∀ l, DecidableEq (I l)] [∀ l, Nonempty (I l)]
-
-theorem grouped_lower (Z : SpectralInput) (h : Lightest I i m R)
+/-- Grouping gives a bound on this particular augmented graph before
+any budget restriction or maximization. The two incident counts are independent. -/
+theorem grouped_graph_lower (Z : SpectralInput) (h : Lightest I i m R)
     (hd : Triple i j k) (hj : j ∈ leaves I) (hk : k ∈ leaves I)
-    (t z f : ℕ) {s : ℝ} (hs : 0 ≤ s) (ht : Z.psi t t z + f ≤ s) :
-    Z.psi (t+mass I j) ((t:ℝ)+R-mass I j) z + f ≤ Phi I hs := by
-  have : Nontrivial ι := ⟨i,j,hd.ij⟩
-  have hw := triple_graph_allowed hd h.active hj hk t t z f
-  have hw' := triple_tau Z hd hw.1 (fun p => triple_graph_price p i j k t t z f)
+    (x y z f : ℕ) :
+    (f : ℝ) + Z.psi (x + mass I j) (y + ((R : ℝ) - mass I j)) z ≤
+      tau (starEdges (StarCount I) (tripleGraph i j k x y z f)) := by
+  have : Nonempty ι := ⟨i⟩
+  have hw := triple_graph_allowed hd h.active hj hk x y z f
   have h0 := mass_pos hj
   have h1 := mass_pos hk
   have hn := (two_spare h hd hj hk).1
-  obtain ⟨q,hq,hv⟩ := (Z.triangle (t+mass I j) ((t:ℝ)+R-mass I j) z
-    (by positivity) (by linarith [Nat.cast_nonneg (α:=ℝ) t]) (by positivity)).1
+  obtain ⟨q,hq,hv⟩ := (Z.triangle (x + mass I j) (y + ((R : ℝ) - mass I j)) z
+    (by positivity) (by linarith [Nat.cast_nonneg (α:=ℝ) y]) (by positivity)).1
   let g (v : Option ι) := v.elim none (triMap i j)
   have hg : Function.Surjective g := by
     intro b
@@ -75,11 +75,23 @@ theorem grouped_lower (Z : SpectralInput) (h : Lightest I i m R)
   rw [hl,triple_graph_price,triple_group hq (triMap i j) (by simp [triMap])
     (by simp [triMap,hd.ij.symm]) (by simp [triMap,hd.ik.symm,hd.jk.symm]),
     grouped_star hq h hd.ij] at hu
-  apply le_trans _ (star_le_phi hs hw (hw'.le.trans ht))
   rw [← hv]
   unfold pairCost at hu ⊢
   linarith only [hu]
 
+
+variable [Nonempty ι] [∀ l, DecidableEq (I l)] [∀ l, Nonempty (I l)]
+
+theorem grouped_lower (Z : SpectralInput) (h : Lightest I i m R)
+    (hd : Triple i j k) (hj : j ∈ leaves I) (hk : k ∈ leaves I)
+    (t z f : ℕ) {s : ℝ} (hs : 0 ≤ s) (ht : Z.psi t t z + f ≤ s) :
+    Z.psi (t+mass I j) ((t:ℝ)+R-mass I j) z + f ≤ Phi I hs := by
+  have : Nontrivial ι := ⟨i,j,hd.ij⟩
+  have hw := triple_graph_allowed hd h.active hj hk t t z f
+  have hw' := triple_tau Z hd hw.1 (fun p => triple_graph_price p i j k t t z f)
+  apply le_trans _ (star_le_phi hs hw (hw'.le.trans ht))
+  rw [add_comm, add_sub_assoc]
+  exact grouped_graph_lower Z h hd hj hk t t z f
 
 theorem fractional_bounds (Z : SpectralInput) (h : Lightest I i m R)
     (hd : Triple i j k) (hj : j ∈ leaves I) (hk : k ∈ leaves I) :

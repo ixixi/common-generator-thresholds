@@ -146,4 +146,41 @@ theorem second_degree_real (hn : 9 ≤ n) :
     Nat.cast_ofNat] at h
   exact (eq_div_iff (by norm_num : (2:ℝ) ≠ 0)).mpr h
 
+/-- A quadratic lower bound for the exact second transition. -/
+theorem second_degree_third {N : ℕ} (hn : 9 ≤ N) :
+    (N : ℝ)^2 / 3 ≤ (secondDegree N : ℝ) := by
+  rw [second_degree_real hn]
+  have h : (9 : ℝ) ≤ N := by exact_mod_cast hn
+  nlinarith
+
+/-- The entire closed power range lies strictly below the second transition. -/
+theorem sharp_window {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ N : ℕ in atTop, (N : ℝ)^(2-ε) < (secondDegree N : ℝ) := by
+  obtain ⟨M,hM⟩ := eventual_power 3 hε
+  filter_upwards [eventually_ge_atTop 9, eventually_ge_atTop M] with N hn hm
+  have hp : 0 < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
+  rw [Real.rpow_sub hp,Real.rpow_two]
+  exact (div_lt_div_of_pos_left (by positivity) (by norm_num) (hM N hm)).trans_le
+    (second_degree_third hn)
+
+/-- For fixed alphabets a single basis attains the costs at all real
+thresholds in the power range, including its upper endpoint. -/
+theorem sharp_power_order [∀ i, DecidableEq (I i)] [∀ i, Nonempty (I i)]
+    (HS : MatrixSpectrumInput) (hd : ∀ i, 1 < Fintype.card (I i))
+    {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ N : ℕ in atTop,
+      ∃ B : OrderedBasis (fun i => Fin N → I i), (∀ j, rank (B j) = 1) ∧
+        ∀ t : ℝ, 1 ≤ t → t ≤ (N : ℝ)^(2-ε) →
+          t < (secondDegree N : ℝ) ∧
+          prefixCost (fullFamily.{u} I N) B t = wordCost.{u} I N t ∧
+          wordCost.{u} I N t = firstFormula I N t := by
+  filter_upwards [eventually_ge_atTop 9,
+    eventually_ge_atTop (min (Fintype.card (I false)) (Fintype.card (I true)) + 2),
+    sharp_window hε] with N hn hu hw
+  cases N with
+  | zero => omega
+  | succ h =>
+    obtain ⟨B,hB,hcost⟩ := (sharp_transition.{u} HS hn hd hu).1
+    exact ⟨B,hB,fun t ht htop => ⟨htop.trans_lt hw,hcost t ht (htop.trans_lt hw)⟩⟩
+
 end CommonGeneratorThresholds

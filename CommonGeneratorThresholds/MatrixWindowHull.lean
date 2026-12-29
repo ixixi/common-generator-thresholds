@@ -31,6 +31,40 @@ theorem schur_project (X : (∀ i, Fin n → I i) → K) (φ : K →ₗ[ℚ] ℚ
   rw [mul_comm,← Algebra.smul_def,map_smul,smul_eq_mul,mul_comm]
   congr!
 
+/-- Every cross-label entry vanishes over the input field itself. -/
+theorem schur_off_field {X : (∀ i, Fin n → I i) → K} (hi : Invariant X)
+    (x : ∀ i, SchurLeg f b i) (h : (x false).1 ≠ (x true).1) :
+    localMap X (schurCast D K) x = 0 := by
+  apply (Module.forall_dual_apply_eq_zero_iff ℚ _).mp
+  intro ψ
+  rw [schur_project]
+  exact schur_off D (fun σ y => congrArg ψ (hi σ y)) x h
+
+/-- On every equal-label copy pair the same scalar appears on the
+whole diagonal, even if a chosen rational projection kills it. -/
+theorem schur_copy_field {X : (∀ i, Fin n → I i) → K} (hi : Invariant X)
+    (c : SchurCell b) (r : Fin (f c.1)) :
+    let Z := localMap X (schurCast D K)
+    let g : ∀ i, Fin (f c.1) → SchurLeg f b i := fun i j => ⟨c.1,c.2 i,j⟩
+    pull Z g = Z (schurPlace c (fun _ => r)) • equalityMatrix K (Fin (f c.1)) := by
+  intro Z g
+  let a := Z (schurPlace c (fun _ => r))
+  funext j
+  change Z (schurPlace c j) = a * _
+  apply sub_eq_zero.mp
+  apply (Module.forall_dual_apply_eq_zero_iff ℚ _).mp
+  intro ψ
+  obtain ⟨v,hv⟩ := schur_diagonal D
+    (X := ψ ∘ X) (fun σ x => congrArg ψ (hi σ x)) c
+  rw [map_sub]
+  have hj := hv j
+  have hr := hv (fun _ => r)
+  rw [← schur_project] at hj hr
+  change ψ (Z (schurPlace c j)) = _ at hj
+  change ψ a = _ at hr
+  by_cases h : j false = j true <;> simp [h] at hj hr <;>
+    simp [equalityMatrix,h,hj,hr]
+
 /-- A nonzero scalar copy gives a full identity minor over the input field. -/
 theorem schur_minor {X : (∀ i, Fin n → I i) → K} (hi : Invariant X)
     (c : SchurCell b) (r : Fin (f c.1)) (φ : K →ₗ[ℚ] ℚ)
@@ -42,22 +76,8 @@ theorem schur_minor {X : (∀ i, Fin n → I i) → K} (hi : Invariant X)
   have ha : a ≠ 0 := by
     rw [← schur_project] at hn
     exact fun h => hn ((congrArg φ h).trans (map_zero φ))
-  have he : pull Z g = a • equalityMatrix K (Fin (f c.1)) := by
-    funext j
-    change Z (schurPlace c j) = a * _
-    apply sub_eq_zero.mp
-    apply (Module.forall_dual_apply_eq_zero_iff ℚ _).mp
-    intro ψ
-    obtain ⟨v,hv⟩ := schur_diagonal D
-      (X := ψ ∘ X) (fun σ x => congrArg ψ (hi σ x)) c
-    rw [map_sub]
-    have hj := hv j
-    have hr := hv (fun _ => r)
-    rw [← schur_project] at hj hr
-    change ψ (Z (schurPlace c j)) = _ at hj
-    change ψ a = _ at hr
-    by_cases h : j false = j true <;> simp [h] at hj hr <;>
-      simp [equalityMatrix,h,hj,hr]
+  have he : pull Z g = a • equalityMatrix K (Fin (f c.1)) :=
+    schur_copy_field D hi c r
   have hr := (rank_smul (pull Z g) a⁻¹).trans ((rank_pull _ _).trans (localMap_rank _ _))
   rw [he,inv_smul_smul₀ ha,(matrix_rank _).1] at hr
   have hi' : asMatrix (equalityMatrix K (Fin (f c.1))) =
@@ -95,7 +115,10 @@ theorem schur_expansion {X : (∀ i, Fin n → I i) → K} (hi : Invariant X)
           simp [hv j,ha,schur_evaluate,equalityMatrix,hj]
       intro d hd
       simp [schur_evaluate,Ne.symm hd]
-    rw [show Y x = 0 from schur_off D hi' x h]
+    have hoff : Y x = 0 := by
+      change schurRead D (φ ∘ X) x = 0
+      rw [← schur_project,schur_off_field D hi x h,map_zero]
+    rw [hoff]
     exact (Finset.sum_eq_zero fun c _ => by simp [schur_different ℚ c x h]).symm
   let W := applyLinear (fun i => (D.coord i).symm.toLinearMap)
   have hw : W Y = φ ∘ X := schur_expand D.coord _

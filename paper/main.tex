@@ -50,10 +50,11 @@
 How many rational rank-one tensors suffice to span all invariant arrays
 of asymptotic rank at most $N^s$? We consider simultaneous permutations
 of $N$ word positions. One generating set must work over every
-characteristic-zero field. For fixed alphabets and fixed $s\ge0$,
-we characterize a basis of the sublevel span by finitely many hypergraph
-exponent inequalities, including equality. We compare the minimum cost
-with ordinary ranks at width $N$.
+characteristic-zero field. Fix the alphabets and $s\ge0$.
+For all sufficiently large $N$, finitely many hypergraph exponent
+inequalities, including equality, characterize a basis of the
+sublevel span. We compare the minimum cost with ordinary ranks
+at width $N$.
 At every integer $s$ a single rectangular matrix multiplication exponent
 determines the cost exponent if at least two alphabets have more than
 one letter. With exactly two such alphabets this exponent is constant
@@ -966,11 +967,14 @@ $f_\lambda$ after undoing the coordinates.
 To see which witnesses span $W(u)$, take an admissible $X$ over $K$.
 Each projection $\varphi\circ X$ for a $\Q$-linear
 $\varphi:K\to\Q$ commutes with the rational change of coordinates
-and is invariant. Since these functionals separate points, the
-same off-block zeros and equalities of diagonal entries hold over
-$K$. If some projection has a nonzero coefficient on a witness,
-the corresponding copy pair of $X$ is a nonzero scalar identity.
-It is a minor of size $f_\lambda$ in the new coordinates, forcing
+and is invariant. For different labels every $\varphi$ kills
+each entry. For equal labels every $\varphi$ kills the off-diagonal
+entries and the differences of diagonal entries in that copy pair.
+The functionals separate points of $K$, so the copy pairs over
+$K$ are zero and scalar identities, respectively. A nonzero
+coefficient in some projection forces the corresponding scalar
+of $X$ to be nonzero. This copy pair gives an invertible
+submatrix of size $f_\lambda$ in the new coordinates, forcing
 $f_\lambda\le u$. In the other direction each indicated witness
 of degree at most $u$ belongs to $W(u)$ by Lemma~\ref{lem:hull}.
 
@@ -1024,10 +1028,13 @@ By dimension they exhaust $W(u)$. Lemma~\ref{lem:hull} also gives
 the corresponding containment of every admissible input over $K$.
 We may now use the two optimal nested covers in
 Section~\ref{sec:projection}, proving the two formulas and the
-prefix assertion up to $D_N$. Both $(N-1,1)$ and $(N-2,2)$
+prefix assertion for $1\le u<D_N$. Both $(N-1,1)$ and $(N-2,2)$
 occur on both legs, so \eqref{eq:growth} gives strict increases
 at $h$ and $D_N$. In particular there is a rational invariant
 of rank $D_N$ outside \eqref{eq:blocks}, given by a new witness.
+For $N\ge9$ we have $D_N\ge N^2/3$. For fixed $\eps>0$,
+eventually $N^\eps>3$, so $N^{2-\eps}<D_N$. Thus the same
+order works for all $1\le u\le N^{2-\eps}$.
 For binary alphabets $N<D_N$ and $m_1=m_2=h$, giving
 \eqref{eq:binary} for every $N\ge9$.
 \end{proof}
@@ -1233,6 +1240,10 @@ $[N]^\ell$. For any two slots, keeping all others fixed, we claim
  Y_{ac}-Y_{bc}=Y_{ad}-Y_{bd}
  \qquad\text{if }\{a,b\}\cap\{c,d\}=\varnothing .
 \end{equation}
+We encode a position by a binary word with a single one. Pairing
+two such words gives a word over four letters, so the matrix
+result controls the mixed difference in \eqref{eq:contrast}.
+
 Send each $e_t$ to the function $w\mapsto[w(t)=1]$ on binary words.
 The local maps preserve simultaneous permutation invariance and
 cannot increase asymptotic rank. Group the chosen slots into a
@@ -1262,8 +1273,10 @@ second entry and from $b$, then set the second to $b$ and the
 first to $a$. Keeping that pair, change each other entry to $b$
 against $a$. If it starts at $a$, first move it to a third value
 against $b$. We have reduced to a tuple with one $a$ and all
-other entries $b$. Changing the exceptional slot is possible
-by the same pair operation.
+other entries $b$. To move the exceptional entry from slot $r$
+to slot $s$, use the two-slot operation to change $(a,b)$ to
+$(b,a)$ in slots $r,s$. The temporary third value needs no
+extra slot.
 
 Finally interchange $a$ and $N$ in all slots and evaluate $C$
 at $\ell-1$ copies of $a$ and one $b\ne a$.
@@ -1610,7 +1623,8 @@ Fix a profile and put $V=\sum_i a_i\sprice_{0i}$,
 $\lambda=\sprice(\act)$. On the active vertices use the pair weights
 $a_i a_j$. Every nontrivial cut has value $v(A-v)$, where $v$
 and $A-v$ are at least $m$. Hence its value is at least $C$ by
-$(v-m)(A-v-m)\ge0$. Isolating a lightest vertex attains $C$.
+$(v-m)(A-v-m)\ge0$. Isolating a lightest vertex leaves a
+nonempty complement of mass $R$, so that cut attains $mR=C$.
 Apply the cut bound on $\act$ and scale the restricted profile by
 $\lambda$. This gives
 $\sum_{i<j}a_i a_j\sprice_{ij}\ge C\lambda$,
@@ -1670,9 +1684,9 @@ jump in $(a,c]$.
 \subsection{A family on three leaves}
 
 Assume $b\ge3$. Choose a lightest leaf $i$ and two further active
-leaves $j,k$. On pairs $ij,ik,jk$ take multiplicities $x,y,z$,
-and take $f$ copies of the triple $ijk$. There are no other edges.
-Then
+leaves $j,k$. For arbitrary nonnegative integers $x,y,z,f$,
+let $H$ have multiplicities $x,y,z$ on $ij,ik,jk$, respectively,
+and $f$ copies of the triple $ijk$, with no other edges. Then
 \begin{equation}\label{eq:tri-test}
  \tau(H)=f+\Psi(x,y,z),\qquad
  \tau(H^+)\ge f+\Psi(x+p,y+q,z),
@@ -1683,6 +1697,8 @@ by one, and extend a maximizing profile by a retraction. For the
 inequality group the vertices into $\{0,i\}$, $\{j\}$, and all
 remaining leaves. The spoke to $i$ becomes a singleton, the other
 spokes add $p$ and $q$, and each triple still meets all three parts.
+Pulling back a maximizing triangle profile gives the bound for this
+particular $H^+$ before taking any maximum over graphs.
 
 When $b=3$, every permitted graph is of this kind up to permuting
 the leaves, now without requiring $i$ to be lightest. Relabel so that
