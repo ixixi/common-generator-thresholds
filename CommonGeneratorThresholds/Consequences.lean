@@ -59,6 +59,19 @@ theorem hull_intersection (A : Family.{u} I) (t : ℝ) :
   exact le_antisymm (le_sInf fun S hs => (least_hull A t S).mp hs)
     (sInf_le ((least_hull A t _).mpr le_rfl))
 
+/-- The rational inclusion in the word model, for every threshold. -/
+theorem rational_word_mem {n : ℕ} {t : ℝ} {X : (∀ i, Fin n → I i) → ℚ}
+    (hi : Invariant X) (ht : asymptoticRank X ≤ t) :
+    X ∈ hull (fullFamily.{u} I n) t :=
+  of_lift ht (fun K _ _ σ y => congrArg (algebraMap ℚ K) (hi σ y))
+
+/-- The same inclusion within a single content block. -/
+theorem rational_block_mem [∀ i, DecidableEq (I i)] {n : ℕ} {t : ℝ}
+    {p : ∀ i, Sym (I i) n} {X : (∀ i, Content (p i)) → ℚ}
+    (hi : contentInvariant p X) (ht : asymptoticRank X ≤ t) :
+    X ∈ hull (blockFamily.{u} p) t :=
+  of_lift ht (fun K _ _ σ y => congrArg (algebraMap ℚ K) (hi σ y))
+
 theorem half_budget (t A n : ℕ) :
     (t+A) * (n / (2*(t+A+1))) ≤ n/2 := by
   apply (Nat.le_div_iff_mul_le (by decide : 0 < 2)).mpr

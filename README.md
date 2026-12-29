@@ -2,7 +2,7 @@
 
 [Preprint](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean entry point](CommonGeneratorThresholds.lean)
 
-For each word length and rank threshold we minimize the size of a common rational rank-one generating set. It must cover all admissible invariant inputs after extension to every field of characteristic zero. The paper identifies the sublevel span at fixed polynomial thresholds, compares the cost with ordinary ranks of augmented hypergraph tensors and gives an exact first transition for two legs. It also constructs one pure basis whose prefix cost is less than four times optimal at every threshold.
+For each word length and rank threshold we minimize the size of a common rational rank-one generating set. It must cover all admissible invariant inputs after extension to every field of characteristic zero. The paper identifies the sublevel span at fixed polynomial thresholds, compares the cost with ordinary ranks of augmented hypergraph tensors and gives an exact first transition for two legs. The upper cutoff in the first-transition theorem is sufficient, with no claim of sharpness. A separate construction gives one pure basis whose shortest covering prefix has length less than four times optimal at every threshold.
 
 ## Reproduction
 
@@ -23,7 +23,7 @@ Each short name below has prefix `CommonGeneratorThresholds.` in Lean. The files
 
 | Paper | Lean sources | Main declarations |
 | --- | --- | --- |
-| Definition 1.1 and Lemmas 2.1–2.2 | Slices, Hull, Consequences | `commonCost_eq_rank`, `cost_embedding`, `universalSpan`, `hull_le`, `least_hull`, `hull_intersection`, `price_spec` |
+| Definition 1.1 and Lemmas 2.1–2.2 | Slices, Hull, Consequences | `commonCost_eq_rank`, `cost_embedding`, `universalSpan`, `hull_le`, `least_hull`, `hull_intersection`, `of_lift`, `rational_word_mem`, `rational_block_mem`, `price_spec` |
 | Lemma 3.1 | Width, Cutoff, Consequences | `width_mono`, `width_mul`, `width_rate`, `width_rank_rate`, `graph_bounds` |
 | Lemma 3.2 | OneDigit | `oneDigit_restriction`, `oneDigit_padded`, `oneDigit_bounds` |
 | Theorem 3.3 | Cutoff, Span, Hull | `eventually_ready`, `block_span_eq`, `polynomial_span_eq`, `polynomial_hull`, `polynomial_cost` |
@@ -35,6 +35,8 @@ Each short name below has prefix `CommonGeneratorThresholds.` in Lean. The files
 | Corollary 6.1 and equation (5) | Rectangular, Jump | `rectangular_rank`, `rectangular_rate`, `omega_fixed`, `phi_two`, `phi_trivial`, `binary_exponent` |
 | Equation (6) and its numerical application | Application | `RectangularInput`, `rectangular_substitution`, `binary_curve`, `binary_values`, `binary_saving` |
 | Theorem 1.4 and Proposition 7.1 | Order, Relative, Compare | `initial_optimal`, `ordered_competitive`, `cutIndex_growth`, `competitive_words`, `competitive_blocks`, `simultaneous_rate` |
+
+In Section 3.3 extraction uses a fixed content block, a frequent reference tuple and a support of feasible requests. The lower comparison in Section 4.2 uses the closed asymptotic rank bound directly, so its reference need not coincide with the one used in the sublevel basis.
 
 The length hypotheses collected in `Ready` are proved eventually in `eventually_ready` using the fixed incidence expansion and extraction theorems. Both the alphabet sizes and the real exponent are fixed before that cutoff. The assertions about rates are expressed with an arbitrary positive error in the exponent.
 

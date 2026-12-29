@@ -1358,6 +1358,14 @@ open CommonGeneratorThresholds
 #print CommonGeneratorThresholds.hull_intersection
 #print axioms CommonGeneratorThresholds.hull_intersection
 
+#check CommonGeneratorThresholds.rational_word_mem
+#print CommonGeneratorThresholds.rational_word_mem
+#print axioms CommonGeneratorThresholds.rational_word_mem
+
+#check CommonGeneratorThresholds.rational_block_mem
+#print CommonGeneratorThresholds.rational_block_mem
+#print axioms CommonGeneratorThresholds.rational_block_mem
+
 #check CommonGeneratorThresholds.half_budget
 #print CommonGeneratorThresholds.half_budget
 #print axioms CommonGeneratorThresholds.half_budget
