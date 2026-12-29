@@ -1,8 +1,12 @@
-# Rank Thresholds for Common Generators of Permutation-Invariant Tensors
+# Integer and Fractional Rank Thresholds for Common Generators of Permutation-Invariant Tensors
 
 [Preprint](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean entry point](CommonGeneratorThresholds.lean)
 
-For each word length and rank threshold we minimize the size of a common rational rank-one generating set. It must cover all admissible invariant inputs after extension to every field of characteristic zero. The paper identifies the sublevel span at fixed polynomial thresholds, compares the cost with ordinary ranks of augmented hypergraph tensors and gives an exact first transition for two legs. The upper cutoff in the first-transition theorem is sufficient, with no claim of sharpness. A separate construction gives one pure basis whose shortest covering prefix has length less than four times optimal at every threshold.
+A single set of rational pure tensors must span every invariant input of bounded asymptotic rank, after extending scalars to any characteristic-zero field. For fixed alphabets and fixed real exponent $s\ge0$, we compare the minimum size at threshold $N^s$ with ordinary ranks of augmented hypergraph tensors. We characterize the sublevel span even at equality. The exponent inequalities in this description can themselves be hard to evaluate.
+
+At integers the cost exponent reduces to one rectangular matrix multiplication exponent. With two active alphabets it is constant between integers. With at least three, each sufficiently late open unit interval $(n,n+1)$ contains $\Omega(\sqrt n)$ jumps. For three binary alphabets the first noninteger jump is at $9/2$. All of these statements concern the function of $s$ obtained by first sending the word length $N$ to infinity.
+
+For matrices the finite cost is the rational rank of a direct sum of multiplication tensors. For two binary alphabets and $N\ge9$, subtracting $(N+1)^2$ from the cost at $N-1$ recovers the ordinary rank of rational square matrix multiplication of size $N-1$. This rank remains symbolic. For more legs the finite range below $N(N-3)/2$ has a basis criterion involving one unevaluated cubic asymptotic rank. In both word settings a single ordered pure basis reaches a factor strictly below four at every threshold.
 
 ## Reproduction
 
@@ -31,15 +35,31 @@ Each short name below has prefix `CommonGeneratorThresholds.` in Lean. The files
 | Section 4, lower bound | Private, Panel, Lower, Consequences | `private_complete`, `private_value`, `panel_injective`, `selection_injective`, `selected_joint`, `star_slices_lower`, `half_budget` |
 | Theorem 1.2 | Compare, Graphs | `lower_group`, `polynomial_cost_bounds`, `phi_spec`, `polynomial_cost_rate`, `phi_zero` |
 | Sections 5.1–5.2 | Matrix, Letters, Coordinates, Normal, Overlap, Transition, FirstSpace | `matrix_rank`, `card_extra`, `coord_injective`, `diagonal_rank`, `morph_rank`, `centered_eq`, `first_normal`, `first_space`, `first_hull` |
-| Theorem 1.3 and equation (1) | Projection, FirstSpace, FirstPrice, Boundary, Jump | `separated_cover`, `first_lower`, `first_transition`, `firstWidth_eq`, `first_window`, `strict_jump`, `trivial_price`, `binary_recovery` |
-| Corollary 6.1 and equation (5) | Rectangular, Jump | `rectangular_rank`, `rectangular_rate`, `omega_fixed`, `phi_two`, `phi_trivial`, `binary_exponent` |
-| Equation (6) and its numerical application | Application | `RectangularInput`, `rectangular_substitution`, `binary_curve`, `binary_values`, `binary_saving` |
-| Theorem 1.4 and Proposition 7.1 | Order, Relative, Compare | `initial_optimal`, `ordered_competitive`, `cutIndex_growth`, `competitive_words`, `competitive_blocks`, `simultaneous_rate` |
+| Section 5, proof for sufficiently large lengths | Projection, FirstSpace, FirstPrice, Boundary, Jump | `separated_cover`, `first_lower`, `first_transition`, `firstWidth_eq`, `first_window`, `strict_jump`, `trivial_price`, `binary_recovery` |
+| Theorem 6.1 | MatrixWindow, MatrixWindowHull, MatrixWindowJump, MatrixWindowSum | `SchurData`, `schur_minor`, `schur_hull`, `schur_price`, `schur_dimension`, `schur_growth`, `schur_growth_upper`, `schur_strict` |
+| Theorem 1.5 and equation (2) | MatrixWindowDegree, MatrixWindowSharp, MatrixWindowOrder | `MatrixSpectrumInput`, `sharp_dimension`, `sharp_hull`, `sharp_transition`, `sharp_binary_recovery` |
+| Theorem 6.2 | MatrixBoundaryShape, MatrixBoundaryDegree, MatrixBoundaryThreshold, MatrixBoundaryWidth, MatrixBoundaryCost, MatrixBoundaryRate | `MatrixDimensionInput`, `young_factor`, `fixed_tail_iff`, `matrix_layer_profile`, `below_boundary`, `above_boundary`, `matrix_coefficient_rate` |
+| Theorem 7.1 | MultiWindow through MultiWindowSpace, MultiWindowRaw | `Multi.simplex_degree`, `Multi.beta_bounds`, `Multi.two_positions`, `Multi.simplex_normal`, `Multi.basis_rank`, `Multi.basis_independent`, `Multi.window_span`, `Multi.window_hull`, `Multi.window_hull_count`, `Multi.raw_independent`, `Multi.raw_hull` |
+| Corollary 7.2 and Proposition 7.3 | MultiWindowBlock through MultiWindowBlockCount, MultiWindowFirstFinal | `Multi.block_ind`, `Multi.block_window_span`, `Multi.block_window_hull`, `Multi.block_dimension`, `Multi.pair_block_bound`, `Multi.first_block`, `Multi.first_word` |
+| Proposition 7.4 | MultiWindowProject through MultiWindowGrowth | `Multi.multi_plateau`, `Multi.kernel_bound`, `Multi.multi_jump`, `Multi.added_independent`, `Multi.multi_growth` |
+| Corollary 8.1 and equation (11) | Rectangular, Jump | `rectangular_rank`, `rectangular_rate`, `omega_fixed`, `phi_two`, `phi_trivial`, `binary_exponent` |
+| Equation (12) and its application | Application | `RectangularInput`, `rectangular_substitution`, `binary_curve`, `binary_values`, `binary_saving` |
+| Lemma 9.1 | FewLeaves, FullEdge | `few_leaves_price`, `full_edge_width`, `full_edge_compare`, `phi_full_edge`, `phi_full_edge_bounds` |
+| Theorem 1.3 and Proposition 9.2 | WeightedBridge, Lightest, Copositive, KruskalArithmetic, Kruskal, Phase | `SpectralInput`, `edge_tensor_tau`, `lightest_exists`, `star_cut_bound`, `weighted_shared`, `phi_envelope`, `strict_saving`, `phase_integer`, `phase_two` |
+| Theorem 1.4 and Propositions 10.1–10.3 | ThreeLeaves, ThreeSort, UnitStar, EarlyJump, BinaryThree, JumpArithmetic, JumpBudget, JumpCount, JumpRates, FractionalLower, SharpThree, Phase | `phi_right_continuous`, `phi_jump_between`, `early_table_cells`, `phase_binary`, `gain_choice`, `unit_shift`, `phase_bounds`, `phase_many`, `phase_sharp` |
+| Theorem 1.6, Proposition 11.1, Corollary 11.2 | Order, Relative, Compare, MultiWindowFirstFinal | `initial_optimal`, `ordered_competitive`, `cutIndex_growth`, `competitive_words`, `competitive_blocks`, `simultaneous_rate`, `Multi.single_cutIndex`, `Multi.pair_cutIndex` |
 
 In Section 3.3 extraction uses a fixed content block, a frequent reference tuple and a support of feasible requests. The lower comparison in Section 4.2 uses the closed asymptotic rank bound directly, so its reference need not coincide with the one used in the sublevel basis.
 
 The length hypotheses collected in `Ready` are proved eventually in `eventually_ready` using the fixed incidence expansion and extraction theorems. Both the alphabet sizes and the real exponent are fixed before that cutoff. The assertions about rates are expressed with an arbitrary positive error in the exponent.
 
-## Scope of the numerical application
+## Mathematical inputs
 
-The only additional mathematical input in the numerical application is equation (6), the positive-arm calculation for dyadic formats from [Vassilevska Williams, Sections 4 and 4.1](https://people.csail.mit.edu/virgi/rectangularmultopt.pdf). The [application file](CommonGeneratorThresholds/Application.lean) states it as the premise `RectangularInput` and checks its specialization to two binary alphabets. The fixed-format identification, all cost comparisons, the exact recovery of finite matrix multiplication ranks and the basis bounds are independent of this premise. The finite ranks remain symbolic.
+The verification prints both theorem types and axiom dependencies. Classical results used as hypotheses appear in the types. The package contains their applications to the stated thresholds. Their proofs in the cited papers are outside this development.
+
+- `RectangularInput` gives the strict positive-arm formula for dyadic formats from [Vassilevska Williams, Sections 4 and 4.1](https://people.csail.mit.edu/virgi/rectangularmultopt.pdf). Section 8 uses this premise alone for the binary example.
+- `SpectralInput` gives general hypergraph prices over the rationals, restriction and grouping, the copositive and pair-cut inequalities, and the full triangle formula of [Zhou, version 3](https://arxiv.org/abs/2611.38525v3). Theorem 1.3 uses the full triangle range including zero and equality, as do the jump estimates. The graph comparison, the integer extremizer, the rounding assertion with two active alphabets, and the step-function property are independent of numerical evaluation.
+- `SchurData` consists of rational equivariant changes of coordinates and Schur's lemma on simple factors. It is used for the finite direct sum. `MatrixSpectrumInput` also supplies the classical low-degree and multiplicity facts at lengths at least nine. The sharp second matrix transition and the finite multileg range use this input. Section 5 gives a separate large-length proof of the first transition without these hypotheses.
+- `MatrixDimensionInput` gives the rational decomposition together with the Frobenius and Weyl dimension formulas and elementary degree facts including one-box branching. The application proves the exact coefficient rule, with equality, for the matrix thresholds $cN^j$. A strict increase in finite cost can be proved without deciding whether the two candidate exponents differ.
+
+See Sections 6, 8 and 9.2 of the paper for the sources and their precise scope.

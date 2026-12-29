@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{16476B}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
 
-\newcommand{\PaperTitle}{Rank Thresholds for Common Generators of Permutation-Invariant Tensors}
+\newcommand{\PaperTitle}{Integer and Fractional Rank Thresholds for Common Generators of Permutation-Invariant Tensors}
 \newcommand{\VersionDate}{30 December 2026}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries \PaperTitle}
@@ -37,24 +37,32 @@
 \newcommand{\tr}{^{\mathsf T}}
 \newcommand{\cnt}{\operatorname{ct}}
 \newcommand{\Lrank}{\rank_{\Q}}
+\newcommand{\act}{I_+}
+\newcommand{\sprice}{\pi}
+\newcommand{\gain}{g}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\kap}{\kappa}
+\newcommand{\ssum}{\mathcal S}
 \begin{document}
 \maketitle
 \vspace{-1em}
 \begin{abstract}
-How many rational rank-one tensors are needed to span all invariant
-arrays at or below a given asymptotic rank threshold? We consider simultaneous
-permutations of $N$ word positions, with fixed alphabets. A single
-set of generators must work over every field of characteristic zero.
-For each fixed $s\ge0$ and all sufficiently large $N$, we give an
-explicit basis for the span of the inputs of asymptotic rank at
-most $N^s$, including those on the boundary.
-The minimum number of generators is comparable, up to constants, to
-the largest ordinary rank in a finite family of hypergraph tensors.
-An extra vertex records the contents on all legs at once.
-For matrices at large $N$, the first increase occurs at $N-1$
-when both alphabets have at least two letters. Its size is exactly a finite matrix
-multiplication rank. Finally, a single ordered pure basis achieves
-less than four times the minimum at every threshold.
+How many rational rank-one tensors suffice to span all invariant arrays
+of asymptotic rank at most $N^s$? We consider simultaneous permutations
+of $N$ word positions. One generating set must work over every
+characteristic-zero field. For fixed alphabets and fixed $s\ge0$,
+we characterize a basis of the sublevel span by finitely many hypergraph
+exponent inequalities, including equality. We compare the minimum cost
+with ordinary ranks at width $N$.
+At every integer $s$ a single rectangular matrix multiplication exponent
+determines the cost exponent if at least two alphabets have more than
+one letter. With exactly two such alphabets this exponent is constant
+between consecutive integers. With three or more, it has
+$\Omega(\sqrt n)$ jumps inside every sufficiently large interval $(n,n+1)$.
+For three binary alphabets the first nonintegral jump is at $9/2$.
+For binary matrices, subtracting $(N+1)^2$ from the cost at threshold
+$N-1$ recovers the ordinary rational rank of square matrix multiplication
+of size $N-1$ for $N\ge9$.
 \end{abstract}
 
 \section{The optimization problem and the main results}\label{sec:intro}
@@ -66,6 +74,11 @@ There are two choices to make. One is the space that must be covered.
 The other is a set of pure tensors whose span covers that space.
 Already for binary words, the second choice leads to the ordinary
 rank of square matrix multiplication.
+At polynomial thresholds a distinction appears between two and
+three legs. With two legs, rounding the threshold exponent down
+preserves the cost exponent. A third leg permits a jump halfway
+between $4$ and $5$, followed eventually by many jumps in each unit
+interval.
 
 Fix $k\ge2$ and finite alphabets $I_i$ of sizes $d_i\ge1$,
 $i\in[k]=\{1,\ldots,k\}$. For a positive integer $N$, a word $x_i$ is a function $[N]\to I_i$.
@@ -155,14 +168,80 @@ a single coefficient leg. The upper bound uses a common system
 of letter tests. For the reverse direction we reserve some positions
 to encode the contents and others to encode edge labels. One
 restriction then recovers all the required slices together.
+Using the same projections on every slice matters here because
+the generators must be chosen before the contents are known.
 
-The case $s=0$ gives $\Phi_{\dd}(0)=A$.
-For two nontrivial alphabets the answer becomes
-$\omega_{\Q}(a_1,\lfloor s\rfloor,a_2)$, the rational rank exponent
-of rectangular matrix multiplication in the indicated dimensions
-(Section~\ref{sec:rect}). We make no assertion here for a moving
-$s$, for a change of the threshold by a constant factor at a jump,
-or for positive characteristic.
+The comparison keeps information about finite ranks that may
+disappear when taking exponents.
+
+\subsection{Where the exponent changes}
+
+Call leg $i$ active if $a_i>0$. Put $\act=\{i:a_i>0\}$ and $b=|\act|$.
+We have $\Phi_{\dd}(0)=A$. If $b<2$, then $\cost(u)=L_N$ for all
+$N$ and $u\ge1$, and $\Phi_{\dd}(s)=A$ for every $s\ge0$.
+For $b\ge2$ write
+\[
+ m=\min_{i\in\act}a_i,\qquad R=A-m,\qquad C=mR .
+\]
+Let $\omega_{\Q}(a,r,c)$ denote the rational rank exponent for
+multiplying matrices of dimensions $q^a$ by $q^r$ and $q^r$ by
+$q^c$ as $q$ tends to infinity, defined in \eqref{eq:omega}.
+For $t\ge0$ put
+\begin{equation}\label{eq:envelope}
+ \kap(t)=
+ \begin{cases}
+ A & At\le C,\\
+ (C+At)^2/(4Ct) & At>C,\quad (R-m)t<C,\\
+ R+t & (R-m)t\ge C .
+ \end{cases}
+\end{equation}
+The last range is empty when $R=m$.
+
+\begin{theorem}[Integer thresholds]\label{thm:integer}
+Suppose $b\ge2$. For every integer $r\ge0$ and real $s\ge0$,
+\[
+ \Phi_{\dd}(r)=\omega_{\Q}(m,r,R)=\kap(r),\qquad
+ \kap(\lfloor s\rfloor)\le\Phi_{\dd}(s)\le\kap(s).
+\]
+For $b=2$ the lower bound is always attained. For every $b\ge2$
+and $s>0$ we have $\Phi_{\dd}(s)<A+s$.
+\end{theorem}
+
+Thus only two statistics of the alphabets enter the integer formula.
+The extremal graph has $r$ copies of the edge on all active legs.
+We prove this fact directly by grouping summands in a rank
+decomposition. To evaluate the augmented graph, we apply weighted
+graph bounds of Zhou \cite{Zhou} and the rectangular exponent formula
+of Vassilevska Williams \cite{VW}. The upper bound tests a quadratic
+inequality with a variable weight on the new vertex. The matching
+lower bound separates a lightest leg from the other active legs.
+
+On a bounded interval $\Phi_{\dd}$ is a nondecreasing right-continuous
+step function. A jump at $t>0$ means that its value there strictly
+exceeds its left limit. We first take the limit in word length at each
+fixed $s$. All estimates as $s$ increases concern the resulting function.
+We do not assume uniformity for $s=s(N)$.
+
+\begin{theorem}[Fractional thresholds]\label{thm:fractional}
+For three active binary alphabets, the first nonintegral jump of
+$\Phi_{\dd}$ is at $9/2$, from $6$ to $49/8$.
+For every $b\ge3$ and every sufficiently large integer $n$, the
+open interval $(n,n+1)$ contains $\Omega_{\dd}(\sqrt n)$ jumps, and
+\[
+  0\le s+R-\Phi_{\dd}(s)=O_{\dd}(s^{-1/2})\qquad(s\to\infty).
+\]
+When $b=3$, the deficit at $s=n+\theta$ is
+$\Theta_{\dd,\theta}(n^{-1/2})$ for every fixed $0<\theta<1$.
+The initial constant interval to the right of $n$ then has length
+$\Theta_{\dd}(n^{-1})$.
+\end{theorem}
+
+A triangle with adjustable multiplicities produces the many jumps.
+To see that the error has the stated order for three active legs,
+we remove one copy of each of the six pairs on the augmented vertex
+set. This forces a loss that persists even after maximizing over
+the admissible graphs. Sections~\ref{sec:integral}--\ref{sec:fraction}
+give the proofs and quantitative bounds.
 
 \subsection{An exact finite formula}
 
@@ -174,38 +253,50 @@ For positive integers $a,b,c$ put
 We use this ordering of the coefficient leg and the two inputs
 for matrix multiplication.
 
-\begin{theorem}[First transition]\label{thm:first}
+\begin{theorem}[First two matrix transitions]\label{thm:first}
 Suppose $k=2$ and $d_1,d_2\ge2$. Put
 \[
  h=N-1,\qquad
  m_i=d_i\binom{N+d_i-2}{d_i-1}-n_i,\qquad
- q_N=\left\lfloor\frac{N}{16(d_1+d_2)}\right\rfloor .
+ D_N=\frac{N(N-3)}{2}.
 \]
-For all sufficiently large $N$, simultaneously for all real
-$1\le u<q_N^2$,
+If $N\ge\max(9,2+\min(d_1,d_2))$, then simultaneously for all real
+$1\le u<D_N$,
 \[
  \cost(u)=
  \begin{cases}
  n_1 n_2 & 1\le u<h,\\
- n_1 n_2+\Lrank(\MM(m_1,h,m_2)) & h\le u<q_N^2.
+ n_1 n_2+\Lrank(\MM(m_1,h,m_2)) & h\le u<D_N.
  \end{cases}
 \]
-The increase at $h$ is strict. One ordered rational pure basis
+There are strict increases at both $h$ and $D_N$. One ordered rational pure basis
 attains both minima by prefixes throughout these intervals.
 For each fixed $\eps>0$ the range eventually includes every
 $1\le u\le N^{2-\eps}$. If either alphabet has size one, the cost
 is $n_1n_2$ for every $N$ and every $u\ge1$.
 \end{theorem}
 
-For two binary alphabets this says
+For two binary alphabets and $N\ge9$ this says
 \begin{equation}\label{eq:binary}
  \cost(N-1)=\cost(N)=(N+1)^2+\Lrank(\MM(N-1,N-1,N-1)).
 \end{equation}
-Thus for all sufficiently large $h$ the finite rank of size-$h$
+Thus for all $h\ge8$ the finite rank of size-$h$
 square multiplication can be recovered by subtracting $(h+2)^2$
 from $M_{h+1}(h)$. This reduction leaves the numerical value of
-the finite rank open. We use $q_N^2$ as a sufficient upper
-cutoff and make no claim of sharpness.
+the finite rank open. We give two proofs with different inputs.
+Section~\ref{sec:first} gives a direct coordinate argument up to a
+sufficient cutoff for large $N$. Section~\ref{sec:matrix-all}
+uses the representation theory of $S_N$ to obtain the sharp endpoint
+and to describe the cost at every threshold as a single tensor rank.
+
+For a fixed coefficient $c>0$ and integer $j\ge1$, changing
+$N^j$ to $cN^j$ in the matrix case selects a boundary at
+$c=1/j!$ (Theorem~\ref{thm:coefficient}). We also use the sharp
+matrix range on flattenings of tensors with more legs.
+Section~\ref{sec:multi} gives a basis below $D_N$ when
+$N\ge\max(9,2+\max_i d_i)$. One cubic asymptotic rank remains
+in the basis criterion. We prove strict increases in cost at
+$h$ and $D_N$ for $b\ge2$ in this range.
 
 \subsection{One order for all thresholds}
 
@@ -246,8 +337,11 @@ a large kernel to justify the addition of costs. For the
 corresponding direct-sum bound on matrix spaces compare
 \cite[Lemma~3.5]{BPR}. The nested unions in Section~\ref{sec:order}
 parallel the doubling argument for online bidding
-\cite[Theorem~1(a) and Lemma~3]{CKNY}. The numerical application in Section~\ref{sec:rect} uses a separate external
-result of Vassilevska Williams \cite{VW}.
+\cite[Theorem~1(a) and Lemma~3]{CKNY}. The weighted bounds
+of \cite{Zhou} give constraints for each spectral point. We use
+them to evaluate a star with a shared label and then exploit the
+integrality of the original edge multiplicities. This last step is
+essential for the location and frequency of jumps.
 
 \section{From simultaneous coverage to rational subspace rank}\label{sec:cost}
 
@@ -366,6 +460,7 @@ for asymptotic rank gives
 \[
  b^j\le v^\ell\le b^{j+1}.
 \]
+For $j=0$ the lower comparison uses the width-one tensor, of rank one.
 The same inequalities hold for $(q^{\tau(H)})^\ell$.
 The ratio in either direction is at most $b$ for every $\ell$,
 so $v=q^{\tau(H)}$. Extension of the rational field leaves
@@ -461,6 +556,9 @@ For every $m\in S$ we have
  \alpha_K(G_{H(z,m)}(q))\le\alpha_K(X)
  \quad\text{whenever }q\ge1,\quad BUq\le N.
 \]
+The extraction first treats a coordinatewise maximal element of
+the support. Every supported vector lies below such an element.
+Fixing the surplus digits gives the bound for the smaller vector.
 For the same $p,z$, the full list of feasible $E_{p,z,m}$
 with $|m|\le U$ is linearly independent over $K$ when $BU\le N$.
 \end{enumerate}
@@ -566,7 +664,6 @@ $(i,a)$ with $a\in I_i\setminus\{z_i\}$. They fit since
 $(t+A)q\le N/2$. The second kind are private to a leg.
 Figure~\ref{fig:domains} illustrates the selection.
 
-\clearpage
 \begin{figure}[htb]
 \centering
 \begin{tikzpicture}[x=0.39cm,y=0.67cm,font=\small]
@@ -623,7 +720,8 @@ To see why, first label the requests. A request
 needs at least two participants and so cannot use a private position.
 Each leg $i$ has exactly $|E(i)|$ nonreference positions in edge
 domains, all required by its $|E(i)|$ incidences. Every edge
-domain must therefore be used. The $t$ requests use the $t$
+domain must therefore be used. Even two disjoint requests sharing
+a domain would leave one domain unused. The $t$ requests use the $t$
 domains bijectively. A domain's unique request must involve all
 its vertices and match their prescribed letters. No further vertex
 can participate there. Hence the digits must agree and the types
@@ -652,10 +750,9 @@ Theorem~\ref{thm:cost}. Lemma~\ref{lem:width} applied to the
 finite maximum proves the exponent statement.
 \hfill$\square$
 
-\clearpage
 \section{The first increase for matrices}\label{sec:first}
 
-We prove Theorem~\ref{thm:first}. For two legs, tensor rank and
+We begin with a direct proof for large $N$. For two legs, tensor rank and
 asymptotic rank both equal matrix rank. Indeed a basis of the column
 space provides a decomposition with that many terms, and the column
 flattening bounds asymptotic rank from below by the same number.
@@ -664,13 +761,16 @@ measure the cost of covering that span by rank-one matrices.
 
 \subsection{Reducing the support}\label{sec:reduce}
 
-Let $N=h+1$ be sufficiently large. Choose frequent references
+Set $q_N=\lfloor N/(16(d_1+d_2))\rfloor$. In this section
+we prove the two formulas and the prefix assertion of
+Theorem~\ref{thm:first} on $1\le u<q_N^2$ for all sufficiently
+large $N=h+1$. Choose frequent references
 $z_i(p_i)$ depending only on the individual contents and occurring
 in those contents. Let $X$ be an invariant matrix of rank
 $u'<q_N^2$ over a field of characteristic zero. Its restriction
 to each block is invariant and has rank at most $u'$.
-Since $u'< N^2$, the short expansion with $D=2$ has
-length bound four. Extraction at width $q_N$ is allowed because
+Since $u'< N^2$, every multiplicity vector in the short expansion
+with $D=2$ has total size at most four. Extraction at width $q_N$ is allowed because
 $B=4(d_1+d_2)$ and $4Bq_N\le N$. Every edge joins both legs,
 so its graph with $|m|$ edges gives an identity matrix of size
 $q_N^{|m|}$. Consequently each supported $m$ satisfies
@@ -792,14 +892,532 @@ and $h$ are positive. Also $N^{2-\eps}<q_N^2$ eventually for
 every fixed $\eps>0$, since $q_N\ge N/(32(d_1+d_2))$ once
 $N\ge16(d_1+d_2)$. In particular the interval includes $h$ and $N$
 eventually. With two binary alphabets the counts simplify to
-$n_i=N+1$, $m_i=N-1$, proving \eqref{eq:binary}.
+$n_i=N+1$, $m_i=N-1$, proving \eqref{eq:binary} for large $N$.
 
 If one leg has just one word, the other leg's words of each
 content form a single orbit. Every invariant is then constant
 on each block. The indicators give both bounds at every length
-for $u\ge1$, completing the proof of Theorem~\ref{thm:first}.\hfill$\square$
+for $u\ge1$, completing the coordinate argument.\hfill$\square$
 
-\clearpage
+\section{Matrix costs at all thresholds}\label{sec:matrix-all}
+
+We now fix a length $N$ and two alphabets. For a partition
+$\lambda\vdash N$, let $f_\lambda$ be the dimension of its Specht
+module $S^\lambda$ and put $b_{i\lambda}=s_\lambda(1^{d_i})$,
+the Schur polynomial evaluated at $d_i$ ones. Write
+\[
+ \Lambda(u)=\{\lambda\vdash N:f_\lambda\le u,\
+                          b_{1\lambda}b_{2\lambda}>0\},\qquad
+ T_\lambda=\MM(b_{1\lambda},f_\lambda,b_{2\lambda})
+\]
+for the allowed labels and, on their support, the associated
+multiplication tensors.
+
+\begin{theorem}\label{thm:schur}
+For every $u\ge1$,
+\[
+ \cost(u)=\Lrank\left(\bigoplus_{\lambda\in\Lambda(u)}T_\lambda\right),
+ \qquad
+ \dim_{\Q}W(u)=\sum_{\lambda\in\Lambda(u)}b_{1\lambda}b_{2\lambda}.
+\]
+For $1\le v\le u$, put $\Delta=\Lambda(u)\setminus\Lambda(v)$.
+Then
+\begin{equation}\label{eq:growth}
+ \sum_{\lambda\in\Delta}b_{1\lambda}b_{2\lambda}
+ \le\cost(u)-\cost(v)
+ \le\sum_{\lambda\in\Delta}\Lrank(T_\lambda).
+\end{equation}
+In particular there is a strict increase precisely when $\Delta$
+is nonempty.
+\end{theorem}
+
+Here the direct sum separates the coordinates of all three legs.
+The rank of this sum is a single optimization problem.
+We use no general rank additivity assertion.
+
+\begin{proof}
+The classical input is rational Schur--Weyl duality
+\cite[Chapter~III, Sections~1--2]{Kraemer}. The word module on
+leg $i$ is the $N$th tensor power of $\Q^{d_i}$, with $S_N$
+permuting the factors. Choose rational coordinates identifying
+this module with
+\[
+ \bigoplus_{\lambda\vdash N}\Q^{b_{i\lambda}}\otimes S^\lambda.
+\]
+For the multiplicities one may extend these coordinates to
+$\mathbb C$ and use \cite[Theorem~5.22.1]{Etingof}.
+In particular $b_{i\lambda}>0$ just when the number of rows
+$\ell(\lambda)$ is at most $d_i$. The rational simple modules are
+absolutely irreducible and self-dual. Use dual models on the second
+leg.
+
+Consider one copy of $S^\lambda$ on the left and one of
+$(S^\nu)^*$ on the right. The change of coordinates intertwines
+the simultaneous word permutations with the two actions, so
+a rational invariant restricts here to an intertwiner
+$S^\nu\to S^\lambda$. Conversely if every such restriction is
+an intertwiner then the matrix is invariant. Schur's lemma gives
+zero for unequal labels and a scalar identity for equal labels.
+Thus the individual matrices
+$E_{p,r}\otimes I_{f_\lambda}$ on the $\lambda$ block, extended
+by zero elsewhere, are rational invariant witnesses of rank
+$f_\lambda$ after undoing the coordinates.
+
+To see which witnesses span $W(u)$, take an admissible $X$ over $K$.
+Each projection $\varphi\circ X$ for a $\Q$-linear
+$\varphi:K\to\Q$ commutes with the rational change of coordinates
+and is invariant. Since these functionals separate points, the
+same off-block zeros and equalities of diagonal entries hold over
+$K$. If some projection has a nonzero coefficient on a witness,
+the corresponding copy pair of $X$ is a nonzero scalar identity.
+It is a minor of size $f_\lambda$ in the new coordinates, forcing
+$f_\lambda\le u$. In the other direction each indicated witness
+of degree at most $u$ belongs to $W(u)$ by Lemma~\ref{lem:hull}.
+
+The witnesses are independent by their disjoint supports. Collect
+them as slices. The coefficient index is $(\lambda,p,r)$, and
+the only nonzero entries on that slice are ones at row
+$(\lambda,p,j)$ and column $(\lambda,r,j)$,
+$1\le j\le f_\lambda$. This proves the two equalities by
+Lemma~\ref{lem:slices}. In particular each individual
+$\Lrank(T_\lambda)$ is a lower bound for $\cost(u)$ when
+$\lambda\in\Lambda(u)$.
+
+For \eqref{eq:growth}, take a minimum cover at $u$ and kill all
+rows outside the old labels $\Lambda(v)$. The projected generators
+remain pure or zero and cover the old space, so the image of
+their span has dimension at least $\cost(v)$ by taking a basis
+among the projections. The kernel contains all newly added
+witnesses. This gives the lower bound. Adjoining separate covers
+for the new labels to an old optimal cover gives the upper bound.
+\end{proof}
+
+\subsection{Locating the second increase}\label{sec:sharp-matrix}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:first}]
+Suppose both alphabets have size at least two. We use two
+low-degree facts for $N\ge9$. The degrees $1$ and $N-1$
+have labels $(N)$ and $(N-1,1)$, respectively, together with
+their conjugates \cite[Proposition~1(ii) and preceding
+discussion]{OR}. The smallest two distinct nonlinear degrees
+are $N-1$ and $D_N=N(N-3)/2$ by Rasala's theorem as recorded
+in \cite[Lemma~3.1]{BNOT}. The two-row degree formula gives
+$f_{(N-2,2)}=\binom N2-\binom N1=D_N$
+\cite[Section~6.1]{Braun}.
+
+The conjugates have $N$ and $N-1$ rows. Since
+$\min(d_1,d_2)\le N-2$, neither can occur on both legs.
+The row multiplicity is $n_i$. By the one-box Pieri rule
+\cite[Chapter~III, Theorem~6.5]{Kraemer},
+\[
+ b_{i,(N)}+b_{i,(N-1,1)}
+ = d_i\binom{N+d_i-2}{d_i-1}.
+\]
+Thus the standard multiplicity is $m_i$, and
+Theorem~\ref{thm:schur} gives
+$\dim W(u)=n_1n_2+\one_{u\ge h}m_1m_2$ for $1\le u<D_N$.
+
+For the same range the indicators and, when $u\ge h$, the centered
+overlaps in \eqref{eq:blocks} belong to $W(u)$.
+Their independence follows from the injections and $h>0$.
+By dimension they exhaust $W(u)$. Lemma~\ref{lem:hull} also gives
+the corresponding containment of every admissible input over $K$.
+We may now use the two optimal nested covers in
+Section~\ref{sec:projection}, proving the two formulas and the
+prefix assertion up to $D_N$. Both $(N-1,1)$ and $(N-2,2)$
+occur on both legs, so \eqref{eq:growth} gives strict increases
+at $h$ and $D_N$. In particular there is a rational invariant
+of rank $D_N$ outside \eqref{eq:blocks}, given by a new witness.
+For binary alphabets $N<D_N$ and $m_1=m_2=h$, giving
+\eqref{eq:binary} for every $N\ge9$.
+\end{proof}
+
+\subsection{Changing the leading coefficient}\label{sec:coefficient}
+
+Theorem~\ref{thm:cost} fixes the threshold to be $N^s$.
+At an integral exponent, multiplying it by a constant can affect
+which degree is accessible.
+
+\begin{theorem}\label{thm:coefficient}
+Fix $d_1,d_2\ge2$, an integer $j\ge1$ and $c>0$. Set
+\[
+ r=\begin{cases}j-1 & c<1/j!,\\ j&c\ge1/j!.\end{cases}
+\]
+Then $\cost(cN^j)=N^{\omega_{\Q}(a_1,r,a_2)+o(1)}$.
+For all sufficiently large $N$, if $c<1/j!$ both the rational
+span and the cost agree with those at $N^{j-1}$. If $c\ge1/j!$
+the cost strictly exceeds $\cost(N^{j-1})$.
+\end{theorem}
+
+The last assertion concerns finite costs. The two possible
+exponents need not be distinguished to apply the theorem.
+
+\begin{proof}
+For $\lambda=(N-t,\nu)$, pad $\nu$ to $t$ rows by zeros.
+The Frobenius formula \cite[(5.17.1)]{Etingof} for a shape
+$\mu$ of size $n$, padded to $d$ rows, gives
+\[
+ f_\mu\prod_{i=1}^d l_i!=n!\prod_{i<k}(l_i-l_k),
+ \qquad l_i=\mu_i+d-i .
+\]
+Use $d=t+1$ for $\lambda$ and $d=t$ for $\nu$. The first shifted
+length in the former is $N$, cancelling $N!$, and all the remaining
+shifted lengths coincide with those for $\nu$. We obtain
+\begin{equation}\label{eq:tail}
+ t! f_\lambda=f_\nu\prod_{i=1}^t(N-t+i-\nu_i).
+\end{equation}
+Each factor lies between $(N-2t)_+$ and $N$.
+Here $1\le f_\nu\le t!$ by the hook formula
+\cite[Theorem~5.17.1]{Etingof}, with the empty shape of degree one.
+In particular $f_\lambda\le N^t$.
+
+For sufficiently large $N$ and all partitions supported on both
+legs we claim the exact test
+\begin{equation}\label{eq:layer}
+ f_\lambda\le cN^j
+ \quad\Longleftrightarrow\quad
+ t<j\quad\text{or}\quad(t=j\text{ and }f_\nu/j!\le c).
+\end{equation}
+For $t<j$ use $N^{j-1}\le cN^j$. For $t=j$, the upper bound in
+\eqref{eq:tail} includes equality at $c=f_\nu/j!$.
+The lower bound excludes every smaller $c$ eventually, since
+$(1-2j/N)^j$ tends to one and $f_\nu$ takes only finitely many
+integer values.
+
+To exclude $t\ge k'=j+1$ uniformly, keep the first row of
+length $w\ge N/d_1$ and remove bottom corner boxes until just
+$k'$ boxes remain below it. By the branching rule
+\cite[Theorem~9.2(ii)]{James}, each removal can only decrease
+the degree. Apply \eqref{eq:tail} at size $w+k'$ to the remaining
+shape. For $N\ge2d_1 k'$ this yields
+\[
+  k'! f_\lambda\ge(w-k')^{k'}
+      \ge\big(N/(2d_1)\big)^{k'}.
+\]
+This proves \eqref{eq:layer}.
+
+Every admitted label now has $t\le r$ and $f_\lambda\le N^r$.
+By the proof of Theorem~\ref{thm:schur} we have
+$W(cN^j)\subseteq W(N^r)$, hence $\cost(cN^j)\le\cost(N^r)$.
+If $r=j-1$ the reverse inclusion holds eventually by monotonicity.
+If $r=j$, the shape $(N-j,j)$ is admitted since $f_{(j)}=1$.
+Its degree exceeds $N^{j-1}$ eventually by the same lower bound
+with $k'=j$, so \eqref{eq:growth} gives strict increase.
+
+For $r=j$ we still need a lower bound of the right order.
+Put $B=2(j!+d_1+d_2)$, $q=\lfloor N/B\rfloor$, and take
+$N\ge\max(B,4j)$. For $\lambda=(N-j,j)$, we have
+$qj!\le N-2j$ and $qd_i\le N-2j$, so \eqref{eq:tail} gives
+$f_\lambda\ge q^j$. In the Weyl dimension formula
+\cite[Theorem~5.22.1]{Etingof},
+\[
+ b_{i\lambda}=\prod_{1\le p<k\le d_i}
+          \frac{\lambda_p-\lambda_k+k-p}{k-p},
+\]
+each of the $a_i$ factors with $p=1$ is at least $q$ and all
+others are at least one. Thus the single allowed block contains
+$\MM(q^{a_1},q^j,q^{a_2})$ by restriction.
+Since $N\le 2Bq$, increasing $q$ to $N$ increases its rank by at
+most a fixed factor, the rank for width $2B$, by digit grouping
+and padding. This gives the lower exponent by \eqref{eq:omega}.
+The upper exponent, and both bounds for $r=j-1$, follow from
+Theorem~\ref{thm:cost} and Corollary~\ref{cor:two} below.
+\end{proof}
+
+\section{A finite range for any number of legs}\label{sec:multi}
+
+For this section assume
+\[
+ N\ge\max(9,2+\max_i d_i),\qquad h=N-1,\qquad D_N=N(N-3)/2 .
+\]
+The matrix result restricts each leg separately. Applying it again
+to pairs of legs will leave just one possible tensor for each set
+of centered tests.
+
+Give each leg the following labels. An unmarked label specifies
+a content $p$, with factor $c_p(x)$. A marked label specifies
+$(p,a)\in\mathcal D_i$, with factor
+\[
+  g_{p,a,t}(x)=c_p(x)\big([x(t)=a]-p_a/N\big),\qquad 1\le t\le N.
+\]
+For a tuple $q$ of labels write $S(q)$ for its marked legs.
+Let $B_q$ be the sum over $t$ of the products of these factors.
+For no marks this gives $N$ times a block indicator. With one
+mark the sum vanishes.
+
+In the zero-sum space $U\subset\Q^N$ let
+$v_t=e_t-\one/N$. Its first $h$ such vectors form a basis
+and $v_N=-\sum_{t\le h}v_t$. Use the notation
+\begin{equation}\label{eq:simplex}
+ T_\ell^*=\sum_{t=1}^N v_t^{\otimes\ell},\qquad
+ \beta_N=\alpha_{\Q}(T_3^*),\qquad
+ \gamma_0=1,\quad\gamma_2=h,\quad\gamma_3=\beta_N,\quad
+ \gamma_\ell=N\quad(\ell\ge4).
+\end{equation}
+The superscript distinguishes these tensors from the multiplication
+tensors indexed by partitions.
+
+\begin{theorem}\label{thm:multi}
+We have $h\le\beta_N\le N$. For $1\le u<D_N$ the $B_q$ with
+$|S(q)|\ne1$ and $\gamma_{|S(q)|}\le u$ form a basis of $W(u)$
+and, over every characteristic-zero field, of the span of the
+admissible inputs. In particular
+\[
+ \dim_\Q W(u)=
+ \sum_{\substack{S\subseteq[k],\ |S|\ne1\\\gamma_{|S|}\le u}}
+ \prod_{i\in S}m_i\prod_{i\notin S}n_i ,
+\]
+where $m_i$ is given by the same formula as in
+Theorem~\ref{thm:first}. For $N\le u<D_N$, replacing every
+$g_{p,a,t}$ by $c_p(x)[x(t)=a]$ gives another basis with the
+same index set.
+\end{theorem}
+
+\subsection{Coordinates and their ranks}
+
+In the basis $v_1,\ldots,v_h$ the coefficient of $T_\ell^*$ at
+$(a_1,\ldots,a_\ell)$ for $\ell\ge1$ is
+\[
+ [a_1=\cdots=a_\ell]+(-1)^\ell.
+\]
+For $\ell\ge2$ flatten by separating one leg. Index the other
+side by the $h$ constant tuples to get the minor
+$I_h+(-1)^\ell\one\one\tr$. It is invertible in characteristic
+zero since a kernel vector would be constant and
+$1+(-1)^\ell h\ne0$. The rank of any flattening bounds
+asymptotic rank from below by applying that flattening to powers.
+The defining sum bounds rank by $N$, while for $\ell=2$ the
+matrix has just $h$ rows. For $\ell\ge4$ separate two legs from
+the others and take the constant tuples plus one nonconstant
+tuple on each side. The resulting $N$-square minor has every
+entry $(-1)^\ell$, plus one on the first $h$ diagonal entries.
+Subtract the last row from the others to see that it is invertible.
+This proves \eqref{eq:simplex} as a list of asymptotic ranks,
+including the asserted bounds on $\beta_N$. For the cubic case,
+extension of scalars preserves rational asymptotic rank
+\cite[Section~7]{ITR}.
+
+For an invariant $X$ with $\alpha_K(X)<D_N$, flatten one leg
+against the others, treating the tuple of their letters as one letter.
+This matrix is invariant and has rank below $D_N$. The singled-out
+leg has at most $N-2$ letters, so Section~\ref{sec:sharp-matrix}
+applies even when the product alphabet is much larger. Choose the
+singled-out leg as the second leg of \eqref{eq:blocks}. Each
+one-leg slice therefore lies in the span of the $c_p$ and
+$g_{p,a,t}$ for $t\le h$. These vectors are independent by
+Lemma~\ref{lem:coords}. Choose a left inverse on each leg.
+Projecting each leg back to its span fixes $X$, so $X$ is in the
+tensor product of these spans.
+
+In these coordinates fix the labels $q$ and read their coefficients,
+using the coordinate functionals for $c_p$ on unmarked legs and
+sending $g_{p,a,t}$ to $v_t$ on marked legs, zero on the other
+labels. This works for $t=N$ too, since the sum over $t$ vanishes.
+The resulting tensor $Y$ on the $\ell=|S(q)|$ copies of $U$
+is invariant under simultaneous permutations of the $N$ coordinates.
+Indeed, permutation of positions acts on the $g$ vectors by the same
+permutation of their position indices and preserves the content
+indicators. The procedure consists of local maps and contractions,
+so $\alpha_K(Y)\le\alpha_K(X)$. On $B_q$ it gives $T_\ell^*$,
+and on every other $B_{q'}$ it gives zero. Conversely the maps
+$v_t\mapsto g_{p,a,t}$ together with the prescribed unmarked
+factors recover $B_q$ from $T_\ell^*$. Thus the nonzero $B_q$
+are independent and have asymptotic ranks $\gamma_\ell$. For no
+marks the scalar is $N$ and the same conclusions hold.
+
+\subsection{A constraint on every pair of slots}\label{sec:contrast}
+
+Take $Y$ as above with $\ell\ge1$ in ordinary coordinates on
+$[N]^\ell$. For any two slots, keeping all others fixed, we claim
+\begin{equation}\label{eq:contrast}
+ Y_{ac}-Y_{bc}=Y_{ad}-Y_{bd}
+ \qquad\text{if }\{a,b\}\cap\{c,d\}=\varnothing .
+\end{equation}
+Send each $e_t$ to the function $w\mapsto[w(t)=1]$ on binary words.
+The local maps preserve simultaneous permutation invariance and
+cannot increase asymptotic rank. Group the chosen slots into a
+four-letter alphabet on one side of a matrix and all others on
+the opposite side, using a dummy letter there if necessary.
+Its rank is below $D_N$. Since $4\le N-2$, fixing the other
+side gives a combination of content indicators and single-position
+letter tests within each content by Section~\ref{sec:sharp-matrix}.
+
+Use words with a single one in each slot to recover the entries of
+$Y$. The four pairs in \eqref{eq:contrast} have the same joint
+content. At each position at least one of the two bits stays zero
+throughout the four pairs, by disjointness. Thus every letter test
+has zero mixed difference, proving the claim.
+
+Let $C$ denote the coordinates of $Y$ in the $v_1,\ldots,v_h$
+basis, obtained by applying $e_a\tr-e_N\tr$ in each slot.
+Changing an index $a$ to $b$ against a fixed index $c$ preserves
+$C$ whenever both $a,b$ differ from $c$. Indeed the difference
+uses \eqref{eq:contrast} with $d=N$.
+
+For $\ell\ge2$ all nonconstant tuples therefore have a common
+value $z$. Start with any two slots carrying different indices.
+We can change their entries to any prescribed distinct $a,b$.
+Move the first temporarily to one different from the current
+second entry and from $b$, then set the second to $b$ and the
+first to $a$. Keeping that pair, change each other entry to $b$
+against $a$. If it starts at $a$, first move it to a third value
+against $b$. We have reduced to a tuple with one $a$ and all
+other entries $b$. Changing the exceptional slot is possible
+by the same pair operation.
+
+Finally interchange $a$ and $N$ in all slots and evaluate $C$
+at $\ell-1$ copies of $a$ and one $b\ne a$.
+The $a$ contrasts change sign and the $b$ contrast becomes
+the $b$ contrast minus the $a$ contrast. Invariance gives
+\[
+ z=(-1)^{\ell-1}\big(z-C(a,\ldots,a)\big).
+\]
+Thus $C$ is $(-1)^\ell z$ times the coordinates of $T_\ell^*$.
+For $\ell=1$ the same interchange gives $C(b)=C(b)-C(a)$,
+so $Y=0$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:multi}]
+A nonzero component for $q$ recovers a scalar multiple of
+$T_{|S(q)|}^*$, with the empty set handled by a scalar.
+Its asymptotic rank cannot exceed $u$. Restoring the coordinates
+shows that the input lies in the span of the indicated $B_q$.
+Conversely each indicated $B_q$ is itself an invariant witness
+over $\Q$ and over $K$. The rational span assertion follows from
+Lemma~\ref{lem:hull}. Counting the choices of labels at each
+fixed $S$ gives the dimension.
+
+If $u\ge N$ within this range, all mark sets except singletons
+are allowed. To pass to uncentered tests, change one leg at a
+time. The difference is a scalar multiple of the term with that
+leg unmarked and the same content. Applying this relation in both
+directions proves equality of the spans for the lists with all
+mark sets. Centered singleton terms vanish and uncentered ones are
+multiples of the corresponding unmarked terms. Dropping them
+preserves the spans. The number of remaining terms equals the
+dimension, giving the second basis.
+\end{proof}
+
+The uncentered terms measure individual overlaps at a common
+position. The empty mark set supplies the block indicators up to
+the factor $N$. We leave $\beta_N$ unevaluated. A change of
+span alone does not measure a change in the minimum number
+of pure generators.
+
+\subsection{Fixed contents and the first increase}\label{sec:block-window}
+
+\begin{corollary}\label{cor:block-window}
+On a fixed block $p$ take precisely the labels of
+Theorem~\ref{thm:multi} whose contents equal $p$.
+The restrictions of the corresponding $B_q$ form a basis of
+the block sublevel span over each field and of its rational hull.
+The dimension formula holds with each $n_i$ replaced by one and
+each $m_i$ by the number of distinct letters present in $p_i$
+minus one.
+\end{corollary}
+\begin{proof}
+Extend by zero from the block. This preserves invariance and
+asymptotic rank and commutes with rational linear projections.
+Restrict the full expansion back to $p$. Terms belonging to other
+contents vanish, and each retained basis member extends back to
+itself. Hence its rank bound and independence on the block follow
+from those on full words. Each marked label now has just the
+present nonreference letters as choices, and an unmarked leg
+has only one choice. Counting at fixed mark set proves the formula.
+\end{proof}
+
+\begin{proposition}\label{prop:first-multi}
+For $1\le u<h$, the full cost is $L_N$ and each block costs one.
+If $b\ge2$, the full cost exceeds $L_N$ for $u\ge h$.
+On a block with at least two contents each containing at least two
+distinct letters, the cost is at least $h$ for $u\ge h$.
+Both lower bounds for $u\ge h$ hold as soon as $N\ge4$, with
+arbitrary alphabet sizes subject to the indicated conditions.
+Any other block costs one at every length and every $u\ge1$.
+\end{proposition}
+\begin{proof}
+Below $h$ in the stated range of Theorem~\ref{thm:multi},
+only terms without marks are available. On each block the nonzero
+constants have rank one, and the indicators on full words are
+independent. For the lower bounds, suppose just $h\ge3$.
+If the contents allow two marks, choose a present nonreference
+letter on each of those legs and leave the others unmarked.
+The calculation for $T_2^*$ and the local injections require
+only $h\ge3$. This witness has asymptotic rank $h$, also on
+the block by zero extension. A cover must contain at least $h$
+terms to span it. On full words the witness and all indicators
+are independent by the same coordinate projections. Two active
+alphabets permit such a choice of contents.
+If the block permits at most one mark, the position permutations
+are transitive on it since at most one word can vary.
+\end{proof}
+
+\subsection{A quantitative increase at the upper endpoint}\label{sec:endpoint}
+
+\begin{proposition}\label{prop:endpoint}
+The full cost is constant on $[N,D_N)$. For any set $\mathcal P$
+of distinct unordered pairs of active legs, and $1\le u<D_N$,
+\[
+ \cost(D_N)-\cost(u)\ \ge\
+ \sum_{\{i,j\}\in\mathcal P}
+ \left(\prod_{r\notin\{i,j\}} n_r\right)
+ \sum_{\substack{\lambda\vdash N\\ f_\lambda=D_N}}
+ b_{i\lambda} b_{j\lambda}.
+\]
+In particular the cost strictly increases at $D_N$ if $b\ge2$.
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:multi} gives constancy by Lemma~\ref{lem:hull}.
+On each leg take a rational projection onto the span of the
+indicators and centered tests. Average its conjugates under
+position permutations. This still maps into the same space and
+fixes it pointwise, since the space is invariant.
+The product $\pi$ of these local projections preserves invariance,
+fixes $W(u)$, is idempotent and sends pure tensors to pure
+tensors or zero.
+
+For every pair in $\mathcal P$ take each identity witness
+of degree $D_N$ from Theorem~\ref{thm:schur} on those two legs.
+Multiply it by one content indicator on each remaining leg.
+Call the resulting tensor $Y$. Both $Y$ and $\pi Y$ are rational
+invariants of rank at most $D_N$. Thus $Y-\pi Y$ belongs to
+$W(D_N)\cap\ker\pi$.
+
+We show that these differences are independent. Fix a chosen
+pair and contents for the remaining legs. Evaluate the remaining
+legs at word representatives and average over simultaneous
+permutations of the chosen pair. The result is an invariant
+matrix. Read one specified diagonal entry of a degree-$D_N$
+identity witness in Schur coordinates.
+
+This functional vanishes on every projected tensor $\pi Y$.
+Indeed its averaged matrix still lies in the product of the two
+local spans. Any invariant matrix in that product lies in
+\eqref{eq:blocks}. To check this, repeat the coordinate argument of
+Section~\ref{sec:contrast} with at most two marked legs.
+For exactly two, \eqref{eq:contrast} follows directly from
+permutation invariance since all ordered pairs of distinct positions
+lie in one orbit. The nonconstant coordinates and the diagonal
+are then linked by the same interchange, without any rank
+assumption. The resulting indicator and two-mark components lie
+in the old matrix span, which has zero entries at degree $D_N$.
+
+On an unprojected witness for the same pair, we obtain zero
+if the other contents disagree and otherwise recover the chosen
+matrix, so exactly one witness has reading one. For a different
+pair, at least one of the tested legs enters only through its
+content. This remains true after averaging. Invariance now implies
+dependence only on both contents, since one may permute the other
+word to any word of the same content. Thus this matrix also gives
+zero. This proves independence.
+
+The image under $\pi$ of the span of a minimum cover at $D_N$
+covers $W(u)$ by pure tensors or zeros. A basis among these images
+has at least $\cost(u)$ members. Adding the dimension lower bound
+from the kernel gives the displayed inequality. Each active pair
+supports the shape $(N-2,2)$, giving strict increase.
+\end{proof}
+
 \section{Rectangular matrix multiplication}\label{sec:rect}
 
 Take nonnegative integers $a,b,c$. Put $a$ edges between
@@ -848,9 +1466,9 @@ case over $\Q$ gives
  \log_2\alpha_{\Q}(\MM(2^a,2^b,2^c))
     =\frac{(ab+ac+bc)^2}{4abc}.
 \end{equation}
-We use this external equality only in the remainder of this section.
-The Lean development treats it as the explicit premise of the
-numerical application.
+The calculation below takes just this positive-arm case as
+its external input. In Section~\ref{sec:integral} we use a more
+general spectral result that also covers the other ranges.
 
 Take $d_1=d_2=2$ and $r=\lfloor s\rfloor$.
 For $r=0$ the exponent is $2$ directly. For $r\ge1$ the triple
@@ -869,7 +1487,407 @@ taking $\eps=1/4$ in Theorem~\ref{thm:cost}.
 The recovery formula \eqref{eq:binary} is independent of this
 evaluation.
 
-\clearpage
+\section{From integer thresholds to one triangle}\label{sec:integral}
+
+We now return to arbitrary $k$. If $b<2$, each block is a
+single orbit. Indeed the only word that can vary on that block can
+be taken to any other word of its content by permuting positions.
+The block indicators are independent and pure, so $\cost(u)=L_N$
+for every $u\ge1$. Only the empty graph is allowed. Its augmentation
+is a star with exponent $A$ by flattening at the center.
+For $b=2$ all edges join the same two active vertices. Their number
+is their exponent, so $\Phi_{\dd}(s)=\Phi_{\dd}(\lfloor s\rfloor)$,
+even with additional one-letter alphabets. We assume $b\ge2$ below.
+
+\subsection{An extremizer without weighted estimates}
+
+Write $D_r^{\rm all}$ for $r$ copies of the single edge $\act$.
+On the active legs its width-$q$ tensor is diagonal of size $q^r$.
+The augmented tensor has the index pattern of the Kruskal operator
+\cite[Section~3.5]{AKK}. One label in $[q^r]$ occurs in every input,
+and the output groups the $b$ indices in $[q^{a_i}]$ into one leg.
+We study rank with this grouping.
+
+\begin{lemma}\label{lem:full-edge}
+At every integer $r\ge0$,
+$\Phi_{\dd}(r)=\tau((D_r^{\rm all})^+)$. At a real $s\ge0$ the
+values for $\lfloor s\rfloor$ and $\lceil s\rceil$ bound
+$\Phi_{\dd}(s)$ from below and above.
+\end{lemma}
+\begin{proof}
+The diagonal has ordinary and asymptotic ranks $q^r$ by its defining
+sum and a one-leg flattening, so the graph is eligible at $r$.
+Let $H\in\HH_r$ and fix $\eta>0$. For large $q$,
+Lemma~\ref{lem:width} gives a rational decomposition of $G_H(q)$
+into at most $q^{r+\eta}$ pure terms. Divide it into
+$L=\lceil q^\eta\rceil$ lists of size $q^r$, padding by zeros.
+Each list sums to a local linear image of the diagonal. Send each
+diagonal basis vector to the corresponding factor of the summand.
+On inactive legs keep the dummy coordinate, absorbing all scalar
+factors into one active leg. Tensor these maps with identities on the
+added digits and leave the center fixed. Subadditivity gives
+\[
+  \Lrank(G_{H^+}(q))\le L\,\Lrank(G_{(D_r^{\rm all})^+}(q)).
+\]
+For large $q$ we have $L\le q^{2\eta}$. Applying
+Lemma~\ref{lem:width} once more bounds the exponent on the left by
+$\tau((D_r^{\rm all})^+)+3\eta$. Let $\eta$ tend to zero and use
+monotonicity for the last assertion.
+\end{proof}
+
+This argument identifies a maximizer of the exponent. The
+constant-factor comparison in Theorem~\ref{thm:cost} still uses
+the full list of ordinary ranks.
+
+\subsection{The spectral input}\label{sec:spectral}
+
+We record the external results we need over $\Q$. For a finite vertex
+set $V$ of size at least two, a spectral point assigns a logarithmic
+price $\sprice(S)$ to a shared binary label on $S\subseteq V$.
+Here and below the logarithm is to base two. We use the set of all
+such profiles. Write $\sprice_{ij}=\sprice(\{i,j\})$. The following
+facts use the notation of Zhou \cite{Zhou}.
+
+\begin{enumerate}
+\item Prices lie in $[0,1]$, vanish on singletons and equal one on
+$V$. The rank exponent of nonnegative hyperedge weights is the
+maximum of their price sum, with each price multiplied by its
+weight. In particular
+$\tau(H)=\max_{\sprice}\sum_{e\in E(H)}\sprice(e)$, with repeated
+occurrences counted separately \cite[Definition~2.30 and
+Lemmas~2.29, 2.31 and 3.1]{Zhou}. Our dummy coordinates only
+embed the incident slots by zero extension. Selecting those slots
+back gives the inverse restriction on the support.
+\item On subsets of $U\subset V$ with $|U|\ge2$, the profile is
+$\sprice(U)$ times a profile on $U$, also at scale zero
+\cite[Lemma~2.32]{Zhou}. A surjection $g:V\to V'$ pulls a profile
+$\sigma$ back to $S\mapsto\sigma(g(S))$ by grouping legs
+\cite[Lemma~3.5 and its proof]{Zhou}. The full set still has price
+one. Thus a normalized profile on $U$ can also be used on $V$ by
+any retraction onto $U$.
+\item For nonnegative masses $v_i$, the copositivity constraint is
+\begin{equation}\label{eq:copos}
+ 4\sum_{i<j}v_i v_j\sprice_{ij}\le\Big(\sum_i v_i\Big)^2
+\end{equation}
+\cite[Lemma~3.2]{Zhou}. Conversely, for any nonnegative pair
+weights $W_{ij}$, the price $\sum_{i<j}W_{ij}\sprice_{ij}$ is at
+least the minimum weight of a nontrivial cut
+\cite[Lemma~2.27 and Proposition~2.33(2)]{Zhou}. We use the cut
+bound only for ordinary graphs.
+\item On three vertices let $\Psi(x,y,z)$ be the maximum of
+$x\sprice_{12}+y\sprice_{13}+z\sprice_{23}$. This is symmetric in
+$x,y,z$. For $0\le z\le\min(x,y)$,
+\begin{equation}\label{eq:gain}
+ \Psi(x,y,z)=x+y+\gain(x,y,z),\qquad
+ \gain(x,y,z)=
+ \begin{cases}
+ ((x+y)z-xy)_+^2/(4xyz) & z>0,\\
+ 0 & z=0 ,
+ \end{cases}
+\end{equation}
+where $w_+=\max(w,0)$. This is \cite[Definition~4.16 and
+Lemma~4.17]{Zhou}, using the rectangular formula of \cite{VW}.
+A triple of weight $f$ adds exactly $f$ on these three vertices.
+\end{enumerate}
+
+A weight $w$ represents $\lfloor Lw\rfloor$ independent bits
+at scale $L$, with logarithmic rank divided by $L$ in the limit.
+For integer weights each bit at scale one is a separate edge.
+The three pair sums in \eqref{eq:omega} therefore give
+$\omega_{\Q}(a,r,c)=\Psi(a,c,r)$.
+
+\subsection{Optimizing the shared edge}
+
+\begin{proposition}\label{prop:weighted}
+On the augmented vertex set, for every $t\ge0$,
+\[
+ \max_{\sprice}\left(\sum_i a_i\sprice_{0i}
+                   +t\sprice(\act)\right)=\Psi(m,R,t)=\kap(t).
+\]
+\end{proposition}
+\begin{proof}
+Fix a profile and put $V=\sum_i a_i\sprice_{0i}$,
+$\lambda=\sprice(\act)$. On the active vertices use the pair weights
+$a_i a_j$. Every nontrivial cut has value $v(A-v)$, where $v$
+and $A-v$ are at least $m$. Hence its value is at least $C$ by
+$(v-m)(A-v-m)\ge0$. Isolating a lightest vertex attains $C$.
+Apply the cut bound on $\act$ and scale the restricted profile by
+$\lambda$. This gives
+$\sum_{i<j}a_i a_j\sprice_{ij}\ge C\lambda$,
+including the case $\lambda=0$. Now put mass $x>0$ on the center
+and mass $a_i$ on leaf $i$. By \eqref{eq:copos},
+\[
+ 4xV+4C\lambda\le(A+x)^2,\qquad
+ V+t\lambda\le\frac{(A+x)^2}{4x}+(t-C/x)\lambda .
+\]
+For $At\le C$ take $x=A$ and use $\lambda\ge0$. In the middle
+range of \eqref{eq:envelope} take $x=C/t$, cancelling the second
+term. For $(R-m)t\ge C$ we have $R>m$. Take $x=R-m$ and use
+$\lambda\le1$, obtaining $R+t$. These three bounds give $\kap(t)$.
+
+For the reverse bound group into the center, a lightest leaf,
+and all remaining leaves. Pulling back a maximizing profile for
+the triangle gives precisely $\Psi(m,R,t)$. This is the three-part
+bound of \cite[Proposition~5.15]{Zhou} with the shared edge meeting
+the last two parts. For $t\le m$, \eqref{eq:gain} adds
+$(At-C)_+^2/(4Ct)$ to $A$, with zero increment for $t=0$.
+For $t\ge m$ it adds $(C-(R-m)t)_+^2/(4Ct)$ to $R+t$.
+Expanding the squares gives \eqref{eq:envelope} in both cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:integer}]
+For an eligible graph $H$, its original edges have total price
+at most $\lambda\tau(H)$ under any augmented profile. Indeed,
+use restriction to $\act$ and extend the normalized profile back
+to the original vertices by a retraction. Thus
+$\tau(H^+)\le\kap(s)$ by Proposition~\ref{prop:weighted}.
+For $r$ copies of the full active edge we attain $\kap(r)$, which
+equals $\omega_{\Q}(m,r,R)$ by \eqref{eq:omega}. Rounding down
+gives the asserted lower bound. The two-leg case was proved at
+the start of this section.
+
+For $s>0$ the first and last expressions in \eqref{eq:envelope}
+are strictly below $A+s$. In the middle range,
+$0<As-C<2ms$, so
+$\kap(s)-A=(As-C)^2/(4Cs)<s$ since $m^2\le C$.
+\end{proof}
+
+For a general criterion for equality with total weight, see
+\cite[Theorem~5.10]{Zhou}. The quantitative bound above determines
+how much can be saved at integer thresholds.
+
+\section{Jumps between consecutive integers}\label{sec:fraction}
+
+Write $F(s)=\Phi_{\dd}(s)$. For $0\le a<c$, all the candidates on
+$[a,c]$ lie in the finite list $\HH_c$ and a candidate enters at
+its input exponent. Thus $F$ is nondecreasing, locally constant to
+the right, and right-continuous. A jump at $s>0$ is equivalently a
+strict gap between $F(s)$ and a common upper bound for all preceding
+values. If $F(a)<F(c)$, minimize the input exponent among candidates
+in $\HH_c$ with augmented exponent exceeding $F(a)$. This gives a
+jump in $(a,c]$.
+
+\subsection{A family on three leaves}
+
+Assume $b\ge3$. Choose a lightest leaf $i$ and two further active
+leaves $j,k$. On pairs $ij,ik,jk$ take multiplicities $x,y,z$,
+and take $f$ copies of the triple $ijk$. There are no other edges.
+Then
+\begin{equation}\label{eq:tri-test}
+ \tau(H)=f+\Psi(x,y,z),\qquad
+ \tau(H^+)\ge f+\Psi(x+p,y+q,z),
+ \quad p=a_j,\quad q=R-p .
+\end{equation}
+For the equality restrict to the three leaves, bounding the scale
+by one, and extend a maximizing profile by a retraction. For the
+inequality group the vertices into $\{0,i\}$, $\{j\}$, and all
+remaining leaves. The spoke to $i$ becomes a singleton, the other
+spokes add $p$ and $q$, and each triple still meets all three parts.
+
+When $b=3$, every permitted graph is of this kind up to permuting
+the leaves, now without requiring $i$ to be lightest. Relabel so that
+$x\ge y\ge z$ by choosing the common endpoint of the two largest
+pairs first. The input exponent is then
+\begin{equation}\label{eq:budget}
+ B+\gain(x,y,z),\qquad B=x+y+f .
+\end{equation}
+If $z=0$, this is an integer, so such a candidate cannot improve on
+$F(\lfloor s\rfloor)$ at $s$. For $z\ge1$ we will use the fact that
+one copy of each pair on the three leaves and center costs at most
+four in any profile, by \eqref{eq:copos} with four unit masses.
+
+\begin{proposition}\label{prop:binary}
+Suppose there are exactly three active alphabets, all binary.
+The first six intervals of constancy are
+\[
+\begin{array}{c|cccccc}
+s &[0,1)&[1,2)&[2,3)&[3,4)&[4,9/2)&[9/2,5)\\ \hline
+F(s)&3&25/8&4&5&6&49/8 .
+\end{array}
+\]
+For every integer $n\ge4$ there is a jump in $(n,n+1/2]$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:envelope}, $F(0)=3$, $F(1)=25/8$, and $F(n)=n+2$
+for integers $n\ge2$. If $z=1$, remove one copy of each of the six
+pairs and bound all remaining prices by one. The augmented exponent
+is at most $4+(x-1)+(y-1)+f=B+2$. Since $2\le B\le\lfloor s\rfloor$,
+this cannot improve on the integer value either.
+
+For $z\ge2$ and $s<5$, \eqref{eq:budget} forces
+$x=y=z=2$ and $f=0$. The input exponent is $9/2$.
+With mass $1/2$ at the center and one on each leaf,
+\eqref{eq:copos} bounds the three spokes and the doubled triangle
+together by $2(3+1/2)^2/4=49/8$. Grouping as in
+\eqref{eq:tri-test} attains $\Psi(3,3,2)=49/8$.
+Finally add $f=n-4$ triples to the doubled triangle.
+Then $F(n+1/2)\ge n+2+1/8>F(n)$, giving a jump in the claimed
+interval.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.48cm,y=1.18cm, font=\small]
+ \draw[->] (-.18,2.65)--(5.38,2.65) node[right] {$s$};
+ \draw[->] (-.10,2.55)--(-.10,6.78) node[above] {$F(s)$};
+ \foreach \x in {0,1,...,5}
+   \draw (\x,2.65)--++(0,-.09) node[below] {\x};
+ \foreach \y in {3,...,6}{
+   \draw[gray!35] (0,\y)--(5,\y);
+   \node[left] at (-.12,\y) {\y};}
+ \foreach \a/\b/\y in {0/1/3,1/2/3.125,2/3/4,3/4/5,4/4.5/6,4.5/5/6.125}{
+   \draw[ink,very thick] (\a,\y)--(\b,\y);
+   \fill[ink] (\a,\y) circle (1.58pt);
+   \draw[ink,fill=white] (\b,\y) circle (1.58pt);}
+ \node[above] at (1.46,3.15) {$25/8$};
+ \draw[dashed,ink!70] (4.5,2.65)--(4.5,5.9);
+ \node[below] at (4.5,2.55) {$\frac92$};
+ \begin{scope}[shift={(6.15,3.55)},x=3.35cm,y=12cm]
+  \draw[gray!65] (-.05,-.04) rectangle (1.05,.18);
+  \draw[ink,very thick] (0,0)--(.5,0) (.5,.125)--(1,.125);
+  \foreach \x/\y in {0/0,.5/.125}
+   \fill[ink] (\x,\y) circle (1.58pt);
+  \foreach \x/\y in {.5/0,1/.125}
+   \draw[ink,fill=white] (\x,\y) circle (1.58pt);
+  \node[left] at (-.05,0) {$6$};
+  \node[left] at (-.05,.125) {$49/8$};
+  \node[below] at (0,-.04) {$4$};
+  \node[below] at (.5,-.04) {$9/2$};
+  \node[below] at (1,-.04) {$5$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Three binary alphabets. The enlargement of $[4,5)$ shows
+where the doubled triangle first beats the integer extremizer.
+Filled circles include equality.}\label{fig:first}
+\end{figure}
+
+\subsection{How many jumps must there be?}
+
+\begin{proposition}\label{prop:many}
+Suppose $b\ge3$ and $n\ge\max(10,2m)$ is an integer.
+For $0\le\theta\le1$,
+\begin{equation}\label{eq:many}
+ \left(\sqrt\theta-\frac{R+3}{\sqrt n}\right)_+^2
+ \le F(n+\theta)-n-R\le\theta .
+\end{equation}
+The number of jumps in $(n,n+1)$ is at least
+$\lceil\sqrt n/(2(R+3))\rceil-1$.
+\end{proposition}
+\begin{proof}
+Since $R\ge2m$, for $s\ge2m$ we have $(R-m)s\ge C$.
+The upper bound follows from Theorem~\ref{thm:integer}.
+For the lower bound set $t=\lfloor n/2\rfloor$,
+$f=n-2t$, and use \eqref{eq:tri-test} with $x=y=t$.
+Choose the largest integer $z\le t$ such that
+$\gain(t,t,z)\le\theta$. We have
+\[
+ \sqrt{\gain(t,t,z)}=(z-t/2)_+/\sqrt z\quad(z>0).
+\]
+Thus $\lfloor t/2\rfloor\le z<t$ since $\gain(t,t,t)=t/4>1$.
+In particular $z\ge1$ and $n\le8z$. Our graph qualifies, giving
+$F(n+\theta)\ge n+R+\gain(t+p,t+q,z)$.
+
+For $x,y,z>0$ with $z\le\min(x,y)$, we have
+$\sqrt{\gain(x,y,z)}\ge(z-(x+y)/4)/\sqrt z$. Indeed, when the
+right side is positive, use $2\sqrt{xy}\le x+y$ and
+$xy\le(x+y)^2/4$ in \eqref{eq:gain}. Maximality of $z$ yields
+\[
+ \sqrt\theta<\sqrt{\gain(t,t,z+1)}
+ \le\sqrt{\gain(t+p,t+q,z)}+\frac{1+R/4}{\sqrt z}.
+\]
+Here the numerator $z+1-t/2$ is positive and we have replaced
+$\sqrt{z+1}$ by $\sqrt z$. Since $\sqrt n\le3\sqrt z$, the last
+term is at most $(R+3)/\sqrt n$. This proves \eqref{eq:many}.
+
+Put $\delta=2(R+3)/\sqrt n$. Equation~\eqref{eq:many} bounds
+$n+\theta+R-F(n+\theta)$ between $0$ and $\delta$. If
+$J=\lceil1/\delta\rceil-1$ is positive, choose
+$\delta<d<1/J$. The values at $n+jd$, $0\le j\le J$, strictly
+increase. Each interval $(n+jd,n+(j+1)d]$, $0\le j<J$, therefore
+contains a jump, and all lie inside $(n,n+1)$.
+\end{proof}
+
+For large $n$, the count is at least $\sqrt n/(4(R+3))$.
+Taking $n=\lfloor s\rfloor$ also gives
+$0\le s+R-F(s)\le3(R+3)/\sqrt s$ for all sufficiently large real $s$.
+
+\subsection{The matching loss for three active alphabets}
+
+\begin{proposition}\label{prop:sharp}
+Suppose $b=3$ and $n\ge\max(10,3m)$ is an integer.
+For $0\le\theta<1$,
+\begin{equation}\label{eq:sharp}
+ F(n+\theta)-n-R
+ \le\left(\sqrt\theta-\frac1{4\sqrt n}\right)_+^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use \eqref{eq:budget} for a maximizing graph. Then $B\le n$
+by integrality. If $z=0$, its augmented exponent is at most
+$F(n)=n+R$. Otherwise put
+\[
+ X=x-1,\quad Y=y-1,\quad Z=z-1,\qquad
+ G=\gain(x,y,z),\quad G'=\gain(X,Y,Z).
+\]
+Remove one copy of each pair on the center and the three leaves.
+This costs at most four. The residual leaf graph has exponent
+$u=B-2+G'$ and hence price at most $u\sprice(\act)$.
+The remaining spokes have total weight $A-3$.
+
+If $m=1$, bounding every price by one gives an upper bound
+$4+A-3+u=R+2+u$, where we bound the leaf part by $u$.
+If $m>1$ and $u\le2(m-1)$ the same estimate gives at most $n+R$.
+In the remaining case the residual spokes have parameters
+$m-1,R-2$, with $R-2\ge2(m-1)$. Apply
+Proposition~\ref{prop:weighted} to the residual star at weight
+$u>2(m-1)$, obtaining $R-2+u$ before restoring the six pairs.
+Thus
+\begin{equation}\label{eq:decrement}
+ F(n+\theta)\le R+\max(n,B+G').
+\end{equation}
+
+We claim that
+\[
+ \sqrt{G'}\le\left(\sqrt G-\frac1{4\sqrt{x+y}}\right)_+ .
+\]
+Assume $G'>0$, so $Z>0$ and $XY<(X+Y)Z$. Put
+$c=(X-Z)(Y-Z)=(x-z)(y-z)\ge0$. Since
+$(x+y)z-xy=Z^2-c+2Z+1>0$, we can use
+\[
+ 2\sqrt{G'}=\frac{Z\sqrt Z}{\sqrt{XY}}-\frac{c}{\sqrt{XYZ}},
+ \qquad
+ 2\sqrt G=\frac{z\sqrt z}{\sqrt{xy}}-\frac{c}{\sqrt{xyz}} .
+\]
+Both $Z/X\le z/x$ and $Z/Y\le z/y$, and the subtracted term
+decreases. Consequently
+\[
+ 2(\sqrt G-\sqrt{G'})
+ \ge(\sqrt z-\sqrt Z)\frac{z}{\sqrt{xy}}
+ \ge\frac{\sqrt z}{2\sqrt{xy}}\ge\frac1{2\sqrt{x+y}} .
+\]
+This proves the claim, including $G'=0$ by the positive part.
+
+Write $e=1/(4\sqrt n)$ and $T(v)=(\sqrt v-e)_+^2$ for $v\ge0$.
+Since $x+y\le B\le n$, we have $G'\le T(G)$.
+Both $T(v)$ and $v-T(v)$ are nondecreasing, as seen on either
+side of $e^2$. From $G\le n-B+\theta$ we obtain
+$B+G'\le B+T(n-B+\theta)\le n+T(\theta)$.
+Equation~\eqref{eq:decrement} now gives \eqref{eq:sharp}.
+\end{proof}
+
+For fixed $0<\theta<1$ and sufficiently large $n$, the deficit
+is at least $\sqrt\theta/(2\sqrt n)-1/(16n)
+\ge\sqrt\theta/(4\sqrt n)$.
+By \eqref{eq:many} it is at most $2(R+3)/\sqrt n$.
+Finally, define the initial length to be the supremum of all
+$\ell\ge0$ on which $F$ is constant on $[n,n+\ell]$.
+Equation~\eqref{eq:sharp} gives constancy up to $\theta=1/(16n)$
+inclusive. By \eqref{eq:many} there is a strict improvement for
+$(R+3)^2/n<\theta\le1$. Thus for large $n$ the length lies
+between $1/(16n)$ and $(R+3)^2/n$. Together with
+Propositions~\ref{prop:binary} and \ref{prop:many}, this completes
+the proof of Theorem~\ref{thm:fractional}.
+
 \section{Choosing a basis once}\label{sec:order}
 
 \begin{proof}[Proof of Theorem~\ref{thm:order}]
@@ -937,26 +1955,57 @@ in a prefix yields the ordinary rank bound after extension of
 scalars.
 \end{proof}
 
-\clearpage
+\begin{corollary}\label{cor:index}
+When $b<2$ we have $J_N=N$ at every length.
+If $b\ge2$ and $N\ge\max(9,2+\max_i d_i)$, then
+$J_N=\lfloor\log_2(N-1)\rfloor$.
+\end{corollary}
+\begin{proof}
+The first case follows from transitivity on each block. In the
+second case every invariant on a block of asymptotic rank below
+$h=N-1$ is constant by the block basis, and there is a nonconstant
+one at rank $h$ as in Proposition~\ref{prop:first-multi}. Thus the
+strict cutoff $2^j$ in the definition works exactly for $2^j\le h$.
+Taking the largest such integer $j$ gives the result.
+\end{proof}
+
 {\raggedright
 \paragraph{Formalization.}
 The Lean proofs are in the namespace
-\texttt{CommonGeneratorThresholds}. The main entry points are
+\texttt{CommonGeneratorThresholds}. Some entry points are
 \texttt{polynomial\_span\_eq}, \texttt{polynomial\_cost\_bounds},
 \texttt{polynomial\_cost\_rate}, \texttt{first\_transition},
 \texttt{strict\_jump}, \texttt{ordered\_competitive} and
 \texttt{simultaneous\_rate}. The repository's README gives a
 section guide. We use the fixed source version of \cite{ITR}
-listed below. Only the numerical application invokes
-\texttt{RectangularInput}.\par}
+listed below. The
+\href{https://github.com/ixixi/common-generator-thresholds}{source repository}
+includes the verification commands.
+The cited spectral and representation-theoretic inputs are explicit
+hypotheses in the relevant Lean statements. They are called
+\texttt{SpectralInput}, \texttt{SchurData},
+\texttt{MatrixSpectrumInput} and \texttt{MatrixDimensionInput}. The positive-arm example alone
+can use the smaller input \texttt{RectangularInput}.
+See \texttt{phase\_integer}, \texttt{phase\_many},
+\texttt{phase\_sharp}, \texttt{schur\_price} and
+\texttt{sharp\_transition} for the applications. The coefficient
+and multileg results use \texttt{matrix\_coefficient\_rate},
+\texttt{Multi.window\_hull}, \texttt{Multi.block\_dimension}
+and \texttt{Multi.multi\_growth}.\par}
 
 \paragraph{Acknowledgments.}
 OpenAI Codex assisted with the proofs, Lean formalization and writing.
 ChatGPT proposed the questions and initial arguments, including the
-construction using private positions.
+construction using private positions, the shared-edge comparison and the study of fractional jumps.
 
 \small
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{AKK}
+P.~Austrin, P.~Kaski and K.~Kubjas,
+\emph{Tensor network complexity of multilinear maps},
+\href{https://doi.org/10.4086/toc.2022.v018a016}
+{Theory of Computing \textbf{18} (2022), article 16, 1--54}.
+
 \bibitem{BL}
 J.~Buczy\'nski and J.~M.~Landsberg,
 \emph{Ranks of tensors and a generalization of secant varieties},
@@ -974,6 +2023,35 @@ M.~Chrobak, C.~Kenyon, J.~Noga and N.~E.~Young,
 M.~Christandl, P.~Vrana and J.~Zuiddam,
 \emph{Asymptotic tensor rank of graph tensors: beyond matrix multiplication},
 \href{https://arxiv.org/abs/1609.07476}{arXiv:1609.07476}.
+\bibitem{BNOT}
+C.~Bessenrodt, H.~N.~Nguyen, J.~B.~Olsson and H.~P.~Tong-Viet,
+\emph{Complex group algebras of the double covers of the symmetric
+and alternating groups},
+\href{https://doi.org/10.2140/ant.2015.9.601}
+{Algebra \& Number Theory \textbf{9} (2015), no.~3}, Lemma~3.1.
+\bibitem{Braun}
+O.~Braun, \emph{Orthogonal Representations of Finite Groups},
+\href{https://www.math.rwth-aachen.de/~Oliver.Braun/documents/main.pdf}
+{doctoral thesis, RWTH Aachen}, 2016.
+\bibitem{Etingof}
+P.~Etingof, O.~Golberg, S.~Hensel, T.~Liu, A.~Schwendner,
+D.~Vaintrob and E.~Yudovina,
+\href{https://math.mit.edu/~etingof/representationtheorybook.pdf}
+{\emph{Introduction to Representation Theory}}, Chapters~4--5.
+\bibitem{Kraemer}
+T.~Kr\"amer, \emph{Representation Theory},
+\href{https://www.math.uni-hamburg.de/en/forschung/bereiche/ad/komplex-alg-geo/personen/kraemer-thomas/lecture-notes/reptheory.pdf}
+{lecture notes, Humboldt University of Berlin}, 2018.
+\bibitem{OR}
+J.~B.~Olsson and A.~Regev,
+\emph{An application of representation theory to PI-algebras},
+\href{https://doi.org/10.1090/S0002-9939-1976-0399154-1}
+{Proc. Amer. Math. Soc. \textbf{55} (1976), 253--257}.
+\bibitem{James}
+G.~D.~James, \emph{The Representation Theory of the Symmetric Groups},
+\href{https://www-users.cse.umn.edu/~webb/oldteaching/Year2010-11/the-representation-theory-of-the-symmetric-groups-SLN.pdf}
+{Lecture Notes in Mathematics \textbf{682}}, Springer, 1978.
+
 \bibitem{ITR}
 Y.~Odagiri,
 \emph{Uniform Rank Bounds and Common Rank-One Bases for
