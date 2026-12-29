@@ -1,0 +1,955 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{HTML}{16476B}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+
+\newcommand{\PaperTitle}{Rank Thresholds for Common Generators of Permutation-Invariant Tensors}
+\newcommand{\VersionDate}{29 December 2026}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\bfseries \PaperTitle}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace \VersionDate}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[1]
+
+\newcommand{\rank}{\operatorname{R}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{\mathcal T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\cost}{M_N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\cnt}{\operatorname{ct}}
+\newcommand{\Lrank}{\rank_{\Q}}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+How many rational rank-one tensors are needed to span all invariant
+arrays below a given rank threshold? We consider simultaneous
+permutations of $N$ word positions, with fixed alphabets. A single
+set of generators must work over every field of characteristic zero.
+For each fixed $s\ge0$ and all sufficiently large $N$, we give an
+explicit basis for the span of the inputs of asymptotic rank at
+most $N^s$, including those on the boundary.
+The minimum number of generators is comparable, up to constants, to
+the largest ordinary rank in a finite family of hypergraph tensors.
+An extra vertex records the contents on all legs at once.
+For matrices at large $N$, the first increase occurs at $N-1$
+when both alphabets have at least two letters. Its size is exactly a finite matrix
+multiplication rank. Finally, a single ordered pure basis achieves
+less than four times the minimum at every threshold.
+\end{abstract}
+
+\section{The optimization problem and the main results}\label{sec:intro}
+
+Two invariant matrices can each have a short rank decomposition and
+still need different rank-one terms. We ask how much the decompositions
+can share when the input ranges over an entire rank sublevel.
+There are two choices to make. One is the space that must be covered.
+The other is a set of pure tensors whose span covers that space.
+Already for binary words, the second choice leads to the ordinary
+rank of square matrix multiplication.
+
+Fix $k\ge2$ and finite alphabets $I_i$ of sizes $d_i\ge1$,
+$i\in[k]=\{1,\ldots,k\}$. For a positive integer $N$, a word $x_i$ is a function $[N]\to I_i$.
+We work with arrays in
+\[
+ V_N(K)=\bigotimes_{i=1}^k K^{I_i^N}.
+\]
+An array is invariant if $X((x_i\circ\sigma)_i)=X((x_i)_i)$
+for every $\sigma\in S_N$. Its rank $\rank_K(X)$ is the least
+number of pure tensors summing to $X$. Its asymptotic rank is
+\[
+ \alpha_K(X)=\inf_{j\ge1}\rank_K(X^{\boxtimes j})^{1/j},
+\]
+where the Kronecker power groups the copies of each leg together.
+The content $\cnt(x_i)$ is the multiset of the $N$ letters.
+Write $\Omega_i(p_i)$ for the words of content $p_i$. We will also
+work on a single \emph{block}, with word sets $\Omega_i(p_i)$.
+
+\begin{definition}\label{def:cost}
+For real $u\ge1$, let $\cost(u)$ be the minimum size of a finite set
+$S\subset V_N(\Q)$ of nonzero pure tensors such that
+\[
+ X\in \Span_K S
+ \quad\text{for every invariant } X\in V_N(K)
+ \text{ with }\alpha_K(X)\le u
+\]
+over every characteristic-zero field $K$. Here rational entries are
+mapped to $K$. The same definition gives a block cost $M_{N,p}(u)$.
+\end{definition}
+
+The set $S$ is chosen before the field and the input. Its elements
+may fail to be invariant. Coordinate tensors guarantee existence.
+For precision, one can fix any universe of fields throughout.
+Every assertion below holds for each such choice. In particular,
+our finite formulas use rational ranks and do not depend on the
+choice of universe.
+
+Write
+\[
+ a_i=d_i-1,\qquad A=\sum_i a_i,\qquad
+ n_i=\binom{N+d_i-1}{d_i-1},\qquad L_N=\prod_i n_i .
+\]
+There are $n_i$ contents on leg $i$ and $L_N$ blocks.
+The common basis theorem of \cite[Theorem~1.1]{ITR} gives an
+ordered rational pure basis with a prefix bound
+$L_N\alpha^{1+\delta_N}$, where $\delta_N\to0$.
+The block version has prefactor one. At $u=1$ the full cost
+equals $L_N$ for large $N$. At larger thresholds the bound
+counts the blocks separately. An improvement requires understanding
+which terms can be shared \emph{across} blocks.
+
+\subsection{The graph comparison}
+
+For a finite multihypergraph $H$ on $[k]$, regard repeated edges as
+distinct copies. Let $E(i)$ consist of the edges containing $i$.
+Its tensor at width $q\ge1$ is
+\[
+ G_H(q)=\sum_{y:E(H)\to[q]}
+             \bigotimes_i e_{y|_{E(i)}} ,
+ \qquad
+ \tau(H)=\log_2\alpha_{\Q}(G_H(2)).
+\]
+An isolated vertex has a one-dimensional leg. Only edges of size
+at least two are allowed, and each of their vertices must have
+$d_i\ge2$. Denote by $\HH_s$ the family of such $H$ with
+$\tau(H)\le s$, up to indexing the edge copies.
+For $s\ge0$ it contains the empty graph. It is finite by
+Lemma~\ref{lem:width}. Form $H^+$ by adjoining one vertex $0$
+and $a_i$ copies of the edge $\{0,i\}$ for each $i$.
+
+\begin{theorem}[Common cost at polynomial thresholds]\label{thm:cost}
+Fix $s\ge0$. With constants depending only on the alphabets and $s$,
+\[
+ \cost(N^s)\asymp_{\dd,s}
+      \max_{H\in\HH_s}\Lrank(G_{H^+}(N))
+     = N^{\Phi_{\dd}(s)+o(1)},\qquad
+ \Phi_{\dd}(s)=\max_{H\in\HH_s}\tau(H^+).
+\]
+In particular $\cost(N^s)=N^{\Phi_{\dd}(s)+o(1)}$.
+\end{theorem}
+
+The comparison uses ordinary ranks at the actual width $N$.
+We obtain it by determining a basis of the span of the inputs
+(Theorem~\ref{thm:span}) and representing all content choices on
+a single coefficient leg. The upper bound uses a common system
+of letter tests. For the reverse direction we reserve some positions
+to encode the contents and others to encode edge labels. One
+restriction then recovers all the required slices together.
+
+The case $s=0$ gives $\Phi_{\dd}(0)=A$.
+For two nontrivial alphabets the answer becomes
+$\omega_{\Q}(a_1,\lfloor s\rfloor,a_2)$, the rational rank exponent
+of rectangular matrix multiplication in the indicated dimensions
+(Section~\ref{sec:rect}). We make no assertion here for a moving
+$s$, for a change of the threshold by a constant factor at a jump,
+or for positive characteristic.
+
+\subsection{An exact finite formula}
+
+For positive integers $a,b,c$ put
+\[
+ \MM(a,b,c)=\sum_{p=1}^{a}\sum_{j=1}^{b}\sum_{r=1}^{c}
+           e_{p,r}\otimes e_{p,j}\otimes e_{r,j}.
+\]
+We use this ordering of the coefficient leg and the two inputs
+for matrix multiplication.
+
+\begin{theorem}[First transition]\label{thm:first}
+Suppose $k=2$ and $d_1,d_2\ge2$. Put
+\[
+ h=N-1,\qquad
+ m_i=d_i\binom{N+d_i-2}{d_i-1}-n_i,\qquad
+ q_N=\left\lfloor\frac{N}{16(d_1+d_2)}\right\rfloor .
+\]
+For all sufficiently large $N$, simultaneously for all real
+$1\le u<q_N^2$,
+\[
+ \cost(u)=
+ \begin{cases}
+ n_1 n_2 & 1\le u<h,\\
+ n_1 n_2+\Lrank(\MM(m_1,h,m_2)) & h\le u<q_N^2.
+ \end{cases}
+\]
+The increase at $h$ is strict. One ordered rational pure basis
+attains both minima by prefixes throughout these intervals.
+For each fixed $\eps>0$ the range eventually includes every
+$1\le u\le N^{2-\eps}$. If either alphabet has size one, the cost
+is $n_1n_2$ for every $N$ and every $u\ge1$.
+\end{theorem}
+
+For two binary alphabets this says
+\begin{equation}\label{eq:binary}
+ \cost(N-1)=\cost(N)=(N+1)^2+\Lrank(\MM(N-1,N-1,N-1)).
+\end{equation}
+Thus for all sufficiently large $h$ the finite rank of size-$h$
+square multiplication can be recovered by subtracting $(h+2)^2$
+from $M_{h+1}(h)$. This reduction leaves the numerical value of
+the finite rank open. The upper endpoint $q_N^2$ is sufficient.
+Its optimality is also open here.
+
+\subsection{One order for all thresholds}
+
+Let $\mu(u)$ denote either of the two costs in Definition~\ref{def:cost}.
+For an ordered rational pure basis $B$ of the ambient tensor space,
+write $P_B(u)$ for the shortest prefix whose span has the required
+simultaneous coverage.
+
+\begin{theorem}[A common order]\label{thm:order}
+At every length there is a basis $B$ with
+\[
+  \mu(u)\le P_B(u)<4\mu(u)\quad(u\ge1),\qquad
+  P_B(u)=\mu(1)\quad\text{whenever }\mu(u)=\mu(1).
+\]
+On full words a single sequence $(B_N)$ therefore achieves
+$P_{B_N}(N^s)=N^{\Phi_{\dd}(s)+o(1)}$ for every fixed $s\ge0$.
+\end{theorem}
+
+The starting length in an exponent estimate may depend on $s$.
+The sequence of bases does not. Section~\ref{sec:order} also gives
+the original relative estimate for these orders. We leave the best
+possible factor in the theorem undetermined.
+
+\paragraph{Related work.}
+We use the subspace rank identity of Buczy\'nski and Landsberg
+\cite[Theorem~2.5]{BL} in elementary linear form. Graph tensors
+and their exponents have a substantial literature, including
+\cite{CVZ} and the weighted setting of \cite[Lemma~2.31]{Zhou}.
+The input from \cite{ITR} is the short incidence expansion, its
+extraction estimates and the previous common basis theorem.
+The new steps concern the exact sublevel span and the simultaneous
+upper and lower comparisons across contents. In the matrix case
+the trivial and standard representations of $S_N$ motivate the
+two blocks. We give a coordinate proof and use a projection with
+a large kernel to justify the addition of costs. The numerical
+application in Section~\ref{sec:rect} uses a separate external
+result of Vassilevska Williams \cite{VW}.
+
+\section{From simultaneous coverage to rational subspace rank}\label{sec:cost}
+
+For a subspace $W$ of a finite tensor space over $K$, let
+$\rho_K(W)$ be the least number of nonzero pure tensors whose
+span contains $W$. We recall the rank part of
+\cite[Theorem~2.5]{BL}, stated there in a complex projective
+setting. The argument below works over any field.
+
+\begin{lemma}\label{lem:slices}
+For every finite family $(X_b)_{b\in J}$ spanning $W$,
+\[
+  \rho_K(W)=\rank_K\left(\sum_{b\in J}e_b\otimes X_b\right).
+\]
+The space $K^J$ forms a single leg, even for a product index $J$.
+Independent linear injections on the original legs preserve this
+cost.
+\end{lemma}
+\begin{proof}
+Contract the first leg of a rank decomposition against each coordinate
+functional. The remaining factors give a common generating set
+for the slices. Discard zeros and repeated generators.
+Conversely, write $X_b=\sum_{Y\in S}c_{b,Y}Y$ for a minimum covering
+set $S$. Then
+\[
+ \sum_{b\in J}e_b\otimes X_b
+  =\sum_{Y\in S}\left(\sum_{b\in J}c_{b,Y}e_b\right)\otimes Y.
+\]
+Each summand is pure or zero. For the final assertion apply the
+injections, then apply their left inverses in the reverse direction.
+Both operations can only decrease the rank of the displayed tensor.
+\end{proof}
+
+For either word setting let $W(u)$ be the rational span of all arrays
+$f\circ X$ obtained by applying a single $\Q$-linear functional
+$f:K\to\Q$ to every coordinate of an admissible input $X$ at
+threshold $u$. Both $K$ and $f$ vary. A minimum over rational
+generators must account for the possibility that $X$ has entries
+in a larger field.
+
+\begin{lemma}\label{lem:hull}
+A finite rational set $S$ covers all the inputs if and only if
+$W(u)\subseteq\Span_{\Q} S$. Consequently
+$\mu(u)=\rho_{\Q}(W(u))$. A rational invariant with
+$\alpha_{\Q}\le u$ belongs to $W(u)$. Moreover $W(u)$ is the
+intersection of all rational subspaces whose scalar extensions
+cover the inputs.
+\end{lemma}
+\begin{proof}
+Applying $f$ to $X=\sum_{Y\in S}c_Y Y$ gives
+$f\circ X=\sum_{Y\in S} f(c_Y)Y$. Conversely, take a rational
+vector space basis of $K$. The finitely many entries of $X$ involve
+only finitely many of its basis vectors. Use the associated coordinate
+functionals to express $X$ as a $K$-linear combination of its rational
+projections. For a rational input use the rational field and
+the identity map, or an isomorphic copy in the chosen universe.
+Applying the criterion to a rational basis of each subspace shows
+that the covering subspaces are exactly those containing $W(u)$.
+\end{proof}
+
+We will use a simple observation on lists. Given nested finite sets
+of pure tensors, scan the new vectors at each stage, skipping each
+vector already in the span. Finish with coordinate tensors in the
+same manner. This gives a rational pure basis. For every stage the
+prefix of length at most the size of that stage's set spans it,
+also after extension of scalars. This is the basis selection used
+in \cite[Section~15]{ITR}. In particular the minimum for one
+threshold can always be realized by a basis prefix.
+
+\section{The span at a closed threshold}\label{sec:span}
+
+\subsection{Width and powers}
+
+For convenience, a leg of $G_H(q)$ can keep all edge slots, with
+a fixed dummy digit in every nonincident slot. This stores the
+tensor in a larger space by coordinate injections. Such injections
+preserve both ranks by the coordinate left inverses. We use
+$\rank\ge\alpha$ and monotonicity of both ranks under products of
+linear maps. For the latter assertion apply the maps to a pure
+decomposition, and repeat with their powers.
+
+\begin{lemma}\label{lem:width}
+For a multihypergraph $H$ with nonempty edges, both ranks are
+nondecreasing in the positive integer width over any field, and
+\[
+ \rank_K(G_H(qr))\le \rank_K(G_H(q))\rank_K(G_H(r)).
+\]
+For every characteristic-zero field $K$ and every $q\ge1$,
+\[
+ \alpha_K(G_H(q))=q^{\tau(H)},\qquad
+ \Lrank(G_H(q))=q^{\tau(H)+o(1)}\quad(q\to\infty).
+\]
+If every edge has at least two vertices and $H$ has $k$ vertices,
+then $2|E(H)|/k\le\tau(H)\le |E(H)|$.
+\end{lemma}
+\begin{proof}
+A smaller digit set embeds in a larger one taking dummy to dummy.
+Select the corresponding local coordinates. Every digit is visible
+at some vertex, so only assignments in the smaller set survive.
+Splitting a digit in $[qr]$ into a pair identifies the larger tensor
+with the Kronecker product after local reindexing. This proves
+the ordinary rank inequality.
+
+Write $b=\alpha_{\Q}(G_H(2))$ and $v=\alpha_{\Q}(G_H(q))$.
+Both are at least one since assigning the dummy everywhere gives
+a nonzero entry. For $2^j\le q^\ell<2^{j+1}$, the power identity
+for asymptotic rank gives
+\[
+ b^j\le v^\ell\le b^{j+1}.
+\]
+The same inequalities hold for $(q^{\tau(H)})^\ell$.
+The ratio in either direction is at most $b$ for every $\ell$,
+so $v=q^{\tau(H)}$. Extension of the rational field leaves
+asymptotic rank unchanged \cite[Section~7]{ITR}.
+
+For $\eta>0$, ranks of the $j$th powers of $G_H(2)$ are bounded
+by $C_\eta 2^{j(\tau(H)+\eta)}$. Indeed one power beats this
+geometric rate by the infimum definition, and submultiplicativity
+handles the finitely many remainders. Rounding $q$ up to a dyadic
+width gives the same estimate with $2q$ in place of $2^j$.
+Use $\eta=\eps/2$, absorb the constant into $q^{\eps/2}$, and
+use $\alpha\le\rank$ for the reverse bound.
+
+Finally the defining sum gives $\tau(H)\le |E(H)|$. Flattening at
+vertex $i$ gives $2^{|E(i)|}$ independent rows at width two,
+since every incident digit is visible on a second vertex. The same
+argument for powers bounds $\tau(H)$ below by every $|E(i)|$,
+whose sum is at least $2|E(H)|$. This is the volume bound of
+\cite[Proposition~12.4]{ITR}.
+\end{proof}
+
+Thus the edge count in $\HH_s$ is at most $ks/2$. In particular
+$\HH_0$ contains only the empty graph. In its augmentation all
+edges meet vertex $0$, so the defining sum and that flattening
+give exponent $A$.
+
+\subsection{Incidence counts}
+
+Fix a content tuple $p$ and a reference letter $z_i\in I_i$ on each
+leg. A request of type $v\in\prod_i I_i$ asks for the letter $v_i$
+at a common position on the legs with $v_i\ne z_i$. These are its
+participants. A multiplicity vector $m=(m_v)_v$ gives $m_v$ copies
+of each request. Each used type must have at least two participants.
+Let $H(z,m)$ have one edge per copy, with its participants as
+vertices, and put $|m|=\sum_v m_v$.
+
+On a tuple of words of contents $p$, the array $E_{p,z,m}$ counts
+the following choices. For each $v$ take an \emph{unordered} set of
+$m_v$ positions meeting its requests. Types sharing a participant
+must use disjoint sets. Interpret the resulting integer in $K$.
+Call $m$ feasible if some word tuple and some such choice exist.
+We also write $E_{p,z,m}$ for the extension by zero off this block.
+The empty request list gives the indicator of the block.
+
+\begin{lemma}\label{lem:digit}
+Over any field, for $N\ge1$, $E_{p,z,m}$ is invariant and is
+the image of $G_{H(z,m)}(N)$ under a product of linear maps.
+In particular,
+\[
+ \rank_K(E_{p,z,m})\le\rank_K(G_{H(z,m)}(N)),\qquad
+ \alpha_K(E_{p,z,m})\le\alpha_K(G_{H(z,m)}(N)).
+\]
+\end{lemma}
+\begin{proof}
+Permuting positions permutes the valid choices of sets bijectively.
+In the encoding of \cite[Proposition~12.3]{ITR}, use the injection
+$j\mapsto(*,j)$ into a singleton times $[N]$. The high-digit
+multisets are forced, so the sum over them has one term.
+
+Explicitly, order each possible set of positions of each type once
+and use this same convention on all legs. The map on leg $i$ sends
+a digit tuple to the indicator of words of content $p_i$ passing
+three tests. For each type involving $i$, the digits must list
+a set in the chosen order. All requested positions on this leg
+must be distinct. Each must carry the specified letter. Only digits
+visible to $i$ enter these tests. Every valid choice contributes
+once, also for repeated types. Including the content test implements
+extension by zero. This proves both inequalities.
+\end{proof}
+
+\subsection{The exact list}
+
+Call $z$ frequent for $p$ if $z_i$ occurs at least
+$\lfloor N/d_i\rfloor$ times in $p_i$ for each $i$.
+Choose such a $z(p)$ separately for every block by averaging.
+Our description allows the choice to depend on the entire tuple $p$.
+The following two results from \cite[Corollary~13.4 and
+Proposition~13.1]{ITR} are the inputs to the argument.
+Write $B=2^k\sum_i d_i$.
+\begin{enumerate}
+\item For each integer $D\ge0$, at all sufficiently large lengths,
+every invariant on a block with $\alpha_K(X)\le N^D$ in
+characteristic zero is a linear combination of feasible
+$E_{p,z,m}$ with $|m|\le kD$. This holds uniformly for all blocks,
+fields and frequent choices.
+\item For a combination with nonzero coefficients on its support
+and a length bound $U\ge1$ there, every supported $m$ satisfies
+\[
+ \alpha_K(G_{H(z,m)}(q))\le\alpha_K(X)
+ \quad\text{whenever }q\ge1,\quad BUq\le N.
+\]
+The corresponding feasible list is independent when $BU\le N$.
+These conclusions hold over arbitrary fields.
+\end{enumerate}
+
+\begin{theorem}[Basis of the sublevel span]\label{thm:span}
+Fix $s\ge0$. For all sufficiently large $N$, over every
+characteristic-zero field $K$, for every frequent choice $z(p)$, the linear
+span of invariant inputs with $\alpha_K(X)\le N^s$ has basis
+\begin{equation}\label{eq:list}
+ \left(E_{p,z(p),m}\ \middle|\ p\text{ any block},\
+ m\text{ feasible},\ \tau(H(z(p),m))\le s\right).
+\end{equation}
+Each list member itself meets the threshold. Keeping one $p$ gives
+the corresponding assertion on a prescribed block. Over $\Q$ the
+full list also spans $W(N^s)$ of Lemma~\ref{lem:hull}. Hence
+\[
+ \cost(N^s)=\Lrank\left(\sum_{(p,m)\text{ in }\eqref{eq:list}}
+                      e_{p,m}\otimes E_{p,z(p),m}\right).
+\]
+\end{theorem}
+\begin{proof}
+By Lemmas~\ref{lem:digit} and \ref{lem:width},
+$\alpha_K(E_{p,z,m})\le N^{\tau(H(z,m))}$, with coefficient one.
+This gives membership even for equality in the exponent condition.
+
+Conversely take $D=\lceil s\rceil$, $U=\max(1,kD)$ and
+$q=\lfloor N/(BU)\rfloor$. Restricting the input to a block
+preserves invariance and can only decrease asymptotic rank.
+Apply the short expansion on the block and remove zero
+coefficients. Extraction gives, for each remaining $m$,
+\[
+ q^{\tau(H(z,m))}\le N^s .
+\]
+There are only finitely many $(z,m)$ with $|m|\le U$.
+If $\tau=\tau(H(z,m))>s$, then for $N\ge BU$ this inequality
+forces $N^{\tau-s}\le(2BU)^\tau$, impossible for large $N$.
+Taking the largest of finitely many cutoffs proves the containment
+uniformly. The zero input needs no terms.
+
+Every member of \eqref{eq:list} has $|m|\le ks/2$, so independence
+on each block follows from extraction. Extension by zero preserves
+both ranks by restriction back to the block. It gives disjoint
+supports across blocks, and summing the extended restrictions
+recovers the input. Finally the counts over every $K$ are obtained
+by scalar extension of the rational counts. Lemma~\ref{lem:hull}
+now gives both inclusions for $W(N^s)$, and Lemma~\ref{lem:slices}
+gives the formula for the cost.
+\end{proof}
+
+\section{Recovering all contents at once}\label{sec:star}
+
+We prove Theorem~\ref{thm:cost}. For finite index sets $P_i$,
+introduce the tensor
+\begin{equation}\label{eq:joint}
+ \T_H(P;q)=
+  \sum_{p\in\prod_i P_i}\ \sum_{y:E(H)\to[q]}
+        e_p\otimes\bigotimes_i e_{(p_i,y|_{E(i)})}.
+\end{equation}
+Fixing the first coordinate to $p$ gives a slice. If
+$P_i=[q]^{a_i}$, grouping the $a_i$ new edge digits gives exactly
+$G_{H^+}(q)$ up to local reindexing and dummy slots. The first
+leg contains the entire tuple $p$. Splitting it into $k$ legs
+would change the optimization problem.
+
+For any choice of $z$ every allowed graph has a presentation
+$H(z,m)$. Choose one letter different from $z_i$ on each
+nontrivial leg. For an edge use these chosen letters at its
+vertices and $z_i$ elsewhere. Collect equal types, keeping their
+multiplicities. Conversely every such request list gives an allowed
+graph. Reindexing copies on all legs preserves both ranks, including
+after augmentation. We may therefore maximize over the finite list
+of pairs $(z,m)$ with $\tau(H(z,m))\le s$.
+
+\subsection{A common map for the upper bound}\label{sec:upper}
+
+Fix a pair $(z,m)$ in this list. Use all content sets for $P_i$,
+so $|P_i|=n_i$, and take $q=N$. Apply the tests of
+Lemma~\ref{lem:digit} to the edge digits on each leg, testing
+content against the local label $p_i$. The same maps work for
+every tuple $p$. The resulting slices include all entries of
+\eqref{eq:list} assigned to this pair, even when the choice of
+references depends on other legs. We can discard unused slices.
+
+Recording the counts of the $a_i$ nonreference letters gives an
+injection of $P_i$ into $\{0,\ldots,N\}^{a_i}$. For $N\ge1$ these
+labels fit in $[2N]^{a_i}$, also when $a_i=0$. Selecting the required
+labels and the first $N$ edge digits realizes \eqref{eq:joint} as
+a restriction at width $2N$. By Lemmas~\ref{lem:slices} and
+\ref{lem:width} the group costs at most
+\[
+ \Lrank(G_{H^+}(2N))
+ \le \Lrank(G_{H^+}(2))\,\Lrank(G_{H^+}(N)).
+\]
+Taking the union of the covers and summing over the fixed finite
+list gives the desired upper bound.
+
+\subsection{Private positions for the lower bound}\label{sec:lower}
+
+Fix $H=H(z,m)$ and put $t=|m|$, $D=2(t+A+1)$,
+$q=\lfloor N/D\rfloor$. Assume $N\ge D$. Allocate pairwise disjoint
+domains of $q$ positions each, one per edge copy and one per pair
+$(i,a)$ with $a\in I_i\setminus\{z_i\}$. They fit since
+$(t+A)q\le N/2$. The second kind are private to a leg.
+Figure~\ref{fig:domains} illustrates the selection.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=0.39cm,y=0.67cm,font=\small]
+ \foreach \i/\label in {0/{e_1},1/{e_2},2/{e_3},3/{(1,1)},4/{(2,1)},5/{(3,1)}} {
+   \node at (5*\i+2,3.1) {$\label$};
+   \foreach \j in {0,1,2} {
+     \draw[black!65] (5*\i,\j) rectangle ++(4,0.68);
+     \foreach \r in {1,2,3} \draw[black!40] (5*\i+\r,\j) -- ++(0,0.68);
+   }
+ }
+ \foreach \j/\i in {0/3,1/2,2/1} \node[left] at (-.25,\j+0.34) {leg $\i$};
+ \foreach \x/\y in {1/2,1/1,8/2,8/1,12/1,12/0}
+    \fill[ink] (\x+.5,\y+.34) circle[radius=2.7pt];
+ \foreach \x/\y in {15/2,16/2,20/1,25/0,26/0,27/0}
+    \fill[black!65] (\x+.18,\y+.14) rectangle ++(.64,.40);
+ \draw (0,-.2) -- ++(0,-.17) -- ++(14,0) -- ++(0,.17);
+ \draw (15,-.2) -- ++(0,-.17) -- ++(14,0) -- ++(0,.17);
+ \node at (7,-.8) {edge domains};
+ \node at (22,-.8) {private domains};
+\end{tikzpicture}
+\caption{A selection for binary legs at width four. Dots mark the
+letter $1$ in domains of the edges $12,12,23$, respectively.
+Squares encode the private counts $2,1,3$. Blanks carry $0$.
+Unused positions are omitted. Moving a dot within its domain
+preserves the content.}\label{fig:domains}
+\end{figure}
+
+On leg $i$ select words indexed by a tuple
+$p_i\in\{0,\ldots,q-1\}^{I_i\setminus\{z_i\}}$
+and digits $y_{i,e}\in[q]$ for incident edges $e$.
+Begin with $z_i$ everywhere. In the domain of an incident edge
+of type $v$, place $v_i$ at digit $y_{i,e}$. In private domain
+$(i,a)$ place $a$ on the first $p_{i,a}$ positions. The count
+of $a\ne z_i$ is
+\[
+ p_{i,a}+\#\{e:\text{the type of }e\text{ has }i\text{th letter }a\}.
+\]
+The content, say $c_i(p_i)$, determines $p_i$ and is independent
+of the incident digits. These digits are read off their separate
+domains, so the local selection is injective.
+
+For each $p$ use the tensor $E_{c(p),z,m}$, extended by zero.
+It is feasible by choosing agreeing digits. Even if the references
+are infrequent, Lemmas~\ref{lem:digit} and \ref{lem:width} put this
+rational invariant below the threshold $N^s$. Thus it belongs to
+$W(N^s)$. On the selected words its value vanishes on any content
+mismatch. At matching contents it is precisely the indicator that
+the digits agree within every edge.
+
+To see why, first label the requests. A request
+needs at least two participants and so cannot use a private position.
+Each leg $i$ has exactly $|E(i)|$ nonreference positions in edge
+domains, all required by its $|E(i)|$ incidences. Every edge
+domain must therefore be used. The $t$ requests use the $t$
+domains bijectively. A domain's unique request must involve all
+its vertices and match their prescribed letters. No further vertex
+can participate there. Hence the digits must agree and the types
+must coincide. Conversely, agreement allows each copy to use
+its own domain. Permutations within each type give exactly
+$\prod_v m_v!$ labelled choices, or one unlabelled choice.
+This reasoning includes repeated types, isolated vertices and
+the empty assignment.
+
+The same selected coordinates work for every $p$. We have recovered
+all slices of $\T_H(([q]^{a_i})_i;q)$ after identifying the private
+labels with $[q]^{a_i}$. Local projection of a common pure generator
+gives a pure tensor or zero. Lemmas~\ref{lem:slices} and
+\ref{lem:hull} yield
+\[
+ \Lrank(G_{H^+}(q))\le\cost(N^s).
+\]
+As $N\le2Dq$, Lemma~\ref{lem:width} gives
+\[
+ \Lrank(G_{H^+}(N))
+ \le \Lrank(G_{H^+}(2D))\,\cost(N^s).
+\]
+Take the largest constant over the finite list. Together with the
+upper bound this proves the first comparison in
+Theorem~\ref{thm:cost}. Lemma~\ref{lem:width} applied to the
+finite maximum proves the exponent statement.
+\hfill$\square$
+
+\section{The first increase for matrices}\label{sec:first}
+
+We prove Theorem~\ref{thm:first}. For two legs, tensor rank and
+asymptotic rank both equal matrix rank. Indeed a basis of the column
+space provides a decomposition with that many terms, and the column
+flattening bounds asymptotic rank from below by the same number.
+We first find coordinates for the entire sublevel span. Then we
+measure the cost of covering that span by rank-one matrices.
+
+\subsection{Reducing the support}\label{sec:reduce}
+
+Let $N=h+1$ be sufficiently large. Choose frequent references
+$z_i(p_i)$ depending only on the individual contents and occurring
+in those contents. On each block, restrict a matrix of rank
+$u'<q_N^2$. Since $u'< N^2$, the short expansion with $D=2$ has
+length bound four. Extraction at width $q_N$ is allowed because
+$B=4(d_1+d_2)$ and $4Bq_N\le N$. Every edge joins both legs,
+so its graph with $|m|$ edges gives an identity matrix of size
+$q_N^{|m|}$. Consequently each supported $m$ satisfies
+$q_N^{|m|}\le u'<q_N^2$, forcing $|m|\le1$.
+As usual a zero restriction needs no support.
+
+For one leg let $c_p(x)=[\cnt(x)=p]$, where brackets denote
+indicators. In addition to $c_pc_r\tr$ the only possible
+terms on block $(p,r)$ are the overlaps
+\[
+ C_{p,a;r,b}(x,y)=c_p(x)c_r(y)\sum_{j=1}^N[x(j)=a][y(j)=b].
+\]
+Here $a,b$ are present letters different from the respective
+references. With a single request, choosing its position accounts
+for the entire overlap.
+
+\subsection{Common coordinates}\label{sec:coords}
+
+On one leg of size $d$, let $\mathcal D$ consist of the pairs
+$(p,a)$ of a content and a present nonreference letter. All pairs
+of a content and a present letter correspond bijectively to a letter
+and a content of length $N-1$, by deleting one copy of that letter.
+Remove one reference pair per content to get
+\[
+ |\mathcal D|=d\binom{N+d-2}{d-1}-\binom{N+d-1}{d-1}.
+\]
+Thus $|\mathcal D_i|=m_i$. It is positive when $N,d\ge2$, by
+taking a content with two distinct letters.
+
+For a pair $(p,a)$ write $p_a$ for the multiplicity of $a$.
+On both legs use the $c_p$ as the first group of columns. For each
+$(p,a)\in\mathcal D_i$ use $h$ further columns, indexed by
+$1\le j\le h$. Take the first and second sets of columns to be
+\begin{align*}
+ F_{p,a,j}(x)&=c_p(x)\big([x(j)=a]-[x(N)=a]\big),\\
+ G_{p,a,j}(x)&=c_p(x)\big([x(j)=a]-p_a/N\big).
+\end{align*}
+Denote the resulting matrices of columns by $L_1,L_2$.
+
+\begin{lemma}\label{lem:coords}
+Each $L_i$ is a rational injection and remains injective in
+characteristic zero. For every admissible pair of pairs,
+\[
+ \sum_{j=1}^h F_{p,a,j}G_{r,b,j}\tr
+    =D_{p,a;r,b}
+    \coloneqq C_{p,a;r,b}-\frac{p_a r_b}{N}c_pc_r\tr .
+\]
+\end{lemma}
+\begin{proof}
+In a linear relation fix $(p,a)$ and denote its $h$ coefficients
+by $v_j$. Take a word in block $p$ with $a$ at $j$ and the reference
+at $N$. Such a word exists by permuting a representative.
+Subtract the relation evaluated on the word with those letters
+exchanged. Other letter columns cancel. For the $G$ columns this
+gives $v_j=0$. For the $F$ columns it gives
+$v_j+\sum_\ell v_\ell=0$. Summing over $j$ gives
+$N\sum_\ell v_\ell=0$, hence again all $v_j=0$. Only the disjoint
+content indicators remain, and each content has a representative.
+
+For the identity work on block $(p,r)$ and put $x_j=[x(j)=a]$,
+$y_j=[y(j)=b]$. The summand $(x_j-x_N)(y_j-r_b/N)$ vanishes
+at $j=N$. In the sum through $N$ the $x_N$ term cancels since
+$\sum_j y_j=r_b$. The remaining sum is
+$\sum_j x_jy_j-p_a r_b/N$, as required. Off the block both
+sides vanish.
+\end{proof}
+
+Let $A_0$ and $D_0$ vary over matrices of sizes $n_1\times n_2$
+and $m_1\times m_2$. The span of the block indicators and overlaps
+is precisely the set of matrices
+\begin{equation}\label{eq:blocks}
+ L_1
+ \begin{pmatrix}A_0&0\\0&D_0\otimes I_h\end{pmatrix}
+ L_2\tr .
+\end{equation}
+Indeed the images of the matrix units are the indicators and the
+centered overlaps of Lemma~\ref{lem:coords}. Left inverses of the
+injections preserve the rank. The column space of the middle matrix
+is a direct sum of the column space of $A_0$ and $h$ copies of the
+column space of $D_0$, grouped by their position index. Its rank is
+\[
+ \rank_K(A_0)+h\rank_K(D_0).
+\]
+In particular $D_0=0$ below $h$. Each indicator is invariant of
+rank one. At $u=h$ every centered overlap is available, since each
+is invariant and has rank $h$. Thus for $1\le u<h$ the sublevel
+span consists of \eqref{eq:blocks} with $D_0=0$. For
+$h\le u<q_N^2$ it consists of all of \eqref{eq:blocks}.
+This describes the spans. Individual matrices still have to meet the rank bound. The witnesses are rational and
+their scalar extensions are the displayed functions, so the same
+descriptions over $\Q$ give $W(u)$.
+
+\subsection{The cost of the two blocks}\label{sec:projection}
+
+The indicators are independent by disjointness. Below $h$ they
+give the optimal $n_1n_2$ terms. For the second block, gathering
+the slices $E_{a,b}\otimes I_h$ indexed by matrix units
+$E_{a,b}$ of size $m_1\times m_2$ gives precisely
+$\MM(m_1,h,m_2)$. Here $a,b$ index the marked pairs in the two
+sets $\mathcal D_i$. By Lemma~\ref{lem:slices} a cover for these
+slices of size $\Lrank(\MM(m_1,h,m_2))$ suffices. Apply the
+injections and adjoin the indicators.
+
+For the reverse inequality take $t$ pure matrices covering both
+blocks and let $V$ be their span. Apply left inverses of $L_i$
+and retain the bottom-right block. The resulting linear map
+$\pi$ sends each generator to a pure matrix or zero. Its kernel
+on $V$ contains the $n_1n_2$ independent indicators. Thus
+\[
+ \dim\pi(V)\le t-n_1n_2 .
+\]
+Choose a basis of $\pi(V)$ among the projected generators.
+It covers all $E_{a,b}\otimes I_h$, so
+Lemma~\ref{lem:slices} forces its size to be at least
+$\Lrank(\MM(m_1,h,m_2))$. This proves the claimed addition of
+costs by a kernel computation. Both blocks together give nested
+optimal covering sets, so the basis selection in Section~\ref{sec:cost}
+attains the costs in a single order.
+
+The multiplication tensor has a nonzero entry since both $m_i$
+and $h$ are positive. Also $N^{2-\eps}<q_N^2$ eventually for
+every fixed $\eps>0$, since $q_N\ge N/(32(d_1+d_2))$ once
+$N\ge16(d_1+d_2)$. In particular the interval includes $h$ and $N$
+eventually. With two binary alphabets the counts simplify to
+$n_i=N+1$, $m_i=N-1$, proving \eqref{eq:binary}.
+
+Finally suppose one alphabet has size one. On that leg there is
+only one word. On the other, any two words of equal content are
+related by a permutation. Thus every invariant is constant on
+each block. The block indicators give both bounds for $u\ge1$
+at every length. This completes the proof of
+Theorem~\ref{thm:first}.\hfill$\square$
+
+\section{Rectangular matrix multiplication}\label{sec:rect}
+
+Take nonnegative integers $a,b,c$. Put $a$ edges between
+vertices $0$ and $1$, $b$ between $1$ and $2$, and $c$ between
+$2$ and $0$.
+Define $\omega_{\Q}(a,b,c)$ to be its $\tau$.
+Grouping the three sets of digits, the coordinate of leg $0$ is
+$(p,r)$, that of leg $1$ is $(p,j)$, and that of leg $2$ is
+$(r,j)$. Thus its tensor at width $q$ is precisely
+$\MM(q^a,q^b,q^c)$ after reindexing. In particular
+\begin{equation}\label{eq:omega}
+ \begin{aligned}
+ \omega_{\Q}(a,b,c)&=\log_2\alpha_{\Q}(\MM(2^a,2^b,2^c)),\\
+ \Lrank(\MM(q^a,q^b,q^c))&=q^{\omega_{\Q}(a,b,c)+o(1)}
+       \qquad(q\to\infty)
+ \end{aligned}
+\end{equation}
+by Lemma~\ref{lem:width}.
+
+\begin{corollary}\label{cor:two}
+For $k=2$, $s\ge0$ and $d_1,d_2\ge2$,
+\[
+ \Phi_{\dd}(s)=\omega_{\Q}(d_1-1,\lfloor s\rfloor,d_2-1).
+\]
+If a leg has one letter, then $\Phi_{\dd}(s)=A$.
+\end{corollary}
+\begin{proof}
+Every permitted edge joins the two legs. With $r$ copies,
+$G_H(q)$ is the identity of size $q^r$, so $\tau(H)=r$.
+After augmentation the exponents are nondecreasing in $r$
+by fixing extra digits to the dummy value. The maximum occurs at
+$r=\lfloor s\rfloor$. With a one-letter leg the only graph is empty.
+\end{proof}
+
+\paragraph{Numerical application of an external result.}
+We specify the input carefully because \cite[Theorem~1]{VW} is
+stated for arithmetic exponents. We use the rank calculation in
+\cite[Sections~4 and 4.1]{VW}, before the passage to arithmetic
+complexity. At a fixed integer format the weights are the base-two
+logarithms of the dimensions. For positive integral $a,b,c$ with
+$ab<(a+b)c$ and the other two cyclic inequalities, its positive-arm
+case over $\Q$ gives
+\begin{equation}\label{eq:external}
+ \log_2\alpha_{\Q}(\MM(2^a,2^b,2^c))
+    =\frac{(ab+ac+bc)^2}{4abc}.
+\end{equation}
+We use this external equality only in the remainder of this section.
+The Lean development treats it as the explicit premise of the
+numerical application.
+
+Take $d_1=d_2=2$ and $r=\lfloor s\rfloor$.
+For $r=0$ the exponent is $2$ directly. For $r\ge1$ the triple
+$(1,r,1)$ satisfies all three strict inequalities. By
+Corollary~\ref{cor:two}, \eqref{eq:omega} and \eqref{eq:external},
+\[
+ \Phi_{(2,2)}(s)=\frac{(2r+1)^2}{4r}
+                =1+r+\frac{1}{4r}.
+\]
+This is the specialization of \cite[Corollary~2]{VW}.
+It gives $9/4$ at $s=1$ and $25/8$ at $s=2$.
+In particular, the exponent of $\cost(N)$ is the square
+multiplication exponent by Corollary~\ref{cor:two}, and the
+external value gives $\cost(N)\le N^{5/2}<N^3$ eventually by
+taking $\eps=1/4$ in Theorem~\ref{thm:cost}.
+The recovery formula \eqref{eq:binary} is independent of this
+evaluation.
+
+\section{Choosing a basis once}\label{sec:order}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+Write $d$ for the ambient dimension. The spaces $W(u)$ of
+Lemma~\ref{lem:hull} form a chain, with at most $d+1$ distinct
+members because a proper inclusion increases dimension.
+Both settings have $m=\mu(1)\ge1$, since the all-ones tensor is
+a nonzero invariant of rank one. Also $\mu(u)\le d$ by the
+coordinate basis.
+
+For each $j=0,\ldots,d$ take a minimum cover $S_j$ of the largest
+member of the chain of cost at most $2^j m$. It exists because
+the chain is finite and $W(1)$ qualifies. This argument also
+works at a cut where no largest threshold is available.
+Apply the basis selection of Section~\ref{sec:cost} to the nested
+sets $\bigcup_{\ell=0}^j S_\ell$.
+
+For $u\ge1$ take the least $j$ with $\mu(u)\le2^j m$.
+The prefix obtained by this stage covers $W(u)$ and has length
+at most
+\[
+ \sum_{\ell=0}^j 2^\ell m=2^{j+1}m-m .
+\]
+When $j=0$, minimality gives exact equality with $m$.
+Otherwise $2^{j-1}m<\mu(u)$, so the displayed bound is
+strictly less than $4\mu(u)$. Every prefix itself supplies a
+cover, proving the lower bound. Choose one such basis for each
+length. Theorem~\ref{thm:cost} absorbs the factor four in the
+exponent for each fixed $s$.
+\end{proof}
+
+\begin{proposition}[Relative prefix bounds]\label{prop:relative}
+Let $J_N$ be the largest integer $j\le N$ such that every
+invariant on any prescribed block of asymptotic rank $<2^j$
+is constant, uniformly in the field. This maximum exists for large $N$ and $J_N\to\infty$.
+In either setting let $Q_N$ be $1$ on a block and $L_N$ on
+full words. With the corresponding sequence $\delta_N\to0$
+from \cite[Theorem~1.1]{ITR}, the orders of
+Theorem~\ref{thm:order} have the following property at all
+sufficiently large lengths, uniformly in the field and the
+contents. Each invariant $X$ of asymptotic rank $\alpha$
+lies in the span of the first $b$ basis terms for some $b$
+satisfying
+\[
+ \rank_K(X)\le b\le Q_N\alpha^{1+\delta_N+2/J_N}.
+\]
+For $X=0$ take $b=0$.
+\end{proposition}
+\begin{proof}
+For any fixed $j$, \cite[Lemma~15.2]{ITR} gives the required
+constancy eventually. Thus $J_N$ exists and tends to infinity.
+For $1\le u<2^{J_N}$ the cost on a block is one. Restricting
+to each block gives a cover by the $L_N$ indicators on full
+words, and those indicators themselves are required in the
+span. The full cost is therefore $L_N$.
+
+For nonzero $X$ one has $\alpha\ge1$. The earlier basis bound
+implies $\mu(u)\le Q_N u^{1+\delta_N}$, since the same prefix
+up to this bound covers all inputs below or at $u$. Use
+$b=P_B(\alpha)$. Below $2^{J_N}$ the new order is exact by
+Theorem~\ref{thm:order}. At or above it, the loss of a factor
+four is absorbed by $\alpha^{2/J_N}$. In either case membership
+in a prefix yields the ordinary rank bound after extension of
+scalars.
+\end{proof}
+
+{\raggedright
+\paragraph{Formalization.}
+The Lean proofs are in the namespace
+\texttt{CommonGeneratorThresholds}. The main entry points are
+\texttt{polynomial\_span\_eq}, \texttt{polynomial\_cost\_bounds},
+\texttt{polynomial\_cost\_rate}, \texttt{first\_transition},
+\texttt{strict\_jump}, \texttt{ordered\_competitive} and
+\texttt{simultaneous\_rate}. The repository's README gives a
+section guide. We use the fixed source version of \cite{ITR}
+listed below. Only the numerical application invokes
+\texttt{RectangularInput}.\par}
+
+\paragraph{Acknowledgments.}
+OpenAI Codex assisted with the proofs, Lean formalization and writing.
+A proposal from ChatGPT motivated the choice of questions.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{BL}
+J.~Buczy\'nski and J.~M.~Landsberg,
+\emph{Ranks of tensors and a generalization of secant varieties},
+\href{https://arxiv.org/abs/0909.4262v5}{arXiv:0909.4262v5}, 2012.
+\bibitem{CVZ}
+M.~Christandl, P.~Vrana and J.~Zuiddam,
+\emph{Asymptotic tensor rank of graph tensors: beyond matrix multiplication},
+\href{https://arxiv.org/abs/1609.07476}{arXiv:1609.07476}.
+\bibitem{ITR}
+Y.~Odagiri,
+\emph{Uniform Rank Bounds and Common Rank-One Bases for
+Permutation-Invariant Tensors},
+\href{https://github.com/ixixi/invariant-tensor-rank/tree/c514cbc690f52348b7eb5829a9b6792c8b4e13e4}{preprint and Lean sources, commit c514cbc}, 2026.
+\bibitem{VW}
+V.~Vassilevska Williams,
+\emph{The exponents for rectangular matrix multiplication are also tight},
+\href{https://people.csail.mit.edu/virgi/rectangularmultopt.pdf}{preprint},
+Theorem~1, Corollary~2 and Sections~4--4.1.
+\bibitem{Zhou}
+H.~Zhou, \emph{Asymptotic Spectral Geometry and the Complexity of Tensors},
+\href{https://arxiv.org/abs/2611.38525v3}{arXiv:2611.38525v3}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,13 @@
+name = "common-generator-thresholds"
+version = "0.1.0"
+defaultTargets = ["CommonGeneratorThresholds"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "invariant-tensor-rank"
+path = "vendor/invariant-tensor-rank"
+
+[[lean_lib]]
+name = "CommonGeneratorThresholds"

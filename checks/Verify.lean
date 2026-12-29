@@ -1,0 +1,1367 @@
+import CommonGeneratorThresholds
+
+open CommonGeneratorThresholds
+
+#check CommonGeneratorThresholds.augmented
+#print CommonGeneratorThresholds.augmented
+#print axioms CommonGeneratorThresholds.augmented
+
+#check CommonGeneratorThresholds.augmentedFintype
+#print CommonGeneratorThresholds.augmentedFintype
+#print axioms CommonGeneratorThresholds.augmentedFintype
+
+#check CommonGeneratorThresholds.sliceFamily
+#print CommonGeneratorThresholds.sliceFamily
+#print axioms CommonGeneratorThresholds.sliceFamily
+
+#check CommonGeneratorThresholds.Covers
+#print CommonGeneratorThresholds.Covers
+#print axioms CommonGeneratorThresholds.Covers
+
+#check CommonGeneratorThresholds.cover_of_slices
+#print CommonGeneratorThresholds.cover_of_slices
+#print axioms CommonGeneratorThresholds.cover_of_slices
+
+#check CommonGeneratorThresholds.rank_of_slices_le
+#print CommonGeneratorThresholds.rank_of_slices_le
+#print axioms CommonGeneratorThresholds.rank_of_slices_le
+
+#check CommonGeneratorThresholds.exists_cover
+#print CommonGeneratorThresholds.exists_cover
+#print axioms CommonGeneratorThresholds.exists_cover
+
+#check CommonGeneratorThresholds.commonCost
+#print CommonGeneratorThresholds.commonCost
+#print axioms CommonGeneratorThresholds.commonCost
+
+#check CommonGeneratorThresholds.commonCost_spec
+#print CommonGeneratorThresholds.commonCost_spec
+#print axioms CommonGeneratorThresholds.commonCost_spec
+
+#check CommonGeneratorThresholds.commonCost_le
+#print CommonGeneratorThresholds.commonCost_le
+#print axioms CommonGeneratorThresholds.commonCost_le
+
+#check CommonGeneratorThresholds.commonCost_eq_rank
+#print CommonGeneratorThresholds.commonCost_eq_rank
+#print axioms CommonGeneratorThresholds.commonCost_eq_rank
+
+#check CommonGeneratorThresholds.digitEmbedding
+#print CommonGeneratorThresholds.digitEmbedding
+#print axioms CommonGeneratorThresholds.digitEmbedding
+
+#check CommonGeneratorThresholds.oneDigit_restriction
+#print CommonGeneratorThresholds.oneDigit_restriction
+#print axioms CommonGeneratorThresholds.oneDigit_restriction
+
+#check CommonGeneratorThresholds.oneDigit_padded
+#print CommonGeneratorThresholds.oneDigit_padded
+#print axioms CommonGeneratorThresholds.oneDigit_padded
+
+#check CommonGeneratorThresholds.oneDigit_bounds
+#print CommonGeneratorThresholds.oneDigit_bounds
+#print axioms CommonGeneratorThresholds.oneDigit_bounds
+
+#check CommonGeneratorThresholds.width_pull
+#print CommonGeneratorThresholds.width_pull
+#print axioms CommonGeneratorThresholds.width_pull
+
+#check CommonGeneratorThresholds.width_mono
+#print CommonGeneratorThresholds.width_mono
+#print axioms CommonGeneratorThresholds.width_mono
+
+#check CommonGeneratorThresholds.width_product
+#print CommonGeneratorThresholds.width_product
+#print axioms CommonGeneratorThresholds.width_product
+
+#check CommonGeneratorThresholds.width_mul
+#print CommonGeneratorThresholds.width_mul
+#print axioms CommonGeneratorThresholds.width_mul
+
+#check CommonGeneratorThresholds.width_tensor_power
+#print CommonGeneratorThresholds.width_tensor_power
+#print axioms CommonGeneratorThresholds.width_tensor_power
+
+#check CommonGeneratorThresholds.width_power
+#print CommonGeneratorThresholds.width_power
+#print axioms CommonGeneratorThresholds.width_power
+
+#check CommonGeneratorThresholds.width_power_le
+#print CommonGeneratorThresholds.width_power_le
+#print axioms CommonGeneratorThresholds.width_power_le
+
+#check CommonGeneratorThresholds.width_pos
+#print CommonGeneratorThresholds.width_pos
+#print axioms CommonGeneratorThresholds.width_pos
+
+#check CommonGeneratorThresholds.le_of_power_comparison
+#print CommonGeneratorThresholds.le_of_power_comparison
+#print axioms CommonGeneratorThresholds.le_of_power_comparison
+
+#check CommonGeneratorThresholds.tau
+#print CommonGeneratorThresholds.tau
+#print axioms CommonGeneratorThresholds.tau
+
+#check CommonGeneratorThresholds.tau_nonneg
+#print CommonGeneratorThresholds.tau_nonneg
+#print axioms CommonGeneratorThresholds.tau_nonneg
+
+#check CommonGeneratorThresholds.dyadic_squeeze
+#print CommonGeneratorThresholds.dyadic_squeeze
+#print axioms CommonGeneratorThresholds.dyadic_squeeze
+
+#check CommonGeneratorThresholds.width_rational
+#print CommonGeneratorThresholds.width_rational
+#print axioms CommonGeneratorThresholds.width_rational
+
+#check CommonGeneratorThresholds.broadcast_cast
+#print CommonGeneratorThresholds.broadcast_cast
+#print axioms CommonGeneratorThresholds.broadcast_cast
+
+#check CommonGeneratorThresholds.width_rate
+#print CommonGeneratorThresholds.width_rate
+#print axioms CommonGeneratorThresholds.width_rate
+
+#check CommonGeneratorThresholds.eventual_power
+#print CommonGeneratorThresholds.eventual_power
+#print axioms CommonGeneratorThresholds.eventual_power
+
+#check CommonGeneratorThresholds.width_rank_bound
+#print CommonGeneratorThresholds.width_rank_bound
+#print axioms CommonGeneratorThresholds.width_rank_bound
+
+#check CommonGeneratorThresholds.width_rank_rate
+#print CommonGeneratorThresholds.width_rank_rate
+#print axioms CommonGeneratorThresholds.width_rank_rate
+
+#check CommonGeneratorThresholds.incidenceGraph
+#print CommonGeneratorThresholds.incidenceGraph
+#print axioms CommonGeneratorThresholds.incidenceGraph
+
+#check CommonGeneratorThresholds.incident
+#print CommonGeneratorThresholds.incident
+#print axioms CommonGeneratorThresholds.incident
+
+#check CommonGeneratorThresholds.incidence_tau_bounds
+#print CommonGeneratorThresholds.incidence_tau_bounds
+#print axioms CommonGeneratorThresholds.incidence_tau_bounds
+
+#check CommonGeneratorThresholds.short_of_tau
+#print CommonGeneratorThresholds.short_of_tau
+#print axioms CommonGeneratorThresholds.short_of_tau
+
+#check CommonGeneratorThresholds.groups
+#print CommonGeneratorThresholds.groups
+#print axioms CommonGeneratorThresholds.groups
+
+#check CommonGeneratorThresholds.groups_finite
+#print CommonGeneratorThresholds.groups_finite
+#print axioms CommonGeneratorThresholds.groups_finite
+
+#check CommonGeneratorThresholds.separate_rate
+#print CommonGeneratorThresholds.separate_rate
+#print axioms CommonGeneratorThresholds.separate_rate
+
+#check CommonGeneratorThresholds.width_floor
+#print CommonGeneratorThresholds.width_floor
+#print axioms CommonGeneratorThresholds.width_floor
+
+#check CommonGeneratorThresholds.widthFactor
+#print CommonGeneratorThresholds.widthFactor
+#print axioms CommonGeneratorThresholds.widthFactor
+
+#check CommonGeneratorThresholds.widthFactor_pos
+#print CommonGeneratorThresholds.widthFactor_pos
+#print axioms CommonGeneratorThresholds.widthFactor_pos
+
+#check CommonGeneratorThresholds.extraction_size
+#print CommonGeneratorThresholds.extraction_size
+#print axioms CommonGeneratorThresholds.extraction_size
+
+#check CommonGeneratorThresholds.Ready
+#print CommonGeneratorThresholds.Ready
+#print axioms CommonGeneratorThresholds.Ready
+
+#check CommonGeneratorThresholds.eventually_ready
+#print CommonGeneratorThresholds.eventually_ready
+#print axioms CommonGeneratorThresholds.eventually_ready
+
+#check CommonGeneratorThresholds.level
+#print CommonGeneratorThresholds.level
+#print axioms CommonGeneratorThresholds.level
+
+#check CommonGeneratorThresholds.level_subset
+#print CommonGeneratorThresholds.level_subset
+#print axioms CommonGeneratorThresholds.level_subset
+
+#check CommonGeneratorThresholds.levelFinite
+#print CommonGeneratorThresholds.levelFinite
+#print axioms CommonGeneratorThresholds.levelFinite
+
+#check CommonGeneratorThresholds.blockEntry
+#print CommonGeneratorThresholds.blockEntry
+#print axioms CommonGeneratorThresholds.blockEntry
+
+#check CommonGeneratorThresholds.blockSet
+#print CommonGeneratorThresholds.blockSet
+#print axioms CommonGeneratorThresholds.blockSet
+
+#check CommonGeneratorThresholds.fullSet
+#print CommonGeneratorThresholds.fullSet
+#print axioms CommonGeneratorThresholds.fullSet
+
+#check CommonGeneratorThresholds.Index
+#print CommonGeneratorThresholds.Index
+#print axioms CommonGeneratorThresholds.Index
+
+#check CommonGeneratorThresholds.entry
+#print CommonGeneratorThresholds.entry
+#print axioms CommonGeneratorThresholds.entry
+
+#check CommonGeneratorThresholds.incidence_bound
+#print CommonGeneratorThresholds.incidence_bound
+#print axioms CommonGeneratorThresholds.incidence_bound
+
+#check CommonGeneratorThresholds.block_independent
+#print CommonGeneratorThresholds.block_independent
+#print axioms CommonGeneratorThresholds.block_independent
+
+#check CommonGeneratorThresholds.block_expansion
+#print CommonGeneratorThresholds.block_expansion
+#print axioms CommonGeneratorThresholds.block_expansion
+
+#check CommonGeneratorThresholds.block_span_eq
+#print CommonGeneratorThresholds.block_span_eq
+#print axioms CommonGeneratorThresholds.block_span_eq
+
+#check CommonGeneratorThresholds.restrict_mem
+#print CommonGeneratorThresholds.restrict_mem
+#print axioms CommonGeneratorThresholds.restrict_mem
+
+#check CommonGeneratorThresholds.padded_independent
+#print CommonGeneratorThresholds.padded_independent
+#print axioms CommonGeneratorThresholds.padded_independent
+
+#check CommonGeneratorThresholds.pad_mem_span
+#print CommonGeneratorThresholds.pad_mem_span
+#print axioms CommonGeneratorThresholds.pad_mem_span
+
+#check CommonGeneratorThresholds.span_at_length
+#print CommonGeneratorThresholds.span_at_length
+#print axioms CommonGeneratorThresholds.span_at_length
+
+#check CommonGeneratorThresholds.polynomial_span_eq
+#print CommonGeneratorThresholds.polynomial_span_eq
+#print axioms CommonGeneratorThresholds.polynomial_span_eq
+
+#check CommonGeneratorThresholds.rational_extend
+#print CommonGeneratorThresholds.rational_extend
+#print axioms CommonGeneratorThresholds.rational_extend
+
+#check CommonGeneratorThresholds.rational_project
+#print CommonGeneratorThresholds.rational_project
+#print axioms CommonGeneratorThresholds.rational_project
+
+#check CommonGeneratorThresholds.rational_iff
+#print CommonGeneratorThresholds.rational_iff
+#print axioms CommonGeneratorThresholds.rational_iff
+
+#check CommonGeneratorThresholds.Family
+#print CommonGeneratorThresholds.Family
+#print axioms CommonGeneratorThresholds.Family
+
+#check CommonGeneratorThresholds.fullFamily
+#print CommonGeneratorThresholds.fullFamily
+#print axioms CommonGeneratorThresholds.fullFamily
+
+#check CommonGeneratorThresholds.blockFamily
+#print CommonGeneratorThresholds.blockFamily
+#print axioms CommonGeneratorThresholds.blockFamily
+
+#check CommonGeneratorThresholds.universalSpan
+#print CommonGeneratorThresholds.universalSpan
+#print axioms CommonGeneratorThresholds.universalSpan
+
+#check CommonGeneratorThresholds.hull
+#print CommonGeneratorThresholds.hull
+#print axioms CommonGeneratorThresholds.hull
+
+#check CommonGeneratorThresholds.price
+#print CommonGeneratorThresholds.price
+#print axioms CommonGeneratorThresholds.price
+
+#check CommonGeneratorThresholds.wordCost
+#print CommonGeneratorThresholds.wordCost
+#print axioms CommonGeneratorThresholds.wordCost
+
+#check CommonGeneratorThresholds.hull_le
+#print CommonGeneratorThresholds.hull_le
+#print axioms CommonGeneratorThresholds.hull_le
+
+#check CommonGeneratorThresholds.hull_mono
+#print CommonGeneratorThresholds.hull_mono
+#print axioms CommonGeneratorThresholds.hull_mono
+
+#check CommonGeneratorThresholds.price_spec
+#print CommonGeneratorThresholds.price_spec
+#print axioms CommonGeneratorThresholds.price_spec
+
+#check CommonGeneratorThresholds.price_le
+#print CommonGeneratorThresholds.price_le
+#print axioms CommonGeneratorThresholds.price_le
+
+#check CommonGeneratorThresholds.price_mono
+#print CommonGeneratorThresholds.price_mono
+#print axioms CommonGeneratorThresholds.price_mono
+
+#check CommonGeneratorThresholds.of_lift
+#print CommonGeneratorThresholds.of_lift
+#print axioms CommonGeneratorThresholds.of_lift
+
+#check CommonGeneratorThresholds.cast_incidence
+#print CommonGeneratorThresholds.cast_incidence
+#print axioms CommonGeneratorThresholds.cast_incidence
+
+#check CommonGeneratorThresholds.incidence_mem_hull
+#print CommonGeneratorThresholds.incidence_mem_hull
+#print axioms CommonGeneratorThresholds.incidence_mem_hull
+
+#check CommonGeneratorThresholds.polynomial_hull
+#print CommonGeneratorThresholds.polynomial_hull
+#print axioms CommonGeneratorThresholds.polynomial_hull
+
+#check CommonGeneratorThresholds.polynomial_cost
+#print CommonGeneratorThresholds.polynomial_cost
+#print axioms CommonGeneratorThresholds.polynomial_cost
+
+#check CommonGeneratorThresholds.full_prefix
+#print CommonGeneratorThresholds.full_prefix
+#print axioms CommonGeneratorThresholds.full_prefix
+
+#check CommonGeneratorThresholds.prefixCost
+#print CommonGeneratorThresholds.prefixCost
+#print axioms CommonGeneratorThresholds.prefixCost
+
+#check CommonGeneratorThresholds.prefix_spec
+#print CommonGeneratorThresholds.prefix_spec
+#print axioms CommonGeneratorThresholds.prefix_spec
+
+#check CommonGeneratorThresholds.prefix_le
+#print CommonGeneratorThresholds.prefix_le
+#print axioms CommonGeneratorThresholds.prefix_le
+
+#check CommonGeneratorThresholds.price_le_prefix
+#print CommonGeneratorThresholds.price_le_prefix
+#print axioms CommonGeneratorThresholds.price_le_prefix
+
+#check CommonGeneratorThresholds.initial_optimal
+#print CommonGeneratorThresholds.initial_optimal
+#print axioms CommonGeneratorThresholds.initial_optimal
+
+#check CommonGeneratorThresholds.price_bound
+#print CommonGeneratorThresholds.price_bound
+#print axioms CommonGeneratorThresholds.price_bound
+
+#check CommonGeneratorThresholds.hull_dim_le
+#print CommonGeneratorThresholds.hull_dim_le
+#print axioms CommonGeneratorThresholds.hull_dim_le
+
+#check CommonGeneratorThresholds.chain_size
+#print CommonGeneratorThresholds.chain_size
+#print axioms CommonGeneratorThresholds.chain_size
+
+#check CommonGeneratorThresholds.budget_cover
+#print CommonGeneratorThresholds.budget_cover
+#print axioms CommonGeneratorThresholds.budget_cover
+
+#check CommonGeneratorThresholds.geometric_budget
+#print CommonGeneratorThresholds.geometric_budget
+#print axioms CommonGeneratorThresholds.geometric_budget
+
+#check CommonGeneratorThresholds.budget_index
+#print CommonGeneratorThresholds.budget_index
+#print axioms CommonGeneratorThresholds.budget_index
+
+#check CommonGeneratorThresholds.Competitive
+#print CommonGeneratorThresholds.Competitive
+#print axioms CommonGeneratorThresholds.Competitive
+
+#check CommonGeneratorThresholds.ordered_competitive
+#print CommonGeneratorThresholds.ordered_competitive
+#print axioms CommonGeneratorThresholds.ordered_competitive
+
+#check CommonGeneratorThresholds.price_positive
+#print CommonGeneratorThresholds.price_positive
+#print axioms CommonGeneratorThresholds.price_positive
+
+#check CommonGeneratorThresholds.prefix_mono
+#print CommonGeneratorThresholds.prefix_mono
+#print axioms CommonGeneratorThresholds.prefix_mono
+
+#check CommonGeneratorThresholds.price_of_near
+#print CommonGeneratorThresholds.price_of_near
+#print axioms CommonGeneratorThresholds.price_of_near
+
+#check CommonGeneratorThresholds.relative_prefix
+#print CommonGeneratorThresholds.relative_prefix
+#print axioms CommonGeneratorThresholds.relative_prefix
+
+#check CommonGeneratorThresholds.Low
+#print CommonGeneratorThresholds.Low
+#print axioms CommonGeneratorThresholds.Low
+
+#check CommonGeneratorThresholds.cutIndex
+#print CommonGeneratorThresholds.cutIndex
+#print axioms CommonGeneratorThresholds.cutIndex
+
+#check CommonGeneratorThresholds.cutIndex_growth
+#print CommonGeneratorThresholds.cutIndex_growth
+#print axioms CommonGeneratorThresholds.cutIndex_growth
+
+#check CommonGeneratorThresholds.adjusted_decay
+#print CommonGeneratorThresholds.adjusted_decay
+#print axioms CommonGeneratorThresholds.adjusted_decay
+
+#check CommonGeneratorThresholds.block_one
+#print CommonGeneratorThresholds.block_one
+#print axioms CommonGeneratorThresholds.block_one
+
+#check CommonGeneratorThresholds.block_low
+#print CommonGeneratorThresholds.block_low
+#print axioms CommonGeneratorThresholds.block_low
+
+#check CommonGeneratorThresholds.word_price_lower
+#print CommonGeneratorThresholds.word_price_lower
+#print axioms CommonGeneratorThresholds.word_price_lower
+
+#check CommonGeneratorThresholds.word_block_bound
+#print CommonGeneratorThresholds.word_block_bound
+#print axioms CommonGeneratorThresholds.word_block_bound
+
+#check CommonGeneratorThresholds.word_low
+#print CommonGeneratorThresholds.word_low
+#print axioms CommonGeneratorThresholds.word_low
+
+#check CommonGeneratorThresholds.word_order
+#print CommonGeneratorThresholds.word_order
+#print axioms CommonGeneratorThresholds.word_order
+
+#check CommonGeneratorThresholds.block_order
+#print CommonGeneratorThresholds.block_order
+#print axioms CommonGeneratorThresholds.block_order
+
+#check CommonGeneratorThresholds.competitive_words
+#print CommonGeneratorThresholds.competitive_words
+#print axioms CommonGeneratorThresholds.competitive_words
+
+#check CommonGeneratorThresholds.competitive_blocks
+#print CommonGeneratorThresholds.competitive_blocks
+#print axioms CommonGeneratorThresholds.competitive_blocks
+
+#check CommonGeneratorThresholds.slice_transport
+#print CommonGeneratorThresholds.slice_transport
+#print axioms CommonGeneratorThresholds.slice_transport
+
+#check CommonGeneratorThresholds.slice_pull
+#print CommonGeneratorThresholds.slice_pull
+#print axioms CommonGeneratorThresholds.slice_pull
+
+#check CommonGeneratorThresholds.restrict_support
+#print CommonGeneratorThresholds.restrict_support
+#print axioms CommonGeneratorThresholds.restrict_support
+
+#check CommonGeneratorThresholds.joint
+#print CommonGeneratorThresholds.joint
+#print axioms CommonGeneratorThresholds.joint
+
+#check CommonGeneratorThresholds.pairWords
+#print CommonGeneratorThresholds.pairWords
+#print axioms CommonGeneratorThresholds.pairWords
+
+#check CommonGeneratorThresholds.joint_local
+#print CommonGeneratorThresholds.joint_local
+#print axioms CommonGeneratorThresholds.joint_local
+
+#check CommonGeneratorThresholds.joint_mono
+#print CommonGeneratorThresholds.joint_mono
+#print axioms CommonGeneratorThresholds.joint_mono
+
+#check CommonGeneratorThresholds.starEdges
+#print CommonGeneratorThresholds.starEdges
+#print axioms CommonGeneratorThresholds.starEdges
+
+#check CommonGeneratorThresholds.star_incident
+#print CommonGeneratorThresholds.star_incident
+#print axioms CommonGeneratorThresholds.star_incident
+
+#check CommonGeneratorThresholds.starLeg
+#print CommonGeneratorThresholds.starLeg
+#print axioms CommonGeneratorThresholds.starLeg
+
+#check CommonGeneratorThresholds.starRow
+#print CommonGeneratorThresholds.starRow
+#print axioms CommonGeneratorThresholds.starRow
+
+#check CommonGeneratorThresholds.star_row_inj
+#print CommonGeneratorThresholds.star_row_inj
+#print axioms CommonGeneratorThresholds.star_row_inj
+
+#check CommonGeneratorThresholds.packed
+#print CommonGeneratorThresholds.packed
+#print axioms CommonGeneratorThresholds.packed
+
+#check CommonGeneratorThresholds.star_row_view
+#print CommonGeneratorThresholds.star_row_view
+#print axioms CommonGeneratorThresholds.star_row_view
+
+#check CommonGeneratorThresholds.star_pull
+#print CommonGeneratorThresholds.star_pull
+#print axioms CommonGeneratorThresholds.star_pull
+
+#check CommonGeneratorThresholds.star_ranks
+#print CommonGeneratorThresholds.star_ranks
+#print axioms CommonGeneratorThresholds.star_ranks
+
+#check CommonGeneratorThresholds.Extras
+#print CommonGeneratorThresholds.Extras
+#print axioms CommonGeneratorThresholds.Extras
+
+#check CommonGeneratorThresholds.extras_card
+#print CommonGeneratorThresholds.extras_card
+#print axioms CommonGeneratorThresholds.extras_card
+
+#check CommonGeneratorThresholds.profile_bound
+#print CommonGeneratorThresholds.profile_bound
+#print axioms CommonGeneratorThresholds.profile_bound
+
+#check CommonGeneratorThresholds.allIncidences
+#print CommonGeneratorThresholds.allIncidences
+#print axioms CommonGeneratorThresholds.allIncidences
+
+#check CommonGeneratorThresholds.localTest
+#print CommonGeneratorThresholds.localTest
+#print axioms CommonGeneratorThresholds.localTest
+
+#check CommonGeneratorThresholds.localCheck
+#print CommonGeneratorThresholds.localCheck
+#print axioms CommonGeneratorThresholds.localCheck
+
+#check CommonGeneratorThresholds.localContent
+#print CommonGeneratorThresholds.localContent
+#print axioms CommonGeneratorThresholds.localContent
+
+#check CommonGeneratorThresholds.simultaneous_map
+#print CommonGeneratorThresholds.simultaneous_map
+#print axioms CommonGeneratorThresholds.simultaneous_map
+
+#check CommonGeneratorThresholds.plusGraph
+#print CommonGeneratorThresholds.plusGraph
+#print axioms CommonGeneratorThresholds.plusGraph
+
+#check CommonGeneratorThresholds.starRank
+#print CommonGeneratorThresholds.starRank
+#print axioms CommonGeneratorThresholds.starRank
+
+#check CommonGeneratorThresholds.star_slices_upper
+#print CommonGeneratorThresholds.star_slices_upper
+#print axioms CommonGeneratorThresholds.star_slices_upper
+
+#check CommonGeneratorThresholds.word_price_upper
+#print CommonGeneratorThresholds.word_price_upper
+#print axioms CommonGeneratorThresholds.word_price_upper
+
+#check CommonGeneratorThresholds.Private
+#print CommonGeneratorThresholds.Private
+#print axioms CommonGeneratorThresholds.Private
+
+#check CommonGeneratorThresholds.private_complete
+#print CommonGeneratorThresholds.private_complete
+#print axioms CommonGeneratorThresholds.private_complete
+
+#check CommonGeneratorThresholds.Aligned
+#print CommonGeneratorThresholds.Aligned
+#print axioms CommonGeneratorThresholds.Aligned
+
+#check CommonGeneratorThresholds.agree_iff
+#print CommonGeneratorThresholds.agree_iff
+#print axioms CommonGeneratorThresholds.agree_iff
+
+#check CommonGeneratorThresholds.tag_count
+#print CommonGeneratorThresholds.tag_count
+#print axioms CommonGeneratorThresholds.tag_count
+
+#check CommonGeneratorThresholds.private_value
+#print CommonGeneratorThresholds.private_value
+#print axioms CommonGeneratorThresholds.private_value
+
+#check CommonGeneratorThresholds.domains
+#print CommonGeneratorThresholds.domains
+#print axioms CommonGeneratorThresholds.domains
+
+#check CommonGeneratorThresholds.pockets
+#print CommonGeneratorThresholds.pockets
+#print axioms CommonGeneratorThresholds.pockets
+
+#check CommonGeneratorThresholds.separated
+#print CommonGeneratorThresholds.separated
+#print axioms CommonGeneratorThresholds.separated
+
+#check CommonGeneratorThresholds.background
+#print CommonGeneratorThresholds.background
+#print axioms CommonGeneratorThresholds.background
+
+#check CommonGeneratorThresholds.rowWord
+#print CommonGeneratorThresholds.rowWord
+#print axioms CommonGeneratorThresholds.rowWord
+
+#check CommonGeneratorThresholds.row_inside
+#print CommonGeneratorThresholds.row_inside
+#print axioms CommonGeneratorThresholds.row_inside
+
+#check CommonGeneratorThresholds.row_outside
+#print CommonGeneratorThresholds.row_outside
+#print axioms CommonGeneratorThresholds.row_outside
+
+#check CommonGeneratorThresholds.row_pocket
+#print CommonGeneratorThresholds.row_pocket
+#print axioms CommonGeneratorThresholds.row_pocket
+
+#check CommonGeneratorThresholds.row_profile
+#print CommonGeneratorThresholds.row_profile
+#print axioms CommonGeneratorThresholds.row_profile
+
+#check CommonGeneratorThresholds.panelProfile
+#print CommonGeneratorThresholds.panelProfile
+#print axioms CommonGeneratorThresholds.panelProfile
+
+#check CommonGeneratorThresholds.panel
+#print CommonGeneratorThresholds.panel
+#print axioms CommonGeneratorThresholds.panel
+
+#check CommonGeneratorThresholds.panel_private
+#print CommonGeneratorThresholds.panel_private
+#print axioms CommonGeneratorThresholds.panel_private
+
+#check CommonGeneratorThresholds.letter_fiber
+#print CommonGeneratorThresholds.letter_fiber
+#print axioms CommonGeneratorThresholds.letter_fiber
+
+#check CommonGeneratorThresholds.panel_injective
+#print CommonGeneratorThresholds.panel_injective
+#print axioms CommonGeneratorThresholds.panel_injective
+
+#check CommonGeneratorThresholds.Dummies
+#print CommonGeneratorThresholds.Dummies
+#print axioms CommonGeneratorThresholds.Dummies
+
+#check CommonGeneratorThresholds.aligned_iff
+#print CommonGeneratorThresholds.aligned_iff
+#print axioms CommonGeneratorThresholds.aligned_iff
+
+#check CommonGeneratorThresholds.selection_injective
+#print CommonGeneratorThresholds.selection_injective
+#print axioms CommonGeneratorThresholds.selection_injective
+
+#check CommonGeneratorThresholds.selected
+#print CommonGeneratorThresholds.selected
+#print axioms CommonGeneratorThresholds.selected
+
+#check CommonGeneratorThresholds.selected_apply
+#print CommonGeneratorThresholds.selected_apply
+#print axioms CommonGeneratorThresholds.selected_apply
+
+#check CommonGeneratorThresholds.panel_feasible
+#print CommonGeneratorThresholds.panel_feasible
+#print axioms CommonGeneratorThresholds.panel_feasible
+
+#check CommonGeneratorThresholds.agreement_value
+#print CommonGeneratorThresholds.agreement_value
+#print axioms CommonGeneratorThresholds.agreement_value
+
+#check CommonGeneratorThresholds.selected_joint
+#print CommonGeneratorThresholds.selected_joint
+#print axioms CommonGeneratorThresholds.selected_joint
+
+#check CommonGeneratorThresholds.star_slices_lower
+#print CommonGeneratorThresholds.star_slices_lower
+#print axioms CommonGeneratorThresholds.star_slices_lower
+
+#check CommonGeneratorThresholds.slotBudget
+#print CommonGeneratorThresholds.slotBudget
+#print axioms CommonGeneratorThresholds.slotBudget
+
+#check CommonGeneratorThresholds.slotBudget_eq
+#print CommonGeneratorThresholds.slotBudget_eq
+#print axioms CommonGeneratorThresholds.slotBudget_eq
+
+#check CommonGeneratorThresholds.lower_group
+#print CommonGeneratorThresholds.lower_group
+#print axioms CommonGeneratorThresholds.lower_group
+
+#check CommonGeneratorThresholds.empty_group
+#print CommonGeneratorThresholds.empty_group
+#print axioms CommonGeneratorThresholds.empty_group
+
+#check CommonGeneratorThresholds.groups_nonempty
+#print CommonGeneratorThresholds.groups_nonempty
+#print axioms CommonGeneratorThresholds.groups_nonempty
+
+#check CommonGeneratorThresholds.GroupData
+#print CommonGeneratorThresholds.GroupData
+#print axioms CommonGeneratorThresholds.GroupData
+
+#check CommonGeneratorThresholds.maxRank
+#print CommonGeneratorThresholds.maxRank
+#print axioms CommonGeneratorThresholds.maxRank
+
+#check CommonGeneratorThresholds.Phi
+#print CommonGeneratorThresholds.Phi
+#print axioms CommonGeneratorThresholds.Phi
+
+#check CommonGeneratorThresholds.phi_spec
+#print CommonGeneratorThresholds.phi_spec
+#print axioms CommonGeneratorThresholds.phi_spec
+
+#check CommonGeneratorThresholds.polynomial_cost_bounds
+#print CommonGeneratorThresholds.polynomial_cost_bounds
+#print axioms CommonGeneratorThresholds.polynomial_cost_bounds
+
+#check CommonGeneratorThresholds.max_rank_rate
+#print CommonGeneratorThresholds.max_rank_rate
+#print axioms CommonGeneratorThresholds.max_rank_rate
+
+#check CommonGeneratorThresholds.absorb_constant
+#print CommonGeneratorThresholds.absorb_constant
+#print axioms CommonGeneratorThresholds.absorb_constant
+
+#check CommonGeneratorThresholds.polynomial_cost_rate
+#print CommonGeneratorThresholds.polynomial_cost_rate
+#print axioms CommonGeneratorThresholds.polynomial_cost_rate
+
+#check CommonGeneratorThresholds.simultaneous_rate
+#print CommonGeneratorThresholds.simultaneous_rate
+#print axioms CommonGeneratorThresholds.simultaneous_rate
+
+#check CommonGeneratorThresholds.tau_mono
+#print CommonGeneratorThresholds.tau_mono
+#print axioms CommonGeneratorThresholds.tau_mono
+
+#check CommonGeneratorThresholds.edge_reindex
+#print CommonGeneratorThresholds.edge_reindex
+#print axioms CommonGeneratorThresholds.edge_reindex
+
+#check CommonGeneratorThresholds.star_reindex
+#print CommonGeneratorThresholds.star_reindex
+#print axioms CommonGeneratorThresholds.star_reindex
+
+#check CommonGeneratorThresholds.StarCount
+#print CommonGeneratorThresholds.StarCount
+#print axioms CommonGeneratorThresholds.StarCount
+
+#check CommonGeneratorThresholds.Allowed
+#print CommonGeneratorThresholds.Allowed
+#print axioms CommonGeneratorThresholds.Allowed
+
+#check CommonGeneratorThresholds.allowed_of_shared
+#print CommonGeneratorThresholds.allowed_of_shared
+#print axioms CommonGeneratorThresholds.allowed_of_shared
+
+#check CommonGeneratorThresholds.allowed_incident
+#print CommonGeneratorThresholds.allowed_incident
+#print axioms CommonGeneratorThresholds.allowed_incident
+
+#check CommonGeneratorThresholds.graph_presentation
+#print CommonGeneratorThresholds.graph_presentation
+#print axioms CommonGeneratorThresholds.graph_presentation
+
+#check CommonGeneratorThresholds.extra_equiv
+#print CommonGeneratorThresholds.extra_equiv
+#print axioms CommonGeneratorThresholds.extra_equiv
+
+#check CommonGeneratorThresholds.graph_realized
+#print CommonGeneratorThresholds.graph_realized
+#print axioms CommonGeneratorThresholds.graph_realized
+
+#check CommonGeneratorThresholds.graph_of_group
+#print CommonGeneratorThresholds.graph_of_group
+#print axioms CommonGeneratorThresholds.graph_of_group
+
+#check CommonGeneratorThresholds.full_leg
+#print CommonGeneratorThresholds.full_leg
+#print axioms CommonGeneratorThresholds.full_leg
+
+#check CommonGeneratorThresholds.full_leg_tau
+#print CommonGeneratorThresholds.full_leg_tau
+#print axioms CommonGeneratorThresholds.full_leg_tau
+
+#check CommonGeneratorThresholds.empty_star
+#print CommonGeneratorThresholds.empty_star
+#print axioms CommonGeneratorThresholds.empty_star
+
+#check CommonGeneratorThresholds.phi_zero
+#print CommonGeneratorThresholds.phi_zero
+#print axioms CommonGeneratorThresholds.phi_zero
+
+#check CommonGeneratorThresholds.both
+#print CommonGeneratorThresholds.both
+#print axioms CommonGeneratorThresholds.both
+
+#check CommonGeneratorThresholds.both_eta
+#print CommonGeneratorThresholds.both_eta
+#print axioms CommonGeneratorThresholds.both_eta
+
+#check CommonGeneratorThresholds.asMatrix
+#print CommonGeneratorThresholds.asMatrix
+#print axioms CommonGeneratorThresholds.asMatrix
+
+#check CommonGeneratorThresholds.columns
+#print CommonGeneratorThresholds.columns
+#print axioms CommonGeneratorThresholds.columns
+
+#check CommonGeneratorThresholds.matrix_rank
+#print CommonGeneratorThresholds.matrix_rank
+#print axioms CommonGeneratorThresholds.matrix_rank
+
+#check CommonGeneratorThresholds.two_rank
+#print CommonGeneratorThresholds.two_rank
+#print axioms CommonGeneratorThresholds.two_rank
+
+#check CommonGeneratorThresholds.SplitLeg
+#print CommonGeneratorThresholds.SplitLeg
+#print axioms CommonGeneratorThresholds.SplitLeg
+
+#check CommonGeneratorThresholds.diagonalBlocks
+#print CommonGeneratorThresholds.diagonalBlocks
+#print axioms CommonGeneratorThresholds.diagonalBlocks
+
+#check CommonGeneratorThresholds.joinColumns
+#print CommonGeneratorThresholds.joinColumns
+#print axioms CommonGeneratorThresholds.joinColumns
+
+#check CommonGeneratorThresholds.join_injective
+#print CommonGeneratorThresholds.join_injective
+#print axioms CommonGeneratorThresholds.join_injective
+
+#check CommonGeneratorThresholds.columns_blocks
+#print CommonGeneratorThresholds.columns_blocks
+#print axioms CommonGeneratorThresholds.columns_blocks
+
+#check CommonGeneratorThresholds.diagonal_rank
+#print CommonGeneratorThresholds.diagonal_rank
+#print axioms CommonGeneratorThresholds.diagonal_rank
+
+#check CommonGeneratorThresholds.equalityMatrix
+#print CommonGeneratorThresholds.equalityMatrix
+#print axioms CommonGeneratorThresholds.equalityMatrix
+
+#check CommonGeneratorThresholds.multiplication
+#print CommonGeneratorThresholds.multiplication
+#print axioms CommonGeneratorThresholds.multiplication
+
+#check CommonGeneratorThresholds.dimensions
+#print CommonGeneratorThresholds.dimensions
+#print axioms CommonGeneratorThresholds.dimensions
+
+#check CommonGeneratorThresholds.dimensionsFinite
+#print CommonGeneratorThresholds.dimensionsFinite
+#print axioms CommonGeneratorThresholds.dimensionsFinite
+
+#check CommonGeneratorThresholds.dimensionsDecidable
+#print CommonGeneratorThresholds.dimensionsDecidable
+#print axioms CommonGeneratorThresholds.dimensionsDecidable
+
+#check CommonGeneratorThresholds.dimensions_card
+#print CommonGeneratorThresholds.dimensions_card
+#print axioms CommonGeneratorThresholds.dimensions_card
+
+#check CommonGeneratorThresholds.multRank
+#print CommonGeneratorThresholds.multRank
+#print axioms CommonGeneratorThresholds.multRank
+
+#check CommonGeneratorThresholds.multiplication_le
+#print CommonGeneratorThresholds.multiplication_le
+#print axioms CommonGeneratorThresholds.multiplication_le
+
+#check CommonGeneratorThresholds.multRank_eq
+#print CommonGeneratorThresholds.multRank_eq
+#print axioms CommonGeneratorThresholds.multRank_eq
+
+#check CommonGeneratorThresholds.parallel
+#print CommonGeneratorThresholds.parallel
+#print axioms CommonGeneratorThresholds.parallel
+
+#check CommonGeneratorThresholds.two_shared
+#print CommonGeneratorThresholds.two_shared
+#print axioms CommonGeneratorThresholds.two_shared
+
+#check CommonGeneratorThresholds.parallel_shared
+#print CommonGeneratorThresholds.parallel_shared
+#print axioms CommonGeneratorThresholds.parallel_shared
+
+#check CommonGeneratorThresholds.parallel_rate
+#print CommonGeneratorThresholds.parallel_rate
+#print axioms CommonGeneratorThresholds.parallel_rate
+
+#check CommonGeneratorThresholds.broadcast_parallel
+#print CommonGeneratorThresholds.broadcast_parallel
+#print axioms CommonGeneratorThresholds.broadcast_parallel
+
+#check CommonGeneratorThresholds.rectangular
+#print CommonGeneratorThresholds.rectangular
+#print axioms CommonGeneratorThresholds.rectangular
+
+#check CommonGeneratorThresholds.omegaQ
+#print CommonGeneratorThresholds.omegaQ
+#print axioms CommonGeneratorThresholds.omegaQ
+
+#check CommonGeneratorThresholds.rectangular_rank
+#print CommonGeneratorThresholds.rectangular_rank
+#print axioms CommonGeneratorThresholds.rectangular_rank
+
+#check CommonGeneratorThresholds.rectangular_rate
+#print CommonGeneratorThresholds.rectangular_rate
+#print axioms CommonGeneratorThresholds.rectangular_rate
+
+#check CommonGeneratorThresholds.omega_middle_mono
+#print CommonGeneratorThresholds.omega_middle_mono
+#print axioms CommonGeneratorThresholds.omega_middle_mono
+
+#check CommonGeneratorThresholds.parallel_star
+#print CommonGeneratorThresholds.parallel_star
+#print axioms CommonGeneratorThresholds.parallel_star
+
+#check CommonGeneratorThresholds.phi_two
+#print CommonGeneratorThresholds.phi_two
+#print axioms CommonGeneratorThresholds.phi_two
+
+#check CommonGeneratorThresholds.phi_trivial
+#print CommonGeneratorThresholds.phi_trivial
+#print axioms CommonGeneratorThresholds.phi_trivial
+
+#check CommonGeneratorThresholds.contents
+#print CommonGeneratorThresholds.contents
+#print axioms CommonGeneratorThresholds.contents
+
+#check CommonGeneratorThresholds.letters
+#print CommonGeneratorThresholds.letters
+#print axioms CommonGeneratorThresholds.letters
+
+#check CommonGeneratorThresholds.card_contents
+#print CommonGeneratorThresholds.card_contents
+#print axioms CommonGeneratorThresholds.card_contents
+
+#check CommonGeneratorThresholds.occurs_iff
+#print CommonGeneratorThresholds.occurs_iff
+#print axioms CommonGeneratorThresholds.occurs_iff
+
+#check CommonGeneratorThresholds.Reference
+#print CommonGeneratorThresholds.Reference
+#print axioms CommonGeneratorThresholds.Reference
+
+#check CommonGeneratorThresholds.references
+#print CommonGeneratorThresholds.references
+#print axioms CommonGeneratorThresholds.references
+
+#check CommonGeneratorThresholds.Extra
+#print CommonGeneratorThresholds.Extra
+#print axioms CommonGeneratorThresholds.Extra
+
+#check CommonGeneratorThresholds.Present
+#print CommonGeneratorThresholds.Present
+#print axioms CommonGeneratorThresholds.Present
+
+#check CommonGeneratorThresholds.removeLetter
+#print CommonGeneratorThresholds.removeLetter
+#print axioms CommonGeneratorThresholds.removeLetter
+
+#check CommonGeneratorThresholds.separateBase
+#print CommonGeneratorThresholds.separateBase
+#print axioms CommonGeneratorThresholds.separateBase
+
+#check CommonGeneratorThresholds.card_extra
+#print CommonGeneratorThresholds.card_extra
+#print axioms CommonGeneratorThresholds.card_extra
+
+#check CommonGeneratorThresholds.exchange_word
+#print CommonGeneratorThresholds.exchange_word
+#print axioms CommonGeneratorThresholds.exchange_word
+
+#check CommonGeneratorThresholds.testLetter
+#print CommonGeneratorThresholds.testLetter
+#print axioms CommonGeneratorThresholds.testLetter
+
+#check CommonGeneratorThresholds.frequency
+#print CommonGeneratorThresholds.frequency
+#print axioms CommonGeneratorThresholds.frequency
+
+#check CommonGeneratorThresholds.frequency_sum
+#print CommonGeneratorThresholds.frequency_sum
+#print axioms CommonGeneratorThresholds.frequency_sum
+
+#check CommonGeneratorThresholds.Coord
+#print CommonGeneratorThresholds.Coord
+#print axioms CommonGeneratorThresholds.Coord
+
+#check CommonGeneratorThresholds.variation
+#print CommonGeneratorThresholds.variation
+#print axioms CommonGeneratorThresholds.variation
+
+#check CommonGeneratorThresholds.coordMap
+#print CommonGeneratorThresholds.coordMap
+#print axioms CommonGeneratorThresholds.coordMap
+
+#check CommonGeneratorThresholds.coord_inl
+#print CommonGeneratorThresholds.coord_inl
+#print axioms CommonGeneratorThresholds.coord_inl
+
+#check CommonGeneratorThresholds.coord_inr
+#print CommonGeneratorThresholds.coord_inr
+#print axioms CommonGeneratorThresholds.coord_inr
+
+#check CommonGeneratorThresholds.variation_swap
+#print CommonGeneratorThresholds.variation_swap
+#print axioms CommonGeneratorThresholds.variation_swap
+
+#check CommonGeneratorThresholds.coord_injective
+#print CommonGeneratorThresholds.coord_injective
+#print axioms CommonGeneratorThresholds.coord_injective
+
+#check CommonGeneratorThresholds.elem
+#print CommonGeneratorThresholds.elem
+#print axioms CommonGeneratorThresholds.elem
+
+#check CommonGeneratorThresholds.bool_eq
+#print CommonGeneratorThresholds.bool_eq
+#print axioms CommonGeneratorThresholds.bool_eq
+
+#check CommonGeneratorThresholds.rank_elem
+#print CommonGeneratorThresholds.rank_elem
+#print axioms CommonGeneratorThresholds.rank_elem
+
+#check CommonGeneratorThresholds.local_elem
+#print CommonGeneratorThresholds.local_elem
+#print axioms CommonGeneratorThresholds.local_elem
+
+#check CommonGeneratorThresholds.diagLinear
+#print CommonGeneratorThresholds.diagLinear
+#print axioms CommonGeneratorThresholds.diagLinear
+
+#check CommonGeneratorThresholds.applyLinear
+#print CommonGeneratorThresholds.applyLinear
+#print axioms CommonGeneratorThresholds.applyLinear
+
+#check CommonGeneratorThresholds.assemble
+#print CommonGeneratorThresholds.assemble
+#print axioms CommonGeneratorThresholds.assemble
+
+#check CommonGeneratorThresholds.assemble_rank
+#print CommonGeneratorThresholds.assemble_rank
+#print axioms CommonGeneratorThresholds.assemble_rank
+
+#check CommonGeneratorThresholds.diag_left
+#print CommonGeneratorThresholds.diag_left
+#print axioms CommonGeneratorThresholds.diag_left
+
+#check CommonGeneratorThresholds.diag_right
+#print CommonGeneratorThresholds.diag_right
+#print axioms CommonGeneratorThresholds.diag_right
+
+#check CommonGeneratorThresholds.assemble_left
+#print CommonGeneratorThresholds.assemble_left
+#print axioms CommonGeneratorThresholds.assemble_left
+
+#check CommonGeneratorThresholds.assemble_right
+#print CommonGeneratorThresholds.assemble_right
+#print axioms CommonGeneratorThresholds.assemble_right
+
+#check CommonGeneratorThresholds.elem_expansion
+#print CommonGeneratorThresholds.elem_expansion
+#print axioms CommonGeneratorThresholds.elem_expansion
+
+#check CommonGeneratorThresholds.assemble_le
+#print CommonGeneratorThresholds.assemble_le
+#print axioms CommonGeneratorThresholds.assemble_le
+
+#check CommonGeneratorThresholds.assemble_first_le
+#print CommonGeneratorThresholds.assemble_first_le
+#print axioms CommonGeneratorThresholds.assemble_first_le
+
+#check CommonGeneratorThresholds.constantUnit
+#print CommonGeneratorThresholds.constantUnit
+#print axioms CommonGeneratorThresholds.constantUnit
+
+#check CommonGeneratorThresholds.overlap
+#print CommonGeneratorThresholds.overlap
+#print axioms CommonGeneratorThresholds.overlap
+
+#check CommonGeneratorThresholds.constant_invariant
+#print CommonGeneratorThresholds.constant_invariant
+#print axioms CommonGeneratorThresholds.constant_invariant
+
+#check CommonGeneratorThresholds.overlap_invariant
+#print CommonGeneratorThresholds.overlap_invariant
+#print axioms CommonGeneratorThresholds.overlap_invariant
+
+#check CommonGeneratorThresholds.center_sum
+#print CommonGeneratorThresholds.center_sum
+#print axioms CommonGeneratorThresholds.center_sum
+
+#check CommonGeneratorThresholds.Blocks
+#print CommonGeneratorThresholds.Blocks
+#print axioms CommonGeneratorThresholds.Blocks
+
+#check CommonGeneratorThresholds.Marked
+#print CommonGeneratorThresholds.Marked
+#print axioms CommonGeneratorThresholds.Marked
+
+#check CommonGeneratorThresholds.morph
+#print CommonGeneratorThresholds.morph
+#print axioms CommonGeneratorThresholds.morph
+
+#check CommonGeneratorThresholds.centered
+#print CommonGeneratorThresholds.centered
+#print axioms CommonGeneratorThresholds.centered
+
+#check CommonGeneratorThresholds.correction
+#print CommonGeneratorThresholds.correction
+#print axioms CommonGeneratorThresholds.correction
+
+#check CommonGeneratorThresholds.morph_rank
+#print CommonGeneratorThresholds.morph_rank
+#print axioms CommonGeneratorThresholds.morph_rank
+
+#check CommonGeneratorThresholds.morph_left
+#print CommonGeneratorThresholds.morph_left
+#print axioms CommonGeneratorThresholds.morph_left
+
+#check CommonGeneratorThresholds.centered_eq
+#print CommonGeneratorThresholds.centered_eq
+#print axioms CommonGeneratorThresholds.centered_eq
+
+#check CommonGeneratorThresholds.centered_invariant
+#print CommonGeneratorThresholds.centered_invariant
+#print axioms CommonGeneratorThresholds.centered_invariant
+
+#check CommonGeneratorThresholds.centered_rank
+#print CommonGeneratorThresholds.centered_rank
+#print axioms CommonGeneratorThresholds.centered_rank
+
+#check CommonGeneratorThresholds.constant_rank
+#print CommonGeneratorThresholds.constant_rank
+#print axioms CommonGeneratorThresholds.constant_rank
+
+#check CommonGeneratorThresholds.cast_centered
+#print CommonGeneratorThresholds.cast_centered
+#print axioms CommonGeneratorThresholds.cast_centered
+
+#check CommonGeneratorThresholds.single_diagram
+#print CommonGeneratorThresholds.single_diagram
+#print axioms CommonGeneratorThresholds.single_diagram
+
+#check CommonGeneratorThresholds.empty_diagram
+#print CommonGeneratorThresholds.empty_diagram
+#print axioms CommonGeneratorThresholds.empty_diagram
+
+#check CommonGeneratorThresholds.active_both
+#print CommonGeneratorThresholds.active_both
+#print axioms CommonGeneratorThresholds.active_both
+
+#check CommonGeneratorThresholds.one_diagram
+#print CommonGeneratorThresholds.one_diagram
+#print axioms CommonGeneratorThresholds.one_diagram
+
+#check CommonGeneratorThresholds.bases
+#print CommonGeneratorThresholds.bases
+#print axioms CommonGeneratorThresholds.bases
+
+#check CommonGeneratorThresholds.diagram_mem
+#print CommonGeneratorThresholds.diagram_mem
+#print axioms CommonGeneratorThresholds.diagram_mem
+
+#check CommonGeneratorThresholds.firstWidth
+#print CommonGeneratorThresholds.firstWidth
+#print axioms CommonGeneratorThresholds.firstWidth
+
+#check CommonGeneratorThresholds.firstWidth_eq
+#print CommonGeneratorThresholds.firstWidth_eq
+#print axioms CommonGeneratorThresholds.firstWidth_eq
+
+#check CommonGeneratorThresholds.first_block
+#print CommonGeneratorThresholds.first_block
+#print axioms CommonGeneratorThresholds.first_block
+
+#check CommonGeneratorThresholds.first_normal
+#print CommonGeneratorThresholds.first_normal
+#print axioms CommonGeneratorThresholds.first_normal
+
+#check CommonGeneratorThresholds.separated_cover
+#print CommonGeneratorThresholds.separated_cover
+#print axioms CommonGeneratorThresholds.separated_cover
+
+#check CommonGeneratorThresholds.read_second
+#print CommonGeneratorThresholds.read_second
+#print axioms CommonGeneratorThresholds.read_second
+
+#check CommonGeneratorThresholds.undo_first
+#print CommonGeneratorThresholds.undo_first
+#print axioms CommonGeneratorThresholds.undo_first
+
+#check CommonGeneratorThresholds.assemble_upper
+#print CommonGeneratorThresholds.assemble_upper
+#print axioms CommonGeneratorThresholds.assemble_upper
+
+#check CommonGeneratorThresholds.constants_independent
+#print CommonGeneratorThresholds.constants_independent
+#print axioms CommonGeneratorThresholds.constants_independent
+
+#check CommonGeneratorThresholds.cast_constant
+#print CommonGeneratorThresholds.cast_constant
+#print axioms CommonGeneratorThresholds.cast_constant
+
+#check CommonGeneratorThresholds.firstList
+#print CommonGeneratorThresholds.firstList
+#print axioms CommonGeneratorThresholds.firstList
+
+#check CommonGeneratorThresholds.firstList_test
+#print CommonGeneratorThresholds.firstList_test
+#print axioms CommonGeneratorThresholds.firstList_test
+
+#check CommonGeneratorThresholds.first_contains
+#print CommonGeneratorThresholds.first_contains
+#print axioms CommonGeneratorThresholds.first_contains
+
+#check CommonGeneratorThresholds.first_space
+#print CommonGeneratorThresholds.first_space
+#print axioms CommonGeneratorThresholds.first_space
+
+#check CommonGeneratorThresholds.first_cover
+#print CommonGeneratorThresholds.first_cover
+#print axioms CommonGeneratorThresholds.first_cover
+
+#check CommonGeneratorThresholds.first_in_hull
+#print CommonGeneratorThresholds.first_in_hull
+#print axioms CommonGeneratorThresholds.first_in_hull
+
+#check CommonGeneratorThresholds.first_hull
+#print CommonGeneratorThresholds.first_hull
+#print axioms CommonGeneratorThresholds.first_hull
+
+#check CommonGeneratorThresholds.first_lower
+#print CommonGeneratorThresholds.first_lower
+#print axioms CommonGeneratorThresholds.first_lower
+
+#check CommonGeneratorThresholds.firstFormula
+#print CommonGeneratorThresholds.firstFormula
+#print axioms CommonGeneratorThresholds.firstFormula
+
+#check CommonGeneratorThresholds.word_count_two
+#print CommonGeneratorThresholds.word_count_two
+#print axioms CommonGeneratorThresholds.word_count_two
+
+#check CommonGeneratorThresholds.first_formula
+#print CommonGeneratorThresholds.first_formula
+#print axioms CommonGeneratorThresholds.first_formula
+
+#check CommonGeneratorThresholds.first_order
+#print CommonGeneratorThresholds.first_order
+#print axioms CommonGeneratorThresholds.first_order
+
+#check CommonGeneratorThresholds.first_transition
+#print CommonGeneratorThresholds.first_transition
+#print axioms CommonGeneratorThresholds.first_transition
+
+#check CommonGeneratorThresholds.two_orbits
+#print CommonGeneratorThresholds.two_orbits
+#print axioms CommonGeneratorThresholds.two_orbits
+
+#check CommonGeneratorThresholds.trivial_price
+#print CommonGeneratorThresholds.trivial_price
+#print axioms CommonGeneratorThresholds.trivial_price
+
+#check CommonGeneratorThresholds.first_window
+#print CommonGeneratorThresholds.first_window
+#print axioms CommonGeneratorThresholds.first_window
+
+#check CommonGeneratorThresholds.binary_counts
+#print CommonGeneratorThresholds.binary_counts
+#print axioms CommonGeneratorThresholds.binary_counts
+
+#check CommonGeneratorThresholds.binary_formula
+#print CommonGeneratorThresholds.binary_formula
+#print axioms CommonGeneratorThresholds.binary_formula
+
+#check CommonGeneratorThresholds.binary_recovery
+#print CommonGeneratorThresholds.binary_recovery
+#print axioms CommonGeneratorThresholds.binary_recovery
+
+#check CommonGeneratorThresholds.extra_nonempty
+#print CommonGeneratorThresholds.extra_nonempty
+#print axioms CommonGeneratorThresholds.extra_nonempty
+
+#check CommonGeneratorThresholds.multiplication_positive
+#print CommonGeneratorThresholds.multiplication_positive
+#print axioms CommonGeneratorThresholds.multiplication_positive
+
+#check CommonGeneratorThresholds.strict_jump
+#print CommonGeneratorThresholds.strict_jump
+#print axioms CommonGeneratorThresholds.strict_jump
+
+#check CommonGeneratorThresholds.omega_fixed
+#print CommonGeneratorThresholds.omega_fixed
+#print axioms CommonGeneratorThresholds.omega_fixed
+
+#check CommonGeneratorThresholds.binary_exponent
+#print CommonGeneratorThresholds.binary_exponent
+#print axioms CommonGeneratorThresholds.binary_exponent
+
+#check CommonGeneratorThresholds.RectangularInput
+#print CommonGeneratorThresholds.RectangularInput
+#print axioms CommonGeneratorThresholds.RectangularInput
+
+#check CommonGeneratorThresholds.binary_zero
+#print CommonGeneratorThresholds.binary_zero
+#print axioms CommonGeneratorThresholds.binary_zero
+
+#check CommonGeneratorThresholds.rectangular_substitution
+#print CommonGeneratorThresholds.rectangular_substitution
+#print axioms CommonGeneratorThresholds.rectangular_substitution
+
+#check CommonGeneratorThresholds.binary_curve
+#print CommonGeneratorThresholds.binary_curve
+#print axioms CommonGeneratorThresholds.binary_curve
+
+#check CommonGeneratorThresholds.binary_values
+#print CommonGeneratorThresholds.binary_values
+#print axioms CommonGeneratorThresholds.binary_values
+
+#check CommonGeneratorThresholds.binary_saving
+#print CommonGeneratorThresholds.binary_saving
+#print axioms CommonGeneratorThresholds.binary_saving
+
+#check CommonGeneratorThresholds.slice_embedding
+#print CommonGeneratorThresholds.slice_embedding
+#print axioms CommonGeneratorThresholds.slice_embedding
+
+#check CommonGeneratorThresholds.cost_embedding
+#print CommonGeneratorThresholds.cost_embedding
+#print axioms CommonGeneratorThresholds.cost_embedding
+
+#check CommonGeneratorThresholds.coversBy
+#print CommonGeneratorThresholds.coversBy
+#print axioms CommonGeneratorThresholds.coversBy
+
+#check CommonGeneratorThresholds.least_hull
+#print CommonGeneratorThresholds.least_hull
+#print axioms CommonGeneratorThresholds.least_hull
+
+#check CommonGeneratorThresholds.hull_intersection
+#print CommonGeneratorThresholds.hull_intersection
+#print axioms CommonGeneratorThresholds.hull_intersection
+
+#check CommonGeneratorThresholds.half_budget
+#print CommonGeneratorThresholds.half_budget
+#print axioms CommonGeneratorThresholds.half_budget
+
+#check CommonGeneratorThresholds.graph_bounds
+#print CommonGeneratorThresholds.graph_bounds
+#print axioms CommonGeneratorThresholds.graph_bounds
