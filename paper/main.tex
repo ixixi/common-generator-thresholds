@@ -525,13 +525,15 @@ $G_{H^+}(q)$ up to local reindexing and dummy slots. The first
 leg contains the entire tuple $p$. Splitting it into $k$ legs
 would change the optimization problem.
 
-For any $z$, present each allowed graph as $H(z,m)$ by choosing
-a letter other than $z_i$ on each nontrivial leg. For each edge
-use these letters at its vertices and $z_i$ elsewhere. Count equal
-types with multiplicity. Conversely, every request list gives an
-allowed graph. Reindexing copies preserves both ranks even after
-augmentation, so we may maximize over the finite list of pairs
-$(z,m)$ with $\tau(H(z,m))\le s$.
+For any $z$, every graph whose edges each contain at least two vertices,
+all with $d_i\ge2$, has a presentation $H(z,m)$. Choose a letter
+other than $z_i$ on each nontrivial leg. For each edge use these
+letters at its vertices and $z_i$ elsewhere. Count equal types with
+multiplicity. Conversely, every request list satisfies these edge
+conditions. Its graph $H(z,m)$ belongs to $\HH_s$ exactly when
+$\tau(H(z,m))\le s$. Reindexing copies preserves both ranks even
+after augmentation, so we may maximize over the finite list of
+pairs $(z,m)$ satisfying this bound.
 
 \subsection{A common map for the upper bound}\label{sec:upper}
 
@@ -822,14 +824,16 @@ For $k=2$, $s\ge0$ and $d_1,d_2\ge2$,
 \[
  \Phi_{\dd}(s)=\omega_{\Q}(d_1-1,\lfloor s\rfloor,d_2-1).
 \]
-If a leg has one letter, then $\Phi_{\dd}(s)=A$.
+For $k=2$ and $s\ge0$, if at least one alphabet has size one, then
+$\Phi_{\dd}(s)=A$.
 \end{corollary}
 \begin{proof}
 Every permitted edge joins the two legs. With $r$ copies,
 $G_H(q)$ is the identity of size $q^r$, so $\tau(H)=r$.
 After augmentation the exponents are nondecreasing in $r$
-by fixing extra digits to the dummy value. The maximum occurs at
-$r=\lfloor s\rfloor$. With a one-letter leg the only graph is empty.
+by fixing extra digits to the dummy value. When $d_1,d_2\ge2$,
+the maximum occurs at $r=\lfloor s\rfloor$. With a one-letter leg
+the only graph is empty.
 \end{proof}
 
 \paragraph{Numerical application of an external result.}
