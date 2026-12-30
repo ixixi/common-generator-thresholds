@@ -60,6 +60,13 @@ determines the cost exponent if at least two alphabets have more than
 one letter. With exactly two such alphabets this exponent is constant
 between consecutive integers. With three or more, it has
 $\Omega(\sqrt n)$ jumps inside every sufficiently large interval $(n,n+1)$.
+For exactly three active alphabets, a finite maximum gives the
+exponent at every real threshold. In this case all jumps occur at rational
+points. For fixed $0<u<v<1$ and all sufficiently large integers
+$n$, there are $\Omega(n^{11/10})$ jumps in $(n+u,n+v)$ and
+$O(n^{7/4})$ in $(n,n+1)$. The lower bound improves to
+$\Omega(n^{7/6})$ if $(d-1)(d'-1)$ is a square,
+where $d,d'$ are the two largest alphabet sizes.
 For three binary alphabets the first nonintegral jump is at $9/2$.
 For two binary alphabets, subtracting $(N+1)^2$ from the cost at threshold
 $N-1$ recovers the ordinary rational rank of square matrix multiplication
@@ -209,9 +216,12 @@ and $s>0$ we have $\Phi_{\dd}(s)<A+s$.
 \end{theorem}
 
 Thus only two statistics of the alphabets enter the integer formula.
-The extremal graph has $r$ copies of the edge on all active legs.
-We prove this fact directly by grouping summands in a rank
-decomposition. To evaluate the augmented graph, we apply weighted
+At an integer threshold $r$, one maximizer consists of $r$ copies
+of the edge on all active legs. Grouping summands in a rank
+decomposition proves this assertion about the exponent directly.
+The finite comparison in Theorem~\ref{thm:cost} still uses all
+eligible ordinary ranks.
+To evaluate the augmented graph, we apply weighted
 graph bounds of Zhou \cite{Zhou} and the rectangular exponent formula
 of Vassilevska Williams \cite{VW}. The upper bound tests a quadratic
 inequality with a variable weight on the new vertex. The matching
@@ -243,6 +253,16 @@ we remove one copy of each of the six pairs on the augmented vertex
 set. This forces a loss that persists even after maximizing over
 the admissible graphs. Sections~\ref{sec:integral}--\ref{sec:fraction}
 give the proofs and quantitative bounds.
+
+For $b=3$, order the positive $a_i$ as $m\le q\le p$.
+Theorem~\ref{thm:three-exact} gives a finite maximum at every
+real threshold and shows that all jump locations are rational.
+The initial plateau has length $pq/n+O_{\dd}(n^{-3/2})$
+by Theorem~\ref{thm:three-leading}. For every fixed $0<u<v<1$
+and every sufficiently large integer $n$, Theorem~\ref{thm:superlinear}
+gives $\Omega_{\dd,u,v}(n^{11/10})$ jumps in $(n+u,n+v)$
+and $O_{\dd}(n^{7/4})$ in $(n,n+1)$. When $pq$ is a square
+the lower bound improves to $\Omega_{\dd,u,v}(n^{7/6})$.
 
 \subsection{An exact finite formula}
 
@@ -290,9 +310,14 @@ sufficient cutoff for large $N$. Section~\ref{sec:matrix-all}
 uses the representation theory of $S_N$ to obtain the sharp endpoint
 and to describe the cost at every threshold as a single tensor rank.
 
-For a fixed coefficient $c>0$ and integer $j\ge1$, changing
-$N^j$ to $cN^j$ in the matrix case selects a boundary at
-$c=1/j!$ (Theorem~\ref{thm:coefficient}). We also use the sharp
+In the matrix case with $d_1,d_2\ge2$, fix an integer $j\ge1$.
+For fixed $c>0$ and all sufficiently large $N$, the threshold
+$cN^j$ admits at least one partition with $j$ boxes below the
+first row exactly when $c\ge1/j!$.
+Other shapes in that layer have their own cutoffs
+\eqref{eq:layer}. The finite cost increases at the first cutoff
+even if the two exponents in Theorem~\ref{thm:coefficient} agree.
+We also use the sharp
 matrix range on flattenings of tensors with more legs.
 Section~\ref{sec:multi} gives a basis below $D_N$ when
 $N\ge\max(9,2+\max_i d_i)$. One cubic asymptotic rank remains
@@ -343,6 +368,13 @@ of \cite{Zhou} give constraints for each spectral point. We use
 them to evaluate a star with a shared label and then exploit the
 integrality of the original edge multiplicities. This last step is
 essential for the location and frequency of jumps.
+
+Wang, Cao, Li and Gao \cite[Corollary~6(i)]{WCLG}
+determine the exponents of weighted graphs on four
+active vertices by grouping them into three classes.
+Our threshold problem also varies the underlying hypergraph
+subject to an input rank constraint. In particular, even on three
+active leaves the augmented tensor may carry a three-way label.
 
 \section{From simultaneous coverage to rational subspace rank}\label{sec:cost}
 
@@ -937,28 +969,35 @@ The rank of this sum is a single optimization problem.
 We use no general rank additivity assertion.
 
 \begin{proof}
-The classical input is rational Schur--Weyl duality
-\cite[Chapter~III, Sections~1--2]{Kraemer}. The word module on
-leg $i$ is the $N$th tensor power of $\Q^{d_i}$, with $S_N$
-permuting the factors. Choose rational coordinates identifying
-this module with
+The word module on leg $i$ is the $N$th tensor power of
+$\Q^{d_i}$, with $S_N$ permuting the factors. The rational Young
+symmetrizer construction and Schur--Weyl decomposition
+\cite[Chapter~III, Theorem~1.6, proof of Corollary~1.7,
+Corollary~2.4 and Lemma~2.6]{Kraemer} give coordinates
 \[
  \bigoplus_{\lambda\vdash N}\Q^{b_{i\lambda}}\otimes S^\lambda.
 \]
-For the multiplicities one may extend these coordinates to
-$\mathbb C$ and use \cite[Theorem~5.22.1]{Etingof}.
+Indeed the simple modules are defined over $\Q$ and remain simple
+after extension to $\mathbb C$. The multiplicity space is the
+image of the Young symmetrizer. Its rational matrix has the same
+rank after extending scalars, so the complex dimension formula
+\cite[Theorem~5.22.1]{Etingof} gives the stated multiplicity.
 In particular $b_{i\lambda}>0$ just when the number of rows
-$\ell(\lambda)$ is at most $d_i$. The rational simple modules are
-absolutely irreducible and self-dual. Use dual models on the second
-leg.
+$\ell(\lambda)$ is at most $d_i$. On the second leg dualize the
+decomposition, using the word basis to identify that module with
+its dual. The word actions are permutation matrices, so this
+identification is equivariant.
 
 Consider one copy of $S^\lambda$ on the left and one of
 $(S^\nu)^*$ on the right. The change of coordinates intertwines
 the simultaneous word permutations with the two actions, so
 a rational invariant restricts here to an intertwiner
 $S^\nu\to S^\lambda$. Conversely if every such restriction is
-an intertwiner then the matrix is invariant. Schur's lemma gives
+an intertwiner then the matrix is invariant. Schur's lemma
+\cite[Chapter~I, Section~3]{Kraemer} gives
 zero for unequal labels and a scalar identity for equal labels.
+Apply the lemma over $\mathbb C$ and read the scalar from a rational
+diagonal entry.
 Thus the individual matrices
 $E_{p,r}\otimes I_{f_\lambda}$ on the $\lambda$ block, extended
 by zero elsewhere, are rational invariant witnesses of rank
@@ -1017,6 +1056,19 @@ The row multiplicity is $n_i$. By the one-box Pieri rule
  b_{i,(N)}+b_{i,(N-1,1)}
  = d_i\binom{N+d_i-2}{d_i-1}.
 \]
+For clarity, both multiplicities and the degrees used here can
+also be read directly from the dimension formulas used below.
+For $(N-j,j)$ with $j=1,2$, the product in \eqref{eq:tail}
+gives $j!f_{(N-j,j)}=N-1$ for $j=1$ and $N(N-3)$ for $j=2$.
+In the Weyl numerator write
+$\Delta_d(\lambda)=\prod_{1\le i<k\le d}(\lambda_i-\lambda_k+k-i)$.
+Splitting off $i=1$ gives
+$\Delta_d((N))/\Delta_d(0)=\binom{N+d-1}{N}$.
+For $d\ge2$ put $T=\Delta_{d-1}(0)\prod_{j=1}^{d-2}(N+j)$.
+The same split gives numerators $(N+d-1)T$, $(N-1)(d-1)T$
+and $NT$ for $(N)$, $(N-1,1)$ and $(N-1)$, respectively.
+Adding the first two gives $d$ times the third. For $d=1$,
+the two-row multiplicity vanishes.
 Thus the standard multiplicity is $m_i$, and
 Theorem~\ref{thm:schur} gives
 $\dim W(u)=n_1n_2+\one_{u\ge h}m_1m_2$ for $1\le u<D_N$.
@@ -1554,9 +1606,17 @@ the full list of ordinary ranks.
 
 \subsection{The spectral input}\label{sec:spectral}
 
-We record the external results we need over $\Q$. For a finite vertex
-set $V$ of size at least two, a spectral point assigns a logarithmic
-price $\sprice(S)$ to a shared binary label on $S\subseteq V$.
+We record the external results we need over $\Q$. On a finite vertex
+set $V$ with $|V|\ge2$, a spectral point is a nonnegative real
+functional on rational tensors, normalized on diagonal tensors,
+additive for direct sums, multiplicative for tensor products and
+monotone under local linear maps. The asymptotic rank is the
+maximum of the evaluations, and the evaluations form a compact
+family in the pointwise topology
+\cite[Definition~2.14 and Theorem~2.15]{Zhou}.
+A point assigns a logarithmic price $\sprice(S)$ to a shared
+binary label on each nonempty $S\subseteq V$. Put
+$\sprice(\varnothing)=0$ by convention.
 Here and below the logarithm is to base two. We use the set of all
 such profiles. Write $\sprice_{ij}=\sprice(\{i,j\})$. The following
 facts use the notation of Zhou \cite{Zhou}.
@@ -1603,8 +1663,16 @@ Lemma~4.17]{Zhou}, using the rectangular formula of \cite{VW}.
 A triple of weight $f$ adds exactly $f$ on these three vertices.
 \end{enumerate}
 
-A weight $w$ represents $\lfloor Lw\rfloor$ independent bits
-at scale $L$, with logarithmic rank divided by $L$ in the limit.
+For supports of size at least two, a weight $w$ represents $\lfloor Lw\rfloor$ independent
+bits at scale $L$. We may first sum all weights on each support,
+which leaves the price sum unchanged. The logarithm of the ordinary rank divided by
+$L$ tends to the stated maximum. Indeed the asymptotic rank lower
+bound loses at most one unit per support before division by $L$.
+For an upper bound round the weights up to multiples of $1/M$
+and take $\lceil L/M\rceil$ copies of the integer graph with
+weights $\lceil Mw\rceil$. Fixing surplus bits recovers the desired
+tensor. First let $L$ tend to infinity with $M$ fixed, and then
+let $M$ tend to infinity, using the uniform price bound.
 For integer weights each bit at scale one is a separate edge.
 The three pair sums in \eqref{eq:omega} therefore give
 $\omega_{\Q}(a,r,c)=\Psi(a,c,r)$.
@@ -1852,7 +1920,8 @@ The remaining spokes have total weight $A-3$.
 
 If $m=1$, bounding every price by one gives an upper bound
 $4+A-3+u=R+2+u$, where we bound the leaf part by $u$.
-If $m>1$ and $u\le2(m-1)$ the same estimate gives at most $n+R$.
+If $m>1$ and $u\le 2(m-1)$, the same price bound gives
+$4+(A-3)+u\le R+3m-1\le R+n$.
 In the remaining case the residual spokes have parameters
 $m-1,R-2$, with $R-2\ge2(m-1)$. Apply
 Proposition~\ref{prop:weighted} to the residual star at weight
@@ -1904,31 +1973,533 @@ between $1/(16n)$ and $(R+3)^2/n$. Together with
 Propositions~\ref{prop:binary} and \ref{prop:many}, this completes
 the proof of Theorem~\ref{thm:fractional}.
 
+\section{Exact thresholds and jump counts for three active alphabets}
+\label{sec:three}
+Section~\ref{sec:fraction} gives a jump bound for any $b\ge3$.
+With three active alphabets we can optimize over the assignments
+of the three pair multiplicities explicitly. The resulting formula
+determines the first plateau and lets us count the jumps that follow.
+
+\subsection{A finite maximum at every threshold}\label{sec:three-exact}
+Suppose $b=3$ throughout this section. Order the three positive
+values of $a_i$ as $m\le q\le p$, so $R=p+q$. Here $q$ denotes a
+spoke multiplicity. Put $c=\sqrt{pq}$. Recall $F=\Phi_{\dd}$ and
+the gain in \eqref{eq:gain}.
+
+\begin{theorem}\label{thm:three-exact}
+For $s\ge0$ put $n=\lfloor s\rfloor$ and
+\[
+ \mathcal C_s=\{(x,y,z)\in\mathbb Z_{\ge0}^3:
+ x\ge y\ge z,\ x+y+g(x,y,z)\le s\}.
+\]
+Then
+\[
+ F(s)=\max\left\{\kap(n),\
+ R+\max_{\mathcal C_s}
+    \big(\lfloor s-g(x,y,z)\rfloor+g(x+p,y+q,z)\big)\right\}.
+\]
+In particular all values and jump locations are rational.
+\end{theorem}
+
+\begin{proof}
+Write $x\ge y\ge z$ for the three pair multiplicities on the
+leaves, $f$ for the triple multiplicity, $S=x+y$ and $B=S+f$.
+We claim that maximizing the augmented exponent over the assignments
+of these multiplicities gives
+\begin{equation}\label{eq:best-assignment}
+ \max\{\kap(B),B+R+g(x+p,y+q,z)\}.
+\end{equation}
+Label the leaves $i,j,k$ with spoke weights $m,p,q$ in that order
+and assign $x,y,z$ to $ij,ik,jk$. Grouping $j,k$ gives the first
+lower bound. Grouping $0,i$ gives the second, by \eqref{eq:tri-test}.
+
+First consider just the pair weights, allowing nonnegative real
+weights. By \cite[Corollary~6(i)]{WCLG}, the exponent on these four
+vertices is the maximum over groupings into three classes. A grouping
+into fewer classes is dominated by a refinement into three classes.
+When the center is merged with one leaf, the sums of the largest
+one, two and three resulting weights are at most $x+p$, $S+R$ and
+$S+R+z$, respectively. Thus the triangle exponent is at most
+$\Psi(x+p,y+q,z)$. Indeed, sort any nonnegative price vector in
+decreasing order to increase the scalar product with decreasing
+weights, and use the partial sums and the symmetry of $\Psi$.
+Merging two leaves instead gives weights $a,A-a,w$ with
+$m\le a\le R$ and $w\le S$. Convexity, symmetry and monotonicity
+give $\Psi(a,A-a,w)\le\kap(S)$.
+
+For $S\ge2m$ we have $\kap(S)=R+S$, so adding at most $f$ for
+the triples proves the upper bound in \eqref{eq:best-assignment}.
+If $S<2m$, put $d=\min(f,2m-S)/2$. Remove triple weight $2d$
+and add weight $d$ to each leaf pair. This cannot decrease the
+price under any profile, since the unit triangle has minimum cut
+two and we may normalize on the leaves. The new weights satisfy
+$S'=S+2d\le2m$, $B'=B$ and $z'\le y'\le m$. Hence
+\[
+ (x'+p)(y'+q)-y'(S'+R)=pq+q(x'-y')-(y')^2\ge0.
+\]
+The shifted gain is zero. If $S'=2m$ the preceding case gives
+the bound $B+R$. Otherwise no triple remains and the pair bound
+is $\kap(B)$. This proves the claim.
+
+The input exponent is $B+g(x,y,z)$ for every assignment. For
+integer weights and fixed eligible $(x,y,z)$, the largest permitted
+$B$ is $\lfloor s-g(x,y,z)\rfloor$. The first term in
+\eqref{eq:best-assignment} is at most $\kap(n)$, attained using
+only $n$ triples. This proves the formula. On any bounded interval
+only finitely many triples of integers occur, each with rational
+gain, proving the last assertion.
+\end{proof}
+
+\subsection{The initial plateau and the leading term}\label{sec:three-leading}
+\begin{theorem}\label{thm:three-leading}
+For all sufficiently large integers $n$, uniformly for $0\le t<1$,
+\[
+ H_n(t)\coloneqq\sqrt{F(n+t^2)-n-R}
+     =(t-c/\sqrt n)_++O_{\dd}(n^{-1}).
+\]
+The length of the initial constant interval is
+$pq/n+O_{\dd}(n^{-3/2})$. For each fixed $0<u<v<1$ there are
+$\Omega_{\dd,u,v}(n)$ jumps in $(n+u,n+v)$.
+\end{theorem}
+
+\begin{proof}
+Take $n\ge2m$, so $F(n)=n+R$. Use $B,S$ from the preceding
+proof and write $G=\sqrt{g(x,y,z)}$, $G'=\sqrt{g(x+p,y+q,z)}$.
+Increasing either long edge weakly decreases the gain. Indeed the
+numerator $(x+y)z-xy$ decreases weakly while $xyz$ increases, and
+the case $z=0$ is immediate. When $G>0$, put
+\[
+ u_0=\sqrt{xy/z},\quad E=\frac{p y^2+q x^2+pqS}{2xy},\quad
+ D=\sqrt{(1+p/x)(1+q/y)} .
+\]
+Writing $V$ for the signed expression before taking the positive
+part in $G'$, direct substitution gives
+\begin{equation}\label{eq:shift-identity}
+ S=u_0^2+2G u_0,\quad D^2=1+(R+2E)/S,\quad
+ SDV=(S+R)G-Eu_0 .
+\end{equation}
+The lower bound $E\ge c$ follows from
+$2(E-c)xy=(\sqrt p\,y-\sqrt q\,x)^2+pqS$.
+
+Suppose $H_n(t)>0$. Any maximizing choice in
+\eqref{eq:best-assignment} must use its second term. With
+$k=n-B$ we have $G^2\le k+t^2$ and $G'^2=k+H_n(t)^2>k$.
+In particular $z>0$, $G>0$ and $V=G'$.
+Replacing $p$ by $q$ increases $G'$ weakly. For these equal
+increments, positivity implies $y>q$ by
+$(x+q)(y+q)<y(S+2q)$. In this comparison $1+2q/S\le D\le2$,
+$E\ge q$ and $u_0\ge\sqrt{S/2}$. Thus
+$G-G'\ge q/(2\sqrt{2S})$ for the original increments as well.
+
+Here $H_n(t)\le t$. Comparing differences of squares yields
+\[
+ \sqrt{k+1}(G-G')\le t-H_n(t),
+\]
+since $\sqrt{k+1}\,s\le\sqrt{k+s^2}$ for $s=t,H_n(t)$.
+If $t-H_n(t)\le2c/\sqrt n$, the coarse bound gives
+$S\gg_{\dd}n$ and $k=O_{\dd}(1)$. In \eqref{eq:shift-identity}
+now use $E\ge c$, $D\ge1$ and
+$u_0=\sqrt{S+G^2}-G=\sqrt S+O_{\dd}(1)$.
+It follows that $G'\le G-c/\sqrt S+O_{\dd}(1/S)$.
+Thus $H_n(t)\le t-c/\sqrt n+O_{\dd}(1/n)$ whenever $H_n(t)>0$,
+including the case $t-H_n(t)>2c/\sqrt n$.
+
+For the lower estimate let $\alpha=\sqrt p/(\sqrt p+\sqrt q)$,
+$x_0=\lfloor\alpha n\rfloor$ and $y_0=n-x_0$. Move along
+\[
+ x_j=x_0-pj,\qquad y_j=y_0+qj,\qquad
+ S_j=x_j+y_j,\qquad f_j=n-S_j\ge0 .
+\]
+At this point the two long edges need not be ordered.
+The largest real short edge with gain at most $t^2$ is
+\[
+ Z_j=\frac{x_j y_j}{S_j}
+       \left(\sqrt{1+t^2/S_j}+t/\sqrt{S_j}\right)^2 .
+\]
+Write $\rho(S,t)$ for the squared factor in this expression.
+For $n/2\le S\le T\le n$ we have
+\[
+ 0\le\rho(S,t)-\rho(T,t)\ll (T-S)n^{-3/2},\quad
+ 0\le\rho(S,t)/S-\rho(T,t)/T\ll (T-S)n^{-2}.
+\]
+Both estimates follow by rationalizing the square roots.
+Set $h=\alpha(1-\alpha)$, $l=1-2\alpha$,
+$\eta=x_0-\alpha n$ and $w_j=x_j-\alpha S_j$.
+Then $w_j=\eta-(p-\alpha(p-q))j$, with the coefficient of
+$j$ at least one in absolute value, and
+\[
+ Z_j=(hn+l\eta)\rho(S_j,t)-w_j^2\rho(S_j,t)/S_j
+\]
+because $q\alpha^2=p(1-\alpha)^2$.
+Up to $J=\lceil K\sqrt n\rceil$ each downward step has size
+$O_{\dd,K}(n^{-1/2})$ by the two estimates. At $J$ the subtracted
+term is at least $K^2$, whereas the first term has increased by at
+most $O_{\dd}(K+1)$. Fixing $K$ sufficiently large makes
+$Z_J\le Z_0-1$. Choose $z=\lfloor Z_0\rfloor$ and stop just
+before the first strict crossing below $z$, or at equality.
+We have $0\le Z_j-z\ll_{\dd} n^{-1/2}$.
+
+Here both long edges exceed $Z_j$ by $\Omega_{\dd}(n)$, and
+$Z_j\gg_{\dd} n$. Subtracting the signed gains at $z$ and $Z_j$
+and rationalizing $\sqrt{Z_j}-\sqrt z$ gives
+$0\le t-G\ll_{\dd}(Z_j-z)/\sqrt n$. Also
+$S=n+O_{\dd}(\sqrt n)$ and $E=c+O_{\dd}(1/n)$ by the identity
+for $E-c$. Thus \eqref{eq:shift-identity} gives
+$G'\ge t-c/\sqrt n-O_{\dd}(1/n)$, also immediate if $G=0$.
+Grouping the center with the lightest leaf proves $H_n(t)\ge G'$.
+
+The upper bound for positive $H_n(t)$ and the lower construction
+place the first increase at $t=c/\sqrt n+O_{\dd}(1/n)$.
+Squaring gives the stated length. On $[\sqrt u,\sqrt v]$ the
+comparison function has slope one for large $n$. Each constant
+interval therefore has length $O_{\dd}(1/n)$ in $t$, which proves
+the linear lower bound.
+\end{proof}
+
+\paragraph{Reading the jumps from the finite maximum.}
+For $x\ge y\ge z$ put $S=x+y$, $g_0=g(x,y,z)$,
+$g_1=g(x+p,y+q,z)$ and $a=\lfloor g_0\rfloor$.
+For $0\le\theta<1$, a triple with $S+a\le n$ contributes
+$g_1-a$ to the maximum for $F(n+\theta)-n-R$ from
+$\theta=g_0-a$ onwards. Earlier, if eligible, its contribution
+is $g_1-a-1<0$ since $g_1\le g_0$. The baseline is nonnegative
+since $\kap(n)=\Psi(m,R,n)\ge n+R$ by a triangle cut.
+There are at most $(n+1)^3$ triples to check.
+For $n\ge2m$ the baseline is zero. Thus on this range the
+normalized curve is independent of $m$ for fixed $p,q$, and
+is nondecreasing in $n$ at each fixed $\theta$, since the set
+of eligible events only grows.
+
+\subsection{Counting jumps and localizing the maximizers}\label{sec:jump-counts}
+
+The uniform error in Theorem~\ref{thm:three-leading} gives a
+linear lower bound. To obtain more jumps we only need a better
+approximation on a set of positive length.
+For $0\le u<v\le1$ write $J_n(u,v)$ for the number of jumps
+of $F$ in $(n+u,n+v)$.
+
+\begin{theorem}\label{thm:superlinear}
+Suppose $b=3$. For each fixed $0<u<v<1$ and all sufficiently
+large integers $n$,
+\[
+ n^{11/10}\ll_{\dd,u,v} J_n(u,v)\le J_n(0,1)\ll_{\dd} n^{7/4}.
+\]
+If $pq$ is a square, the lower bound improves to
+$n^{7/6}\ll_{\dd,u,v}J_n(u,v)$.
+\end{theorem}
+
+We first bound the number of possible maximizing triples.
+Section~\ref{sec:positive-length} reduces the lower bound to a
+one-sided approximation problem. Sections~\ref{sec:rational-slope}
+and~\ref{sec:irrational-slope} solve it for rational and irrational
+slopes, respectively.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\hline
+Construction & Height error & Jumps in $(n+u,n+v)$\\
+\hline
+First crossing, all $p,q$ & $O(n^{-1})$ & $\Omega(n)$\\
+Rational slope, $pq$ square & $O(n^{-7/6})$ & $\Omega(n^{7/6})$\\
+Irrational slope, $pq$ nonsquare & $O(n^{-11/10})$ & $\Omega(n^{11/10})$\\
+\hline
+\end{tabular}
+\caption{Lower bounds for fixed $0<u<v<1$. The errors refer to the
+root height and the model $D_n$ below. The last two rows need these
+errors only on subsets of uniformly positive length. The upper
+bound counts possible entries throughout the unit interval.}
+\end{table}
+
+\paragraph{A second-order comparison.}\label{sec:second-order}
+We sharpen the argument for $H_n(t)>0$, keeping the preceding
+notation. In particular $S\gg_{\dd}n$ and $k=O_{\dd}(1)$ by the
+lower construction and the coarse bound. All estimates here are
+uniform for $0\le t<1$. The same lower construction gives
+$G-G'\le c/\sqrt n+O_{\dd}(1/n)$ by comparison of squares.
+Hence $E=O_{\dd}(1)$ by \eqref{eq:shift-identity}, since
+$Eu_0\le S(G-G')+RG$ and $u_0=\sqrt S+O_{\dd}(1)$.
+
+For any bounded $E,G$ with $G>0$, write $b_0=S(D-1)$. We have
+$b_0=O(1)$ and the exact identity
+\[
+ (S+b_0)(G-V)=E\sqrt S-RG/2+
+ E(u_0-\sqrt S+G)-b_0^2G/(2S).
+\]
+Indeed $2b_0+b_0^2/S=R+2E$. Since
+$0\le u_0-\sqrt S+G\le G^2/\sqrt S$, it follows that
+\begin{equation}\label{eq:second-shift}
+ V=G-E/\sqrt S+RG/(2S)+O(S^{-3/2}),\qquad G'=V_+ .
+\end{equation}
+The constant depends only on the bounds on $E,G,R$.
+
+For an optimizer with positive height, $k\ge1$ would now give
+$t-H_n(t)\ge\sqrt{2}\,c/\sqrt n-O_{\dd}(1/n)$, contradicting
+the lower construction for large $n$. Hence $k=0$ and $B=n$.
+Since $S\le n$ and $c\ge(Rt/2)(1/\sqrt S+1/\sqrt n)$
+for large $n$, factoring $1/S-1/n$ gives
+$-c/\sqrt S+Rt/(2S)\le-c/\sqrt n+Rt/(2n)$. Consequently
+\begin{equation}\label{eq:second-bound}
+ 0<H_n(t)\le t-c/\sqrt n+Rt/(2n)+O_{\dd}(n^{-3/2})
+ \quad\text{if }H_n(t)>0 .
+\end{equation}
+Putting $D_n(t)=(t-c/\sqrt n+Rt/(2n))_+$, the lower construction
+and this bound give
+$D_n(t)-O_{\dd}(n^{-1})\le H_n(t)\le D_n(t)+O_{\dd}(n^{-3/2})$.
+Squaring the leading approximation gives, uniformly for $0\le\theta<1$,
+\[
+ n+\theta+R-F(n+\theta)=2\sqrt{pq\theta/n}+O_{\dd}(n^{-1}).
+\]
+Indeed, clipping a negative $\sqrt\theta-c/\sqrt n$ changes its
+square by at most $c^2/n$. On the scale $\theta=r/n$, the height
+is $O_{\dd,V}(n^{-1/2})$ for $0\le r\le V$ with $V$ fixed.
+The squared error estimate there improves to
+\[
+ F(n+r/n)-n-R=(\sqrt r-c)_+^2/n+O_{\dd,V}(n^{-3/2}).
+\]
+
+Returning to the optimizer, the bound on $G-G'$ together with
+\eqref{eq:second-shift} gives $c\le E\le c\sqrt{S/n}+O(n^{-1/2})$.
+In the expression for $E-c$, use
+$\sqrt p\,y-\sqrt q\,x=(\sqrt p+\sqrt q)(\alpha S-x)$. It follows that
+\begin{equation}\label{eq:loc-count}
+ S=n-O(\sqrt n),\qquad |x-\alpha S|=O(n^{3/4}),\qquad
+ 0<z-xy/S=O(\sqrt n).
+\end{equation}
+For the last bound use $0<G\le1$ and $Sz-xy=2G\sqrt{xyz}$.
+Every interior jump has positive height. At a jump some maximizing
+candidate must enter, since there are only finitely many candidates
+and any whose input bound was strict would have been available
+earlier. Its entry time is $n+g(x,y,z)$ since $B=n$ fixes $f$.
+Thus each triple $(S,x,z)$ can account for at most one jump.
+Multiplying the three counts in \eqref{eq:loc-count} proves the upper bound.
+
+\subsection{Approximation on sets of positive length}\label{sec:positive-length}
+Fix a nondegenerate closed interval $I\subset(\sqrt u,\sqrt v)$.
+Write $h=\alpha(1-\alpha)$, $l=1-2\alpha$, $w=x-\alpha S$ and
+\[
+ \rho(S,t)=(\sqrt{1+t^2/S}+t/\sqrt S)^2,\qquad
+ Z(S,w,t)=(hS+lw-w^2/S)\rho(S,t).
+\]
+For $0\le\eps\le1/2$, suppose that for each sufficiently large $n$
+a subset of $I$ of outer length bounded below independently of $n$
+admits integers $S,x,z$ at each of its points satisfying
+\begin{equation}\label{eq:target-count}
+ 0\le n-S\ll n^{1/2-\eps},\qquad |w|\ll\sqrt n,\qquad
+ 0\le Z(S,w,t)-z\ll n^{-1/2-\eps}.
+\end{equation}
+Take $y=S-x$ and $f=n-S$. The edge $z$ is positive and shorter
+than both long edges for large $n$. The same signed-gain comparison as in the proof of
+Theorem~\ref{thm:three-leading} gives
+$0\le t-G\ll n^{-1-\eps}$ and $E=c+O(n^{-1})$.
+Since $n-S\ll n^{1/2-\eps}$, grouping the center with the lightest
+leaf and using \eqref{eq:second-shift} and \eqref{eq:second-bound}
+give $|H_n(t)-D_n(t)|\ll n^{-1-\eps}$ on this subset.
+
+For large $n$ the model $D_n$ is affine of slope at least one on
+$I$. Each value of $H_n(t)$ there corresponds to $F(n+u)$ or a
+value at a jump in $(n+u,n+v)$, by local finiteness and right
+continuity. For each such value the error bound confines the
+corresponding good points to an interval of length
+$O(n^{-1-\eps})$. Summing the lengths of at most $J_n(u,v)+1$
+intervals gives $J_n(u,v)\gg n^{1+\eps}$. No regularity of the
+choice of integers is needed.
+
+\subsection{Rational slope}\label{sec:rational-slope}
+When $pq$ is a square, $\alpha,h,l$ are rational. Choose an
+integer $P>0$ clearing their denominators, and set
+\[
+ \eta=\lfloor\alpha n\rfloor-\alpha n,\quad
+ S_j=n-Pj,\quad w=\eta+Pk,\quad J=\lfloor n^{1/6}\rfloor .
+\]
+For integers $0\le j\le J$ and $k$ this gives integral $x$.
+Put $C(S,t)=hS(\rho-1)$, $B_1(S,t)=l(\rho-1)$ and
+\[
+ z_0=\lfloor hn+l\eta+C(n,t)\rfloor-1,\quad
+ v_0=hn+l\eta+C(n,t)-z_0,\quad z=z_0-hPj+lPk .
+\]
+Then $1\le v_0<2$, $z$ is integral, and $Z-z$ equals
+\[
+ U_j(w)=v_0+C(S_j,t)-C(n,t)+B_1(S_j,t)w-\rho(S_j,t)w^2/S_j .
+\]
+Put $N_*=\sqrt n$, $r=\sqrt{(lt)^2+v_0}$,
+$W=N_*(lt+r)$ and $E=U_0(W)$. Then $1\le r\le2$ and
+$|W|\le3N_*$. Since $W/N_*$ solves $v_0+2ltX-X^2=0$,
+$N_* E=O(1)$. We keep this error in the constant term.
+
+For fixed $M$ and $|w-W|\le MJ$ we have
+\[
+ N_* U_j(w)=N_*E-htPj-2r(w-W)+O_{P,M}(1/J).
+\]
+Here are details for the error estimate. Write
+$T(S)=2t(\sqrt{S+t^2}+t)$, so $\rho=1+T(S)/S$, and put
+$G_S(w)=l w(\rho-1)-w^2\rho/S$.
+Rationalizing the difference of two square roots gives
+\[
+ |N_*(T(S_j)-T(n))+tPj|\le Pj(Pj+2)/N_* .
+\]
+The bounds on $\rho$ from Section~\ref{sec:three-leading} give
+$N_*^2|G_{S_j}(w)-G_n(w)|=O_{P,M}(j)$. Expanding the quadratic at
+$W$ and using $|T(n)-2N_*t|\le4$ gives
+\[
+ N_*^2(G_n(w)-G_n(W))+2N_*r(w-W)
+ =O\big(|w-W|+|w-W|^2\big).
+\]
+These estimates suffice since $J^3\le N_*$.
+
+Let $\lambda(t)=ht/(2r)$ and $I=[a,b]$. The integer $z_0$ takes
+$O(N_*)$ values. When $s>t$ in $I$ give the same $z_0$,
+\[
+ r(s)^2-r(t)^2\ge 2hN_*(s-t),
+ \qquad \lambda(t)-\lambda(s)\gg_{I,h} N_*(s-t).
+\]
+Indeed, the first inequality follows from $T(n)$, and the second
+by writing $t r(s)-s r(t)=t(r(s)-r(t))-(s-t)r(t)$.
+Exclude the points with $|d\lambda-m'|\le1/(J+1)$ for some
+integers $1\le d\le\delta J$, $0\le m'\le d$. At fixed $d,m',z_0$
+their diameter is $O_{I,h}(1/(JdN_*))$. Thus each $d$ costs
+$O_{I,h}(1/J)$ in length, so for fixed sufficiently small
+$\delta>0$ at least half of $I$ remains.
+
+For every remaining $t$, Dirichlet approximation supplies coprime
+$m',d$ with $\delta J<d\le J$ and $|d\lambda-m'|\le1/(J+1)$.
+Given $Y\in\mathbb R$, choose integers $0\le j<d$ and $k$ with
+$jm'+kd=\lfloor Yd\rfloor$. Then
+$|Y-j\lambda-k|\le(1+1/\delta)/J$.
+
+Choose $M$ larger than $2P+\sup|N_*E|$ and let $K/J$ bound
+the error in the expansion above. Apply the approximation to
+\[
+ X=(W-\eta+N_*E/(2r))/P,\qquad Y=X-(K+1+1/\delta)/J .
+\]
+We get $K/J\le H=X-j\lambda-k\le (K+2+2/\delta)/J$. This choice
+satisfies $|w-W|\le MJ$ for large $n$, since
+$w-W=N_*E/(2r)-P(j\lambda+H)$.
+The main term for $N_*U_j(w)$ is exactly $2rPH$, so
+$0\le Z-z\ll1/(JN_*)$. As $n-S_j\le PJ$, this proves
+\eqref{eq:target-count} with $\eps=1/6$, including $p=q$.
+
+\subsection{Irrational slope}\label{sec:irrational-slope}
+We use the following elementary lattice fact.
+\begin{lemma}\label{lem:box-count}
+For a full lattice in $\mathbb R^3$, if the dual lattice has
+no nonzero point in $[-2,2]^3$, every translate of $[-1,1]^3$
+contains a lattice point.
+\end{lemma}
+\begin{proof}
+Choose a shortest nonzero vector and project the lattice
+orthogonally onto its perpendicular plane. Repeat in the projected
+group until one dimension remains. The projected group has only
+finitely many elements in bounded balls. Indeed, by subtracting a
+nearest integer multiple of the chosen vector, any projected point
+has a lift with component along that vector at most half its length
+in absolute value. This proves finiteness by induction and ensures
+existence of shortest vectors in each step. The groups span the
+successive subspaces because the initial lattice has full rank.
+
+Write $r_1,r_2,r_3$ for the three shortest lengths. The same lifts
+give $3r_i^2/4\le r_{i+1}^2$. The last group consists of integer
+multiples of its shortest vector, by nearest-integer rounding.
+Dividing this vector by its squared length thus gives a nonzero
+dual point. Hence $1/r_3>2$. Lifting in reverse order and rounding
+along each removed direction puts a lattice point within squared
+distance $\sum_i r_i^2/4<37/144$ of any center.
+\end{proof}
+
+Suppose $pq$ is not a square. Then $p>q$ and
+$(p-q)l=2\sqrt{pq}-(p+q)$. There is a constant $M\ge1$ such that
+$Md\,|j+ld|\ge1$ for all integers $d\ge1,j$. Indeed, writing
+$B=(p-q)j-(p+q)d$, the integer $B^2-4pqd^2$ is nonzero.
+If $|j+ld|\le1$, factor the difference of squares and use
+$|B-2d\sqrt{pq}|\le p-q+4d\sqrt{pq}$. In particular $l$ is irrational.
+
+Take
+\[
+ U=n^{2/5},\quad V=n^{1/5},\quad E=C_0n^{-3/5},\quad
+ S_0=n-2U,\quad w_0=lt\sqrt n .
+\]
+We approximate $Z$ on $|S-S_0|\le U$, $|w-w_0|\le V$ by the plane
+\[
+ P(S,w)=h(n+2t^2+2t\sqrt n+t^3/\sqrt n)
+   +A(t)(S-n)+lw+(lt)^2,\quad A(t)=h+ht/\sqrt n .
+\]
+Completing the square, with $Y=\sqrt{S+t^2}$, gives
+\[
+ P(S,w)-Z(S,w,t)=\frac{ht}{\sqrt n}(Y-\sqrt n)^2
+       +\left(\frac{w-lt(Y-t)}{Y-t}\right)^2 .
+\]
+In the box $|Y-\sqrt n|\le3U/\sqrt n$, $Y-t\ge\sqrt n/2$ and
+$|w-lt(Y-t)|\le V+4$. For large $n$, the error lies between
+zero and $9U^2/n^{3/2}+100V^2/n\le109 n^{-3/5}$.
+
+Use the lattice consisting of
+\[
+ (S/U,\ (x-\alpha S)/V,\ (z-A(t)S-l(x-\alpha S))/E),
+ \qquad (S,x,z)\in\mathbb Z^3.
+\]
+Its dual consists of $(U(k+\alpha j+Ad),V(j+ld),Ed)$
+for integers $k,j,d$. A nonzero dual point in $[-2,2]^3$ must,
+after changing sign if needed, satisfy
+\[
+ 1\le d\le 2/E,\qquad |j+ld|\le 2/V,\qquad
+ \|\alpha j+A(t)d\|_{\mathbb R/\mathbb Z}\le2/U .
+\]
+Here $d=0$ forces $j=k=0$ since $U,V>2$. For large $n$ the
+middle condition determines $j$ uniquely if it exists.
+For two admissible denominators their positive difference $d'$
+has $\|ld'\|_{\mathbb R/\mathbb Z}\le4/V$, so $d'\ge V/(4M)$.
+This separation holds also from zero. Consequently
+$d\mapsto\lfloor4Md/V\rfloor$ is injective with values between
+$1$ and $8M/(VE)$, and the sum of the reciprocals of admissible
+$d$ is at most $(4M/V)(1+\log n)$ when $C_0\ge8M$.
+
+For fixed $j,d$ the final condition involves an affine function of
+slope $hd/\sqrt n$. Its range on $I$ has length at most $hd/\sqrt n$,
+so at most $hd/\sqrt n+3$ integers are relevant. The excluded length
+is at most $4/U+12\sqrt n/(Uhd)$ for this $d$. Summation gives
+\[
+ \frac{32M}{C_0}+\frac{48M}{h}\frac{1+\log n}{n^{1/10}} .
+\]
+Choose $C_0\ge\max(109,8M)$ large enough that at least half of $I$
+remains for every sufficiently large $n$.
+At each remaining $t$, apply Lemma~\ref{lem:box-count} at the center
+\[
+ \big(S_0/U,w_0/V,(P(S_0,w_0)-A(t)S_0-lw_0)/E-3\big).
+\]
+The resulting integers satisfy $U\le n-S\le3U$,
+$|w-w_0|\le V$ and $2E\le P(S,w)-z\le4E$. Subtracting the plane
+error yields $E\le Z-z\le4E$.
+This proves \eqref{eq:target-count} with $\eps=1/10$
+in the nonsquare case. In the square case, $n^{7/6}\ge n^{11/10}$
+for $n\ge1$, so the preceding subsection also gives the general
+lower bound. This completes the proof of Theorem~\ref{thm:superlinear}.
+
 \section{Choosing a basis once}\label{sec:order}
 
 \begin{proof}[Proof of Theorem~\ref{thm:order}]
 Write $d$ for the ambient dimension. The spaces $W(u)$ of
 Lemma~\ref{lem:hull} form a chain, with at most $d+1$ distinct
 members because a proper inclusion increases dimension.
-Both settings have $m=\mu(1)\ge1$, since the all-ones tensor is
+Both settings have $m_0=\mu(1)\ge1$, since the all-ones tensor is
 a nonzero invariant of rank one. Also $\mu(u)\le d$ by the
 coordinate basis.
 
 For each $j=0,\ldots,d$ take a minimum cover $S_j$ of the largest
-member of the chain of cost at most $2^j m$. It exists because
+member of the chain of cost at most $2^j m_0$. It exists because
 the chain is finite and $W(1)$ qualifies. This argument also
 works at a cut where no largest threshold is available.
 Apply the basis selection of Section~\ref{sec:cost} to the nested
 sets $\bigcup_{\ell=0}^j S_\ell$.
 
-For $u\ge1$ take the least $j$ with $\mu(u)\le2^j m$.
+For $u\ge1$ take the least $j$ with $\mu(u)\le2^j m_0$.
 The prefix obtained by this stage covers $W(u)$ and has length
 at most
 \[
- \sum_{\ell=0}^j 2^\ell m=2^{j+1}m-m .
+ \sum_{\ell=0}^j 2^\ell m_0=2^{j+1}m_0-m_0 .
 \]
-When $j=0$, minimality gives exact equality with $m$.
-Otherwise $2^{j-1}m<\mu(u)$, so the displayed bound is
+When $j=0$, minimality gives exact equality with $m_0$.
+Otherwise $2^{j-1}m_0<\mu(u)$, so the displayed bound is
 strictly less than $4\mu(u)$. Conversely, the first $P_B(u)$ basis
 elements cover all admissible inputs at $u$, so $\mu(u)\le P_B(u)$.
 Choose one such basis for each
@@ -1946,12 +2517,12 @@ from \cite[Theorem~1.1]{ITR}, the orders of
 Theorem~\ref{thm:order} have the following property at all
 sufficiently large lengths, uniformly in the field and the
 contents. Each invariant $X$ of asymptotic rank $\alpha$
-lies in the span of the first $b$ basis terms for some $b$
+lies in the span of the first $r_X$ basis terms for some $r_X$
 satisfying
 \[
- \rank_K(X)\le b\le Q_N\alpha^{1+\delta_N+2/J_N}.
+ \rank_K(X)\le r_X\le Q_N\alpha^{1+\delta_N+2/J_N}.
 \]
-For $X=0$ take $b=0$.
+For $X=0$ take $r_X=0$.
 \end{proposition}
 \begin{proof}
 For any fixed $j$, \cite[Lemma~15.2]{ITR} gives the required
@@ -1964,7 +2535,7 @@ span. The full cost is therefore $L_N$.
 For nonzero $X$ one has $\alpha\ge1$. The earlier basis bound
 implies $\mu(u)\le Q_N u^{1+\delta_N}$, since the same prefix
 up to this bound covers all inputs below or at $u$. Use
-$b=P_B(\alpha)$. Below $2^{J_N}$ the new order is exact by
+$r_X=P_B(\alpha)$. Below $2^{J_N}$ the new order is exact by
 Theorem~\ref{thm:order}. At or above it, the loss of a factor
 four is absorbed by $\alpha^{2/J_N}$. In either case membership
 in a prefix yields the ordinary rank bound after extension of
@@ -1987,27 +2558,31 @@ Taking the largest such integer $j$ gives the result.
 
 {\raggedright
 \paragraph{Formalization.}
-The Lean proofs are in the namespace
-\texttt{CommonGeneratorThresholds}. Some entry points are
-\texttt{polynomial\_span\_eq}, \texttt{polynomial\_cost\_bounds},
-\texttt{polynomial\_cost\_rate}, \texttt{first\_transition},
-\texttt{strict\_jump}, \texttt{ordered\_competitive} and
-\texttt{simultaneous\_rate}. The repository's README gives a
-section guide. We use the fixed source version of \cite{ITR}
-listed below. The
-\href{https://github.com/ixixi/common-generator-thresholds}{source repository}
-includes the verification commands.
-The cited spectral and representation-theoretic inputs are explicit
-hypotheses in the relevant Lean statements. They are called
-\texttt{SpectralInput}, \texttt{SchurData},
-\texttt{MatrixSpectrumInput} and \texttt{MatrixDimensionInput}. The positive-arm example alone
-can use the smaller input \texttt{RectangularInput}.
-See \texttt{phase\_integer}, \texttt{phase\_many},
-\texttt{phase\_sharp}, \texttt{schur\_price} and
-\texttt{sharp\_transition} for the applications. The coefficient
-and multileg results use \texttt{matrix\_coefficient\_rate},
-\texttt{Multi.window\_hull}, \texttt{Multi.block\_dimension}
-and \texttt{Multi.multi\_growth}.\par}
+The \href{https://github.com/ixixi/common-generator-thresholds}{source repository}
+gives a section guide and verification commands. Lean declarations
+are in \texttt{CommonGeneratorThresholds}, using the fixed version
+of \cite{ITR} listed below. Start with
+\texttt{polynomial\_span\_eq}, \texttt{polynomial\_cost\_bounds}
+and \texttt{polynomial\_cost\_rate} for the comparison, and
+\texttt{ordered\_competitive} and \texttt{simultaneous\_rate}
+for the ordering results.
+
+The cited general theorems are explicit hypotheses.
+On the spectral side \texttt{zhou\_spectral} derives
+\texttt{SpectralInput} from \texttt{ZhouLaws}.
+The applications include \texttt{phase\_integer},
+\texttt{phase\_many} and \texttt{phase\_sharp}.
+For three active alphabets, \texttt{three\_thresholds} goes from
+\texttt{ZhouLaws} to the finite maximum, plateau and jump counts.
+The proof includes a derivation of the four-vertex case of
+\cite[Corollary~6(i)]{WCLG} from the spectral hypotheses.
+On the matrix side \texttt{YoungDegrees} and \texttt{SchurWeyl}
+suffice for \texttt{partition\_price} and \texttt{rational\_coefficient}.
+Adding \texttt{LowDegrees} gives \texttt{finite\_transition}
+and supplies the input for \texttt{Multi.window\_hull},
+\texttt{Multi.block\_dimension} and \texttt{Multi.multi\_growth}.
+The separate large-length argument \texttt{first\_transition}
+uses no representation-theoretic hypotheses.\par}
 
 \paragraph{Acknowledgments.}
 OpenAI Codex assisted with the proofs, Lean formalization and writing.
@@ -2081,5 +2656,10 @@ Theorem~1, Corollary~2 and Sections~4--4.1.
 \bibitem{Zhou}
 H.~Zhou, \emph{Asymptotic Spectral Geometry and the Complexity of Tensors},
 \href{https://arxiv.org/abs/2611.38525v3}{arXiv:2611.38525v3}.
+\bibitem{WCLG}
+Z.~Wang, Y.~Cao, H.~Li and X.-S.~Gao,
+\emph{Three-block bounds for the asymptotic rank of weighted graph tensors},
+\href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1},
+Corollary~6(i).
 \end{thebibliography}
 \end{document}
