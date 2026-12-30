@@ -158,3 +158,4 @@ public import CommonGeneratorThresholds.ThreeWinner
 public import CommonGeneratorThresholds.ThresholdLaw
 public import CommonGeneratorThresholds.YoungOperators
 public import CommonGeneratorThresholds.ZhouLaws
+public import CommonGeneratorThresholds.ShortMargin

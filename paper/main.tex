@@ -315,7 +315,8 @@ For fixed $c>0$ and all sufficiently large $N$, the threshold
 $cN^j$ admits at least one partition with $j$ boxes below the
 first row exactly when $c\ge1/j!$.
 Other shapes in that layer have their own cutoffs
-\eqref{eq:layer}. The finite cost increases at the first cutoff
+\eqref{eq:layer}. For every fixed $c\ge1/j!$, the cost
+$\cost(cN^j)$ eventually exceeds $\cost(N^{j-1})$,
 even if the two exponents in Theorem~\ref{thm:coefficient} agree.
 We also use the sharp
 matrix range on flattenings of tensors with more legs.
@@ -1617,7 +1618,7 @@ family in the pointwise topology
 A point assigns a logarithmic price $\sprice(S)$ to a shared
 binary label on each nonempty $S\subseteq V$. Put
 $\sprice(\varnothing)=0$ by convention.
-Here and below the logarithm is to base two. We use the set of all
+We use base-two logarithms for spectral prices and rank exponents. We use the set of all
 such profiles. Write $\sprice_{ij}=\sprice(\{i,j\})$. The following
 facts use the notation of Zhou \cite{Zhou}.
 
@@ -1642,8 +1643,8 @@ any retraction onto $U$.
 \begin{equation}\label{eq:copos}
  4\sum_{i<j}v_i v_j\sprice_{ij}\le\Big(\sum_i v_i\Big)^2
 \end{equation}
-\cite[Lemma~3.2]{Zhou}. Conversely, for any nonnegative pair
-weights $W_{ij}$, the price $\sum_{i<j}W_{ij}\sprice_{ij}$ is at
+\cite[Lemma~3.2]{Zhou}. We also use a lower bound for nonnegative
+pair weights $W_{ij}$. The price $\sum_{i<j}W_{ij}\sprice_{ij}$ is at
 least the minimum weight of a nontrivial cut
 \cite[Lemma~2.27 and Proposition~2.33(2)]{Zhou}. We use the cut
 bound only for ordinary graphs.
@@ -1668,9 +1669,9 @@ bits at scale $L$. We may first sum all weights on each support,
 which leaves the price sum unchanged. The logarithm of the ordinary rank divided by
 $L$ tends to the stated maximum. Indeed the asymptotic rank lower
 bound loses at most one unit per support before division by $L$.
-For an upper bound round the weights up to multiples of $1/M$
-and take $\lceil L/M\rceil$ copies of the integer graph with
-weights $\lceil Mw\rceil$. Fixing surplus bits recovers the desired
+For the upper bound, with positive integers $L,M$, take
+$\lfloor L/M\rfloor+1$ copies of the integer graph with
+multiplicities $\lceil Mw\rceil$. Fixing surplus bits recovers the desired
 tensor. First let $L$ tend to infinity with $M$ fixed, and then
 let $M$ tend to infinity, using the uniform price bound.
 For integer weights each bit at scale one is a separate edge.
@@ -2063,8 +2064,10 @@ $\Omega_{\dd,u,v}(n)$ jumps in $(n+u,n+v)$.
 \end{theorem}
 
 \begin{proof}
-Take $n\ge2m$, so $F(n)=n+R$. Use $B,S$ from the preceding
-proof and write $G=\sqrt{g(x,y,z)}$, $G'=\sqrt{g(x+p,y+q,z)}$.
+Take $n\ge2m$, so $F(n)=n+R$. Retain $B,S$ from the preceding
+proof. We now work with square roots of gains, with the prime
+denoting the shift $(x,y)\mapsto(x+p,y+q)$. Put
+$G=\sqrt{g(x,y,z)}$ and $G'=\sqrt{g(x+p,y+q,z)}$.
 Increasing either long edge weakly decreases the gain. Indeed the
 numerator $(x+y)z-xy$ decreases weakly while $xyz$ increases, and
 the case $z=0$ is immediate. When $G>0$, put
@@ -2081,15 +2084,18 @@ part in $G'$, direct substitution gives
 The lower bound $E\ge c$ follows from
 $2(E-c)xy=(\sqrt p\,y-\sqrt q\,x)^2+pqS$.
 
-Suppose $H_n(t)>0$. Any maximizing choice in
-\eqref{eq:best-assignment} must use its second term. With
-$k=n-B$ we have $G^2\le k+t^2$ and $G'^2=k+H_n(t)^2>k$.
+Suppose $H_n(t)>0$. Take any eligible multiplicities
+$x\ge y\ge z$ and $f$ for which \eqref{eq:best-assignment}
+attains $F(n+t^2)$. Its second term must attain this value.
+With $k=n-B$ we have $G^2\le k+t^2$ and $G'^2=k+H_n(t)^2>k$.
 In particular $z>0$, $G>0$ and $V=G'$.
-Replacing $p$ by $q$ increases $G'$ weakly. For these equal
-increments, positivity implies $y>q$ by
-$(x+q)(y+q)<y(S+2q)$. In this comparison $1+2q/S\le D\le2$,
-$E\ge q$ and $u_0\ge\sqrt{S/2}$. Thus
-$G-G'\ge q/(2\sqrt{2S})$ for the original increments as well.
+
+Let $D_q,E_q,G'_q$ denote the quantities obtained by replacing
+$p$ by $q$. Then $G'\le G'_q$. Positivity of $G'_q$ implies
+$y>q$ by $(x+q)(y+q)<y(S+2q)$. Thus $1+2q/S\le D_q\le2$,
+$E_q\ge q$ and $u_0\ge\sqrt{S/2}$. Applying
+\eqref{eq:shift-identity} with these equal increments gives
+$G-G'\ge G-G'_q\ge q/(2\sqrt{2S})$.
 
 Here $H_n(t)\le t$. Comparing differences of squares yields
 \[
@@ -2139,11 +2145,35 @@ $Z_J\le Z_0-1$. Choose $z=\lfloor Z_0\rfloor$ and stop just
 before the first strict crossing below $z$, or at equality.
 We have $0\le Z_j-z\ll_{\dd} n^{-1/2}$.
 
-Here both long edges exceed $Z_j$ by $\Omega_{\dd}(n)$, and
-$Z_j\gg_{\dd} n$. Subtracting the signed gains at $z$ and $Z_j$
-and rationalizing $\sqrt{Z_j}-\sqrt z$ gives
-$0\le t-G\ll_{\dd}(Z_j-z)/\sqrt n$. Also
-$S=n+O_{\dd}(\sqrt n)$ and $E=c+O_{\dd}(1/n)$ by the identity
+Here is a quantitative comparison that will also apply to finer
+roundings. Write $S=x+y$, $Z=xy\rho(S,t)/S$ and
+$\gamma=\min(\alpha,1-\alpha)/4$. Along our path
+$n/2\le S\le n$ and $x,y\ge\gamma n$ for large $n$, since
+$n-S$ and $|x-\alpha S|$ are $O_{\dd}(\sqrt n)$.
+Put $r=\sqrt n$ and $v_*=\sqrt{S+t^2}-t$. Then
+$r/4\le v_*\le r$, $v_*^2 Z=xy$ and $Z\ge\gamma^2 n$.
+When $\gamma r\ge4$ we have
+$v_*^2-y=x-2v_*t\ge\gamma n/2$. Hence
+$x-Z=x(v_*^2-y)/v_*^2\ge\gamma^2 n/2$ and the same bound
+holds for $y-Z$.
+
+For any $0\le Z-z\le\gamma^2 n/2$ we therefore have
+$0<\gamma^2 n/2\le z\le Z<\min(x,y)$. Moreover,
+\begin{equation}\label{eq:margin}
+ 0\le t-G\le\frac{16(Z-z)}{\gamma^2\sqrt n}.
+\end{equation}
+Indeed, put $u_0=\sqrt{xy/z}\ge v_*$, and write
+$\sigma=(S-u_0^2)/(2u_0)$, so $G=\sigma_+$.
+Since $v_*\ge t$ for large $n$,
+\[
+ 0\le t-\sigma=\frac{(u_0-v_*)(u_0+v_*+2t)}{2u_0}
+ \le2(u_0-v_*).
+\]
+Using $(u_0-v_*)(u_0+v_*)z=v_*^2(Z-z)$ gives
+$u_0-v_*\le8(Z-z)/(\gamma^2 r)$ and proves \eqref{eq:margin}.
+
+For our crossing, $Z=Z_j$ and $t-G=O_{\dd}(1/n)$.
+Also $S=n+O_{\dd}(\sqrt n)$ and $E=c+O_{\dd}(1/n)$ by the identity
 for $E-c$. Thus \eqref{eq:shift-identity} gives
 $G'\ge t-c/\sqrt n-O_{\dd}(1/n)$, also immediate if $G=0$.
 Grouping the center with the lightest leaf proves $H_n(t)\ge G'$.
@@ -2213,8 +2243,9 @@ bound counts possible entries throughout the unit interval.}
 \end{table}
 
 \paragraph{A second-order comparison.}\label{sec:second-order}
-We sharpen the argument for $H_n(t)>0$, keeping the preceding
-notation. In particular $S\gg_{\dd}n$ and $k=O_{\dd}(1)$ by the
+Recall that $G=\sqrt{g_0}$ and $G'=\sqrt{g_1}$.
+We show that every optimizer with $H_n(t)>0$ spends the full
+integer budget $B=n$. We have $S\gg_{\dd}n$ and $k=O_{\dd}(1)$ by the
 lower construction and the coarse bound. All estimates here are
 uniform for $0\le t<1$. The same lower construction gives
 $G-G'\le c/\sqrt n+O_{\dd}(1/n)$ by comparison of squares.
@@ -2289,10 +2320,10 @@ admits integers $S,x,z$ at each of its points satisfying
  0\le n-S\ll n^{1/2-\eps},\qquad |w|\ll\sqrt n,\qquad
  0\le Z(S,w,t)-z\ll n^{-1/2-\eps}.
 \end{equation}
-Take $y=S-x$ and $f=n-S$. The edge $z$ is positive and shorter
-than both long edges for large $n$. The same signed-gain comparison as in the proof of
-Theorem~\ref{thm:three-leading} gives
-$0\le t-G\ll n^{-1-\eps}$ and $E=c+O(n^{-1})$.
+Take $y=S-x$ and $f=n-S$. As before, $n/2\le S\le n$
+and $x,y\ge\gamma n$ for large $n$. Thus $0<z\le Z<\min(x,y)$.
+By \eqref{eq:margin} we have $0\le t-G\ll n^{-1-\eps}$.
+The bound on $|w|$ gives $E=c+O(n^{-1})$.
 Since $n-S\ll n^{1/2-\eps}$, grouping the center with the lightest
 leaf and using \eqref{eq:second-shift} and \eqref{eq:second-bound}
 give $|H_n(t)-D_n(t)|\ll n^{-1-\eps}$ on this subset.
@@ -2324,13 +2355,13 @@ Then $1\le v_0<2$, $z$ is integral, and $Z-z$ equals
  U_j(w)=v_0+C(S_j,t)-C(n,t)+B_1(S_j,t)w-\rho(S_j,t)w^2/S_j .
 \]
 Put $N_*=\sqrt n$, $r=\sqrt{(lt)^2+v_0}$,
-$W=N_*(lt+r)$ and $E=U_0(W)$. Then $1\le r\le2$ and
+$W=N_*(lt+r)$ and $E_0=U_0(W)$. Then $1\le r\le2$ and
 $|W|\le3N_*$. Since $W/N_*$ solves $v_0+2ltX-X^2=0$,
-$N_* E=O(1)$. We keep this error in the constant term.
+$N_* E_0=O(1)$. We keep this error in the constant term.
 
 For fixed $M$ and $|w-W|\le MJ$ we have
 \[
- N_* U_j(w)=N_*E-htPj-2r(w-W)+O_{P,M}(1/J).
+ N_* U_j(w)=N_*E_0-htPj-2r(w-W)+O_{P,M}(1/J).
 \]
 Here are details for the error estimate. Write
 $T(S)=2t(\sqrt{S+t^2}+t)$, so $\rho=1+T(S)/S$, and put
@@ -2368,14 +2399,14 @@ Given $Y\in\mathbb R$, choose integers $0\le j<d$ and $k$ with
 $jm'+kd=\lfloor Yd\rfloor$. Then
 $|Y-j\lambda-k|\le(1+1/\delta)/J$.
 
-Choose $M$ larger than $2P+\sup|N_*E|$ and let $K/J$ bound
+Choose $M$ larger than $2P+\sup|N_*E_0|$ and let $K/J$ bound
 the error in the expansion above. Apply the approximation to
 \[
- X=(W-\eta+N_*E/(2r))/P,\qquad Y=X-(K+1+1/\delta)/J .
+ X=(W-\eta+N_*E_0/(2r))/P,\qquad Y=X-(K+1+1/\delta)/J .
 \]
 We get $K/J\le H=X-j\lambda-k\le (K+2+2/\delta)/J$. This choice
 satisfies $|w-W|\le MJ$ for large $n$, since
-$w-W=N_*E/(2r)-P(j\lambda+H)$.
+$w-W=N_*E_0/(2r)-P(j\lambda+H)$.
 The main term for $N_*U_j(w)$ is exactly $2rPH$, so
 $0\le Z-z\ll1/(JN_*)$. As $n-S_j\le PJ$, this proves
 \eqref{eq:target-count} with $\eps=1/6$, including $p=q$.
@@ -2452,14 +2483,15 @@ has $\|ld'\|_{\mathbb R/\mathbb Z}\le4/V$, so $d'\ge V/(4M)$.
 This separation holds also from zero. Consequently
 $d\mapsto\lfloor4Md/V\rfloor$ is injective with values between
 $1$ and $8M/(VE)$, and the sum of the reciprocals of admissible
-$d$ is at most $(4M/V)(1+\log n)$ when $C_0\ge8M$.
+$d$ is at most $(4M/V)(1+\ln n)$ when $C_0\ge8M$.
+Here $\ln$ denotes the natural logarithm.
 
 For fixed $j,d$ the final condition involves an affine function of
 slope $hd/\sqrt n$. Its range on $I$ has length at most $hd/\sqrt n$,
 so at most $hd/\sqrt n+3$ integers are relevant. The excluded length
 is at most $4/U+12\sqrt n/(Uhd)$ for this $d$. Summation gives
 \[
- \frac{32M}{C_0}+\frac{48M}{h}\frac{1+\log n}{n^{1/10}} .
+ \frac{32M}{C_0}+\frac{48M}{h}\frac{1+\ln n}{n^{1/10}} .
 \]
 Choose $C_0\ge\max(109,8M)$ large enough that at least half of $I$
 remains for every sufficiently large $n$.

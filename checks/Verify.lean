@@ -5513,3 +5513,47 @@ open CommonGeneratorThresholds
 #check CommonGeneratorThresholds.ZhouLaws.dual_bits
 #print CommonGeneratorThresholds.ZhouLaws.dual_bits
 #print axioms CommonGeneratorThresholds.ZhouLaws.dual_bits
+
+#check CommonGeneratorThresholds.margin_side
+#print CommonGeneratorThresholds.margin_side
+#print axioms CommonGeneratorThresholds.margin_side
+
+#check CommonGeneratorThresholds.margin_loss
+#print CommonGeneratorThresholds.margin_loss
+#print axioms CommonGeneratorThresholds.margin_loss
+
+#check CommonGeneratorThresholds.ShortBounds
+#print CommonGeneratorThresholds.ShortBounds
+#print axioms CommonGeneratorThresholds.ShortBounds
+
+#check CommonGeneratorThresholds.short_margin
+#print CommonGeneratorThresholds.short_margin
+#print axioms CommonGeneratorThresholds.short_margin
+
+#check CommonGeneratorThresholds.marginFactor
+#print CommonGeneratorThresholds.marginFactor
+#print axioms CommonGeneratorThresholds.marginFactor
+
+#check CommonGeneratorThresholds.marginFactor_pos
+#print CommonGeneratorThresholds.marginFactor_pos
+#print axioms CommonGeneratorThresholds.marginFactor_pos
+
+#check CommonGeneratorThresholds.near_margin
+#print CommonGeneratorThresholds.near_margin
+#print axioms CommonGeneratorThresholds.near_margin
+
+#check CommonGeneratorThresholds.MarginCandidate
+#print CommonGeneratorThresholds.MarginCandidate
+#print axioms CommonGeneratorThresholds.MarginCandidate
+
+#check CommonGeneratorThresholds.near_margin_candidate
+#print CommonGeneratorThresholds.near_margin_candidate
+#print axioms CommonGeneratorThresholds.near_margin_candidate
+
+#check CommonGeneratorThresholds.tangent_margin
+#print CommonGeneratorThresholds.tangent_margin
+#print axioms CommonGeneratorThresholds.tangent_margin
+
+#check CommonGeneratorThresholds.frequent_margin
+#print CommonGeneratorThresholds.frequent_margin
+#print axioms CommonGeneratorThresholds.frequent_margin
