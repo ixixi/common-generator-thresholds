@@ -61,8 +61,8 @@ one letter. With exactly two such alphabets this exponent is constant
 between consecutive integers. With three or more, it has
 $\Omega(\sqrt n)$ jumps inside every sufficiently large interval $(n,n+1)$.
 For exactly three active alphabets, a finite maximum gives the
-exponent at every real threshold. In this case all jumps occur at rational
-points. For fixed $0<u<v<1$ and all sufficiently large integers
+exponent for every real $s\ge0$. All jumps in this case occur at
+rational points. For fixed $0<u<v<1$ and all sufficiently large integers
 $n$, there are $\Omega(n^{11/10})$ jumps in $(n+u,n+v)$ and
 $O(n^{7/4})$ in $(n,n+1)$. The lower bound improves to
 $\Omega(n^{7/6})$ if $(d-1)(d'-1)$ is a square,
@@ -234,8 +234,8 @@ fixed $s$. All estimates as $s$ increases concern the resulting function.
 We do not assume uniformity for $s=s(N)$.
 
 \begin{theorem}[Fractional thresholds]\label{thm:fractional}
-For three active binary alphabets, the first nonintegral jump of
-$\Phi_{\dd}$ is at $9/2$, from $6$ to $49/8$.
+If $b=3$ and all active alphabets are binary, the first nonintegral
+jump of $\Phi_{\dd}$ is at $9/2$, from $6$ to $49/8$.
 For every $b\ge3$ and every sufficiently large integer $n$, the
 open interval $(n,n+1)$ contains $\Omega_{\dd}(\sqrt n)$ jumps, and
 \[
@@ -255,8 +255,8 @@ the admissible graphs. Sections~\ref{sec:integral}--\ref{sec:fraction}
 give the proofs and quantitative bounds.
 
 For $b=3$, order the positive $a_i$ as $m\le q\le p$.
-Theorem~\ref{thm:three-exact} gives a finite maximum at every
-real threshold and shows that all jump locations are rational.
+Theorem~\ref{thm:three-exact} gives a finite maximum for every
+real $s\ge0$ and shows that all jump locations are rational.
 The initial plateau has length $pq/n+O_{\dd}(n^{-3/2})$
 by Theorem~\ref{thm:three-leading}. For every fixed $0<u<v<1$
 and every sufficiently large integer $n$, Theorem~\ref{thm:superlinear}
@@ -275,7 +275,9 @@ We use this ordering of the coefficient leg and the two inputs
 for matrix multiplication.
 
 \begin{theorem}[First two matrix transitions]\label{thm:first}
-Suppose $k=2$ and $d_1,d_2\ge2$. Put
+Suppose $k=2$. If either alphabet has size one, then
+$\cost(u)=n_1n_2$ for every $N$ and every $u\ge1$.
+For the rest of the theorem assume $d_1,d_2\ge2$. Put
 \[
  h=N-1,\qquad
  m_i=d_i\binom{N+d_i-2}{d_i-1}-n_i,\qquad
@@ -293,8 +295,7 @@ $1\le u<D_N$,
 There are strict increases at both $h$ and $D_N$. One ordered rational pure basis
 attains both minima by prefixes throughout these intervals.
 For each fixed $\eps>0$ the range eventually includes every
-$1\le u\le N^{2-\eps}$. If either alphabet has size one, the cost
-is $n_1n_2$ for every $N$ and every $u\ge1$.
+$1\le u\le N^{2-\eps}$.
 \end{theorem}
 
 For two binary alphabets and $N\ge9$ this says
@@ -2098,11 +2099,12 @@ $E_q\ge q$ and $u_0\ge\sqrt{S/2}$. Applying
 \eqref{eq:shift-identity} with these equal increments gives
 $G-G'\ge G-G'_q\ge q/(2\sqrt{2S})$.
 
-Here $H_n(t)\le t$. Comparing differences of squares yields
+Here $H_n(t)\le t$. We use $\sqrt{k+1}\,s\le\sqrt{k+s^2}$
+for $s=t,H_n(t)$ and rationalize the difference to obtain
 \[
- \sqrt{k+1}(G-G')\le t-H_n(t),
+ G-G'\le\sqrt{k+t^2}-\sqrt{k+H_n(t)^2}
+      \le\frac{t-H_n(t)}{\sqrt{k+1}} .
 \]
-since $\sqrt{k+1}\,s\le\sqrt{k+s^2}$ for $s=t,H_n(t)$.
 If $t-H_n(t)\le2c/\sqrt n$, the coarse bound gives
 $S\gg_{\dd}n$ and $k=O_{\dd}(1)$. In \eqref{eq:shift-identity}
 now use $E\ge c$, $D\ge1$ and
@@ -2606,22 +2608,23 @@ and \texttt{polynomial\_cost\_rate} for the comparison, and
 \texttt{ordered\_competitive} and \texttt{simultaneous\_rate}
 for the ordering results.
 
-The cited general theorems are explicit hypotheses.
-On the spectral side \texttt{zhou\_spectral} derives
-\texttt{SpectralInput} from \texttt{ZhouLaws}.
-The applications include \texttt{phase\_integer},
-\texttt{phase\_many} and \texttt{phase\_sharp}.
-For three active alphabets, \texttt{three\_thresholds} goes from
-\texttt{ZhouLaws} to the finite maximum, plateau and jump counts.
-The proof includes a derivation of the four-vertex case of
-\cite[Corollary~6(i)]{WCLG} from the spectral hypotheses.
-On the matrix side \texttt{YoungDegrees} and \texttt{SchurWeyl}
-suffice for \texttt{partition\_price} and \texttt{rational\_coefficient}.
-Adding \texttt{LowDegrees} gives \texttt{finite\_transition}
-and supplies the input for \texttt{Multi.window\_hull},
-\texttt{Multi.block\_dimension} and \texttt{Multi.multi\_growth}.
+The results in \texttt{Verified} have the hypotheses of the paper.
+The proofs use OpenAI Math, FixedPointTheorems and TauCeti,
+with versions and credits in the repository.
+We prove the seven spectral inputs in \texttt{zhou\_laws},
+including the cut and copositivity inequalities, and derive
+the four-vertex case of \cite[Corollary~6(i)]{WCLG}. See \texttt{phase\_integer}, \texttt{phase\_many}
+and \texttt{phase\_sharp} for the general bounds and
+\texttt{three\_thresholds} for the finite maximum, plateau
+and jump counts.
+The rational decomposition and the low-degree classification
+use the same standard tableau count.
+See \texttt{partition\_price}, \texttt{rational\_coefficient} and
+\texttt{finite\_transition}, and for more legs see
+\texttt{window\_hull}, \texttt{block\_dimension} and \texttt{multi\_growth}.
 The separate large-length argument \texttt{first\_transition}
-uses no representation-theoretic hypotheses.\par}
+in Section~5 uses no representation theory.
+The verification file lists the axioms used in each proof.\par}
 
 \paragraph{Acknowledgments.}
 OpenAI Codex assisted with the proofs, Lean formalization and writing.

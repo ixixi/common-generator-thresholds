@@ -11,3 +11,17 @@ path = "vendor/invariant-tensor-rank"
 
 [[lean_lib]]
 name = "CommonGeneratorThresholds"
+
+[[lean_lib]]
+name = "TauCeti"
+srcDir = "vendor/TauCeti"
+# Retain the upstream implicit variable convention for TauCeti alone.
+leanOptions = { autoImplicit = true }
+
+[[lean_lib]]
+name = "FixedPointTheorems"
+srcDir = "vendor/FixedPointTheorems"
+
+[[lean_lib]]
+name = "OAI"
+srcDir = "vendor/OAI"

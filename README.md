@@ -4,15 +4,17 @@
 
 A single set of rational pure tensors must span every invariant input of bounded asymptotic rank, after extending scalars to any characteristic-zero field. For fixed alphabets and fixed real exponent $s\ge0$, we compare the minimum size at threshold $N^s$ with ordinary ranks of augmented hypergraph tensors. For all sufficiently large $N$, we characterize a basis of the sublevel span by finitely many hypergraph exponent inequalities, including equality. The exponent inequalities in this description can themselves be hard to evaluate.
 
-Call an alphabet active if it has at least two letters. With at least two active alphabets, the cost exponent at every nonnegative integer $s$ reduces to one rectangular matrix multiplication exponent. With two active alphabets it is constant between integers. With at least three, each sufficiently late open unit interval $(n,n+1)$ contains $\Omega(\sqrt n)$ jumps. For three binary alphabets the first noninteger jump is at $9/2$. All of these statements concern the function of $s$ obtained by first sending the word length $N$ to infinity.
+Call an alphabet active if it has at least two letters. With at least two active alphabets, the cost exponent at every nonnegative integer $s$ reduces to one rectangular matrix multiplication exponent. With two active alphabets it is constant between integers. With at least three, each sufficiently late open unit interval $(n,n+1)$ contains $\Omega(\sqrt n)$ jumps. With exactly three active alphabets, all binary, the first noninteger jump is at $9/2$. All of these statements concern the function of $s$ obtained by first sending the word length $N$ to infinity.
 
-With exactly three active alphabets write $m\le q\le p$ for their sizes minus one. Theorem 11.1 evaluates every real threshold by a finite maximum. The values and jump locations are rational. In $[n,n+1)$ the first plateau has length $pq/n+O(n^{-3/2})$. For every fixed $0<u<v<1$ and all sufficiently large integers $n$, the open interval $(n+u,n+v)$ contains $\Omega(n^{11/10})$ jumps, improving to $\Omega(n^{7/6})$ when $pq$ is a square. There are $O(n^{7/4})$ jumps in $(n,n+1)$. Determining the optimal exponent remains open.
+With exactly three active alphabets write $m\le q\le p$ for their sizes minus one. Theorem 11.1 evaluates every nonnegative real threshold by a finite maximum. The values and jump locations are rational. In $[n,n+1)$ the first plateau has length $pq/n+O(n^{-3/2})$. For every fixed $0<u<v<1$ and all sufficiently large integers $n$, the open interval $(n+u,n+v)$ contains $\Omega(n^{11/10})$ jumps, improving to $\Omega(n^{7/6})$ when $pq$ is a square. There are $O(n^{7/4})$ jumps in $(n,n+1)$. Determining the optimal exponent remains open.
 
 For matrices the finite cost is the rational rank of a direct sum of multiplication tensors. For two binary alphabets and $N\ge9$, subtracting $(N+1)^2$ from the cost at $N-1$ recovers the ordinary rank of rational square matrix multiplication of size $N-1$. This rank remains symbolic. For more legs, let $d_i$ be the alphabet sizes. For $N\ge\max(9,2+\max_i d_i)$ and $1\le u<N(N-3)/2$, the span has a basis criterion involving one unevaluated cubic asymptotic rank. In both word settings a single ordered pure basis reaches a factor strictly below four at every threshold.
 
 ## Reproduction
 
-The project uses Lean 4.35.0 and [mathlib at 56a0058](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). The Lean sources of [Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors](https://github.com/ixixi/invariant-tensor-rank/tree/c514cbc690f52348b7eb5829a9b6792c8b4e13e4) are included at that fixed revision under [vendor/invariant-tensor-rank](vendor/invariant-tensor-rank). Its Lake dependency is local. Run the following commands from the repository root.
+The project uses Lean 4.35.0 and [mathlib at 56a0058](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). The Lean sources of [Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors](https://github.com/ixixi/invariant-tensor-rank/tree/c514cbc690f52348b7eb5829a9b6792c8b4e13e4) are included at that fixed revision under [vendor/invariant-tensor-rank](vendor/invariant-tensor-rank). All mathematical dependencies beyond mathlib are included locally. The project also builds the selected modules of [OpenAI Math](vendor/OAI), [FixedPointTheorems](vendor/FixedPointTheorems) and [TauCeti](vendor/TauCeti) from source. Each directory records the upstream revision, license, local changes and per-file hashes.
+
+Run these commands from the repository root. Allow time for the first build of the external libraries.
 
 ```sh
 (cd vendor/invariant-tensor-rank && sha256sum -c ../SHA256SUMS)
@@ -21,11 +23,11 @@ lake env lean checks/Verify.lean
 (cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex)
 ```
 
-The [verification file](checks/Verify.lean) prints the types, bodies and axiom dependencies of the declarations in the namespace `CommonGeneratorThresholds`. Field quantifiers are taken in an arbitrary fixed universe. The construction of the rational hull uses all rational linear projections from the coefficient field. The finite formulas apply in each such universe.
+The [verification file](checks/Verify.lean) prints the types, bodies and axiom dependencies of the named public declarations in the namespace `CommonGeneratorThresholds`. Field quantifiers are taken in an arbitrary fixed universe. The construction of the rational hull uses all rational linear projections from the coefficient field. The finite formulas apply in each such universe.
 
 ## Reading the proofs
 
-Each short name below has prefix `CommonGeneratorThresholds.` in Lean. The files are under [CommonGeneratorThresholds](CommonGeneratorThresholds). The matrix arguments use `Bool` as the two-element leg type. For the sublevel list and the graph comparisons the extra leg is the single index `none` of `Option`.
+Each short name below has prefix `CommonGeneratorThresholds.` in Lean. The table includes intermediate lemmas with explicit hypotheses. The last section of this guide gives the proofs of those inputs and the final entry points. The files are under [CommonGeneratorThresholds](CommonGeneratorThresholds). The matrix arguments use `Bool` as the two-element leg type. For the sublevel list and the graph comparisons the extra leg is the single index `none` of `Option`.
 
 | Paper | Lean sources | Main declarations |
 | --- | --- | --- |
@@ -68,12 +70,19 @@ In Section 3.3 extraction uses a fixed content block, a frequent reference tuple
 
 The length hypotheses collected in `Ready` are proved eventually in `eventually_ready` using the fixed incidence expansion and extraction theorems. Both the alphabet sizes and the real exponent are fixed before that cutoff. The assertions about rates are expressed with an arbitrary positive error in the exponent.
 
-## Mathematical inputs
+## Mathematical inputs and their proofs
 
-The verification prints both theorem types and axiom dependencies. Classical results used as hypotheses appear in the types. The package contains their applications to the stated thresholds. Their proofs in the cited papers are outside this development.
+The intermediate results separate general facts from their applications to the thresholds. Their final applications are in the subnamespace `Verified`. The four entry points below have exactly the hypotheses on the parameters in the paper. The verification command checks the proofs and reports only `propext`, `Classical.choice` and `Quot.sound` among their transitive axioms.
 
-- `ZhouLaws` records the general results on spectral points over the rationals from [Zhou, version 3](https://arxiv.org/pdf/2611.38525v3). These are compactness and duality, positive-scale normalization on subsets, the graph cut criterion, copositivity, composition with leg grouping, and the ordered triangle formula. The construction `zhou_spectral` handles empty and one-vertex types, zero scale, dummy coordinates and changes of labels. The real-weight limit also handles aggregation before rounding. The four-vertex graph bound is derived from these laws in Lean. The construction of `RectangularInput` uses `spectral_to_rectangular` for the strict positive-arm range of [Vassilevska Williams, Sections 4 and 4.1](https://people.csail.mit.edu/virgi/rectangularmultopt.pdf). The integer maximizer, the two-active-alphabet rounding result and the step-function property are independent of numerical evaluation.
-- `SchurWeyl` records the rational decomposition of a single tensor power, Schur's lemma for the complex simple factors and the complex Weyl dimension formula. `YoungDegrees` records the general degree and branching facts. We use one family of degrees at all lengths, derive rational multiplicities by scalar extension and explicitly dualize the second leg. This supplies `SchurData` on the actual partitions and `MatrixDimensionInput` for the coefficient rule, including equality.
-- `LowDegrees` adds the classical low-degree classification used in Section 6. The finite transition and the multileg range use the resulting `MatrixSpectrumInput`. Section 5 gives a separate large-length proof of the first transition without these hypotheses.
+| Result | Entry point under `CommonGeneratorThresholds` |
+| --- | --- |
+| Three active alphabets, real thresholds, plateau length and jump counts | `Verified.three_thresholds` |
+| Matrix cost and dimension at every threshold | `Verified.partition_price` |
+| The coefficient in front of an integer power of the word length | `Verified.rational_coefficient` |
+| A common optimal order below the second matrix transition and both strict increases | `Verified.finite_transition` |
+
+For the spectral argument, `zhou_laws` supplies the seven statements in `ZhouLaws`, following the conventions of [Zhou, version 3](https://arxiv.org/pdf/2611.38525v3). The proof converts between rational arrays and the tensor classes of OpenAI Math. The modules RawGraph and RawCopositive prove the cut criterion and copositivity. RawOrdered uses the identification of the support function with the rectangular exponent and its evaluation over the rationals. This covers a zero shortest edge. The positive-arm identity used in Section 8 appears separately in `Verified.rectangular_formula`. The integer maximizer, the rounding rule for two active alphabets and the step-function property are independent of the numerical evaluation.
+
+For matrices, `tableau_degrees`, `tableau_schur_weyl` and `low_degrees tableau_degrees` supply `YoungDegrees`, `SchurWeyl` and `LowDegrees` for one family of degrees at all lengths. The proofs use TauCeti for standard tableaux, Specht modules and Weyl modules. The rational models, change of field, explicit partition labels and classification of degrees below the second transition are connected to the same matrix coordinates. See `Verified.layer_profile` for the coefficient test including equality and `Verified.partition_growth` for the bounds on the price difference. The common spectrum also supplies the multileg results in VerifiedMulti, including `Verified.multi_growth` for an arbitrary family of distinct unordered pairs of active alphabets. The independent argument for `first_transition` in Section 5 uses no representation theory.
 
 See Sections 6, 8, 9.2 and 11.1 of the paper for the sources and their precise scope.
