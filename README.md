@@ -2,13 +2,29 @@
 
 [Preprint](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean entry point](CommonGeneratorThresholds.lean)
 
-A single set of rational pure tensors must span every invariant input of bounded asymptotic rank, after extending scalars to any characteristic-zero field. For fixed alphabets and fixed real exponent $s\ge0$, we compare the minimum size at threshold $N^s$ with ordinary ranks of augmented hypergraph tensors. For all sufficiently large $N$, we characterize a basis of the sublevel span by finitely many hypergraph exponent inequalities, including equality. The exponent inequalities in this description can themselves be hard to evaluate.
+For matrices indexed by binary words, the cost of spanning all low-rank invariant inputs has a growth exponent that stays constant between successive integers. Add a third index of binary words and the first fractional jump occurs at **$9/2$**.
 
-Call an alphabet active if it has at least two letters. With at least two active alphabets, the cost exponent at every nonnegative integer $s$ reduces to one rectangular matrix multiplication exponent. With two active alphabets it is constant between integers. With at least three, each sufficiently late open unit interval $(n,n+1)$ contains $\Omega(\sqrt n)$ jumps. With exactly three active alphabets, all binary, the first noninteger jump is at $9/2$. All of these statements concern the function of $s$ obtained by first sending the word length $N$ to infinity.
+Let $M_N(u)$ be the fewest rational pure tensors whose span, after scalar extension to any characteristic-zero field, contains every invariant tensor of asymptotic rank at most $u$. Invariance means that a simultaneous permutation of the $N$ positions in all the words leaves each entry unchanged. Fix the alphabets and $s\ge0$, and let $N$ tend to infinity. The exponent in $M_N(N^s)=N^{\Phi(s)+o(1)}$ for three binary alphabets satisfies
 
-With exactly three active alphabets write $m\le q\le p$ for their sizes minus one. Theorem 11.1 evaluates every nonnegative real threshold by a finite maximum. The values and jump locations are rational. In $[n,n+1)$ the first plateau has length $pq/n+O(n^{-3/2})$. For every fixed $0<u<v<1$ and all sufficiently large integers $n$, the open interval $(n+u,n+v)$ contains $\Omega(n^{11/10})$ jumps, improving to $\Omega(n^{7/6})$ when $pq$ is a square. There are $O(n^{7/4})$ jumps in $(n,n+1)$. Determining the optimal exponent remains open.
+$$
+\Phi(s)=
+\begin{cases}
+6 & 4\le s<9/2,\\
+49/8 & 9/2\le s<5.
+\end{cases}
+$$
 
-For matrices the finite cost is the rational rank of a direct sum of multiplication tensors. For two binary alphabets and $N\ge9$, subtracting $(N+1)^2$ from the cost at $N-1$ recovers the ordinary rank of rational square matrix multiplication of size $N-1$. This rank remains symbolic. For more legs, let $d_i$ be the alphabet sizes. For $N\ge\max(9,2+\max_i d_i)$ and $1\le u<N(N-3)/2$, the span has a basis criterion involving one unevaluated cubic asymptotic rank. In both word settings a single ordered pure basis reaches a factor strictly below four at every threshold.
+**How frequent are the jumps?** Call an alphabet active if it has at least two letters. With at least three active alphabets, each sufficiently late interval $(n,n+1)$ contains $\Omega(\sqrt n)$ jumps. With exactly three, write $m\le q\le p$ for their sizes minus one. Theorem 11.1 gives a finite maximum for every $s$. The values and jump locations are rational. The initial plateau in $[n,n+1)$ has length $pq/n+O(n^{-3/2})$. For fixed $0<u<v<1$ and all large $n$, even $(n+u,n+v)$ contains $\Omega(n^{11/10})$ jumps, improving to $\Omega(n^{7/6})$ when $pq$ is a square. There are $O(n^{7/4})$ in $(n,n+1)$. The optimal exponent remains open.
+
+**What does the cost measure at finite length?** For matrices it is the rational rank of a direct sum of multiplication tensors. For two binary alphabets and $N\ge9$,
+
+$$
+M_N(N-1)=M_N(N)=(N+1)^2+R_{\mathbb Q}\bigl(\mathrm{MM}(N-1,N-1,N-1)\bigr).
+$$
+
+Subtracting $(N+1)^2$ recovers the ordinary rational rank of square matrix multiplication of size $N-1$. This identity leaves the finite rank unevaluated. With at least two active alphabets the cost exponent at each nonnegative integer $s$ reduces to a single rectangular matrix multiplication exponent. With exactly two it is constant between integers.
+
+For general fixed alphabets the paper compares the cost with ordinary ranks of augmented hypergraph tensors. For all sufficiently large $N$, finitely many hypergraph exponent inequalities characterize a basis of the sublevel span, including at equality. Evaluating these inequalities can itself be hard. For more than two legs of alphabet sizes $d_i$, the range $N\ge\max(9,2+\max_i d_i)$ and $1\le u<N(N-3)/2$ admits a basis criterion involving one unevaluated cubic asymptotic rank. In both the full-word and prescribed-content settings a single ordered pure basis achieves a factor strictly below four at every threshold.
 
 ## Reproduction
 
