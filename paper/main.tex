@@ -1392,13 +1392,14 @@ has only one choice. Counting at fixed mark set proves the formula.
 \end{proof}
 
 \begin{proposition}\label{prop:first-multi}
-For $1\le u<h$, the full cost is $L_N$ and each block costs one.
-If $b\ge2$, the full cost exceeds $L_N$ for $u\ge h$.
-On a block with at least two contents each containing at least two
-distinct letters, the cost is at least $h$ for $u\ge h$.
-Both lower bounds for $u\ge h$ hold as soon as $N\ge4$, with
-arbitrary alphabet sizes subject to the indicated conditions.
-Any other block costs one at every length and every $u\ge1$.
+Write $h=N-1$. For $1\le u<h$, the full cost is $L_N$ and each
+block costs one. For $u\ge h$, the full cost exceeds $L_N$ if
+$b\ge2$, and a block $p$ costs at least $h$ if there are distinct
+legs $i,j$ such that $p_i$ and $p_j$ each contain at least two
+distinct letters. Both lower bounds for $u\ge h$ hold as soon as
+$N\ge4$, with arbitrary alphabet sizes subject to these conditions.
+A block with no such pair of legs costs one at every length and
+every $u\ge1$.
 \end{proposition}
 \begin{proof}
 Below $h$ in the stated range of Theorem~\ref{thm:multi},
@@ -2111,12 +2112,15 @@ Thus $H_n(t)\le t-c/\sqrt n+O_{\dd}(1/n)$ whenever $H_n(t)>0$,
 including the case $t-H_n(t)>2c/\sqrt n$.
 
 For the lower estimate let $\alpha=\sqrt p/(\sqrt p+\sqrt q)$,
-$x_0=\lfloor\alpha n\rfloor$ and $y_0=n-x_0$. Move along
+$x_0=\lfloor\alpha n\rfloor$ and $y_0=n-x_0$. Fix a positive
+constant $K$ to be chosen below. For integers
+$0\le j\le J=\lceil K\sqrt n\rceil$, set
 \[
  x_j=x_0-pj,\qquad y_j=y_0+qj,\qquad
  S_j=x_j+y_j,\qquad f_j=n-S_j\ge0 .
 \]
-At this point the two long edges need not be ordered.
+For large $n$ both long edges are positive throughout this range.
+We need no ordering between them.
 The largest real short edge with gain at most $t^2$ is
 \[
  Z_j=\frac{x_j y_j}{S_j}
@@ -2137,7 +2141,7 @@ $j$ at least one in absolute value, and
  Z_j=(hn+l\eta)\rho(S_j,t)-w_j^2\rho(S_j,t)/S_j
 \]
 because $q\alpha^2=p(1-\alpha)^2$.
-Up to $J=\lceil K\sqrt n\rceil$ each downward step has size
+Each downward step up to $J$ has size
 $O_{\dd,K}(n^{-1/2})$ by the two estimates. At $J$ the subtracted
 term is at least $K^2$, whereas the first term has increased by at
 most $O_{\dd}(K+1)$. Fixing $K$ sufficiently large makes
@@ -2172,11 +2176,13 @@ Since $v_*\ge t$ for large $n$,
 Using $(u_0-v_*)(u_0+v_*)z=v_*^2(Z-z)$ gives
 $u_0-v_*\le8(Z-z)/(\gamma^2 r)$ and proves \eqref{eq:margin}.
 
-For our crossing, $Z=Z_j$ and $t-G=O_{\dd}(1/n)$.
-Also $S=n+O_{\dd}(\sqrt n)$ and $E=c+O_{\dd}(1/n)$ by the identity
+At the crossing, $Z_j-z=O_{\dd}(n^{-1/2})$, so \eqref{eq:margin}
+gives $t-G=O_{\dd}(n^{-1})$. We also have
+$S=n+O_{\dd}(\sqrt n)$ and $E=c+O_{\dd}(1/n)$ by the identity
 for $E-c$. Thus \eqref{eq:shift-identity} gives
 $G'\ge t-c/\sqrt n-O_{\dd}(1/n)$, also immediate if $G=0$.
 Grouping the center with the lightest leaf proves $H_n(t)\ge G'$.
+Section~\ref{sec:positive-length} applies \eqref{eq:margin} to finer roundings.
 
 The upper bound for positive $H_n(t)$ and the lower construction
 place the first increase at $t=c/\sqrt n+O_{\dd}(1/n)$.
@@ -2202,15 +2208,12 @@ of eligible events only grows.
 
 \subsection{Counting jumps and localizing the maximizers}\label{sec:jump-counts}
 
-The uniform error in Theorem~\ref{thm:three-leading} gives a
-linear lower bound. To obtain more jumps we only need a better
-approximation on a set of positive length.
-For $0\le u<v\le1$ write $J_n(u,v)$ for the number of jumps
-of $F$ in $(n+u,n+v)$.
+For $0\le u<v\le1$ let $J_n(u,v)$ count the jumps of $F$ in $(n+u,n+v)$.
+A finer approximation on sets of uniformly positive length improves
+the linear lower bound in Theorem~\ref{thm:three-leading}.
 
 \begin{theorem}\label{thm:superlinear}
-Suppose $b=3$. For each fixed $0<u<v<1$ and all sufficiently
-large integers $n$,
+Let $b=3$. For fixed $0<u<v<1$ and all sufficiently large integers~$n$,
 \[
  n^{11/10}\ll_{\dd,u,v} J_n(u,v)\le J_n(0,1)\ll_{\dd} n^{7/4}.
 \]
@@ -2218,11 +2221,10 @@ If $pq$ is a square, the lower bound improves to
 $n^{7/6}\ll_{\dd,u,v}J_n(u,v)$.
 \end{theorem}
 
-We first bound the number of possible maximizing triples.
-Section~\ref{sec:positive-length} reduces the lower bound to a
-one-sided approximation problem. Sections~\ref{sec:rational-slope}
-and~\ref{sec:irrational-slope} solve it for rational and irrational
-slopes, respectively.
+For the upper bound we count possible maximizing triples over the
+whole unit interval. Section~\ref{sec:positive-length} reduces the lower bounds
+in Table~\ref{tab:scales} to one-sided approximation. Sections~\ref{sec:rational-slope}
+and~\ref{sec:irrational-slope} treat rational and irrational slopes, respectively.
 
 \begin{table}[ht]
 \centering
@@ -2236,16 +2238,16 @@ Rational slope, $pq$ square & $O(n^{-7/6})$ & $\Omega(n^{7/6})$\\
 Irrational slope, $pq$ nonsquare & $O(n^{-11/10})$ & $\Omega(n^{11/10})$\\
 \hline
 \end{tabular}
-\caption{Lower bounds for fixed $0<u<v<1$. The errors refer to the
-root height and the model $D_n$ below. The last two rows need these
-errors only on subsets of uniformly positive length. The upper
-bound counts possible entries throughout the unit interval.}
+\caption{For fixed $0<u<v<1$, the error is $|H_n-D_n|$ with $D_n$
+defined below. The last two rows need this error bound only on sets
+of uniformly positive length.}\label{tab:scales}
 \end{table}
 
 \paragraph{A second-order comparison.}\label{sec:second-order}
 Recall that $G=\sqrt{g_0}$ and $G'=\sqrt{g_1}$.
-We show that every optimizer with $H_n(t)>0$ spends the full
-integer budget $B=n$. We have $S\gg_{\dd}n$ and $k=O_{\dd}(1)$ by the
+With $S=x+y$, $B=S+f$ and $k=n-B$, we show that every optimizer
+with $H_n(t)>0$ spends the full integer budget $B=n$, so $f=n-S$.
+We have $S\gg_{\dd}n$ and $k=O_{\dd}(1)$ by the
 lower construction and the coarse bound. All estimates here are
 uniform for $0\le t<1$. The same lower construction gives
 $G-G'\le c/\sqrt n+O_{\dd}(1/n)$ by comparison of squares.
@@ -2307,15 +2309,17 @@ Thus each triple $(S,x,z)$ can account for at most one jump.
 Multiplying the three counts in \eqref{eq:loc-count} proves the upper bound.
 
 \subsection{Approximation on sets of positive length}\label{sec:positive-length}
-Fix a nondegenerate closed interval $I\subset(\sqrt u,\sqrt v)$.
+For $0<u<v<1$, fix a nondegenerate closed interval
+$I\subset(\sqrt u,\sqrt v)$.
 Write $h=\alpha(1-\alpha)$, $l=1-2\alpha$, $w=x-\alpha S$ and
 \[
  \rho(S,t)=(\sqrt{1+t^2/S}+t/\sqrt S)^2,\qquad
  Z(S,w,t)=(hS+lw-w^2/S)\rho(S,t).
 \]
-For $0\le\eps\le1/2$, suppose that for each sufficiently large $n$
-a subset of $I$ of outer length bounded below independently of $n$
-admits integers $S,x,z$ at each of its points satisfying
+Fix $0\le\eps\le1/2$. Suppose that for some $\ell_0>0$ and
+every sufficiently large $n$ there is a set $E_n\subseteq I$
+of outer length at least $\ell_0$ such that each $t\in E_n$
+admits integers $S,x,z$ satisfying, uniformly in $n,t$,
 \begin{equation}\label{eq:target-count}
  0\le n-S\ll n^{1/2-\eps},\qquad |w|\ll\sqrt n,\qquad
  0\le Z(S,w,t)-z\ll n^{-1/2-\eps}.
@@ -2324,17 +2328,20 @@ Take $y=S-x$ and $f=n-S$. As before, $n/2\le S\le n$
 and $x,y\ge\gamma n$ for large $n$. Thus $0<z\le Z<\min(x,y)$.
 By \eqref{eq:margin} we have $0\le t-G\ll n^{-1-\eps}$.
 The bound on $|w|$ gives $E=c+O(n^{-1})$.
-Since $n-S\ll n^{1/2-\eps}$, grouping the center with the lightest
-leaf and using \eqref{eq:second-shift} and \eqref{eq:second-bound}
-give $|H_n(t)-D_n(t)|\ll n^{-1-\eps}$ on this subset.
+The first bound in \eqref{eq:target-count} lets us replace
+$S^{-1/2}$ by $n^{-1/2}$ in \eqref{eq:second-shift} with error
+$O(n^{-1-\eps})$. Grouping the center with the lightest leaf and
+using \eqref{eq:second-shift} and \eqref{eq:second-bound} gives
+$|H_n(t)-D_n(t)|\ll n^{-1-\eps}$ on $E_n$.
 
 For large $n$ the model $D_n$ is affine of slope at least one on
 $I$. Each value of $H_n(t)$ there corresponds to $F(n+u)$ or a
 value at a jump in $(n+u,n+v)$, by local finiteness and right
 continuity. For each such value the error bound confines the
 corresponding good points to an interval of length
-$O(n^{-1-\eps})$. Summing the lengths of at most $J_n(u,v)+1$
-intervals gives $J_n(u,v)\gg n^{1+\eps}$. No regularity of the
+$O(n^{-1-\eps})$. These intervals cover $E_n$, so
+$\ell_0\ll (J_n(u,v)+1)n^{-1-\eps}$ and hence
+$J_n(u,v)\gg n^{1+\eps}$. No regularity of the
 choice of integers is needed.
 
 \subsection{Rational slope}\label{sec:rational-slope}
