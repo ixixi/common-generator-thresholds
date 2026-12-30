@@ -2608,23 +2608,25 @@ and \texttt{polynomial\_cost\_rate} for the comparison, and
 \texttt{ordered\_competitive} and \texttt{simultaneous\_rate}
 for the ordering results.
 
-The results in \texttt{Verified} have the hypotheses of the paper.
 The proofs use OpenAI Math, FixedPointTheorems and TauCeti,
 with versions and credits in the repository.
 We prove the seven spectral inputs in \texttt{zhou\_laws},
 including the cut and copositivity inequalities, and derive
-the four-vertex case of \cite[Corollary~6(i)]{WCLG}. See \texttt{phase\_integer}, \texttt{phase\_many}
-and \texttt{phase\_sharp} for the general bounds and
-\texttt{three\_thresholds} for the finite maximum, plateau
-and jump counts.
+the four-vertex case of \cite[Corollary~6(i)]{WCLG}.
+The separate large-length argument \texttt{first\_transition}
+in Section~5 uses no representation theory.
+The next ten results lie in the subnamespace \texttt{Verified}
+and have the hypotheses of the paper.
+See \texttt{phase\_integer}, \texttt{phase\_many} and \texttt{phase\_sharp}
+for the general bounds and \texttt{three\_thresholds} for the finite
+maximum, plateau and jump counts.
 The rational decomposition and the low-degree classification
 use the same standard tableau count.
 See \texttt{partition\_price}, \texttt{rational\_coefficient} and
 \texttt{finite\_transition}, and for more legs see
 \texttt{window\_hull}, \texttt{block\_dimension} and \texttt{multi\_growth}.
-The separate large-length argument \texttt{first\_transition}
-in Section~5 uses no representation theory.
-The verification file lists the axioms used in each proof.\par}
+Run the verification command in the README to print each listed
+theorem's type, proof and axiom dependencies.\par}
 
 \paragraph{Acknowledgments.}
 OpenAI Codex assisted with the proofs, Lean formalization and writing.
