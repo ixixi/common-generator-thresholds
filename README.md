@@ -4,6 +4,8 @@
 
 For matrices indexed by binary words, the cost of spanning all low-rank invariant inputs has a growth exponent that stays constant between successive integers. Add a third index of binary words and the first fractional jump occurs at **$9/2$**.
 
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in this paper has a Lean proof under its stated hypotheses. None requires an unproved external theorem. The final results in `Verified` use [proofs of the spectral and representation-theoretic inputs](#mathematical-inputs-and-their-proofs). The [transitive axiom dependencies](checks/Verify.lean) are limited to the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 Let $M_N(u)$ be the fewest rational pure tensors whose span, after scalar extension to any characteristic-zero field, contains every invariant tensor of asymptotic rank at most $u$. Invariance means that a simultaneous permutation of the $N$ positions in all the words leaves each entry unchanged. Fix the alphabets and $s\ge0$, and let $N$ tend to infinity. The exponent in $M_N(N^s)=N^{\Phi(s)+o(1)}$ for three binary alphabets satisfies
 
 $$
@@ -27,8 +29,6 @@ Subtracting $(N+1)^2$ recovers the ordinary rational rank of square matrix multi
 For general fixed alphabets the paper compares the cost with ordinary ranks of augmented hypergraph tensors. For all sufficiently large $N$, finitely many hypergraph exponent inequalities characterize a basis of the sublevel span, including at equality. Evaluating these inequalities can itself be hard. For more than two legs of alphabet sizes $d_i$, the range $N\ge\max(9,2+\max_i d_i)$ and $1\le u<N(N-3)/2$ admits a basis criterion involving one unevaluated cubic asymptotic rank. In both the full-word and prescribed-content settings a single ordered pure basis achieves a factor strictly below four at every threshold.
 
 ## Reproduction
-
-The Lean 4 proofs of the [threshold and matrix results](#mathematical-inputs-and-their-proofs) assume no unproved external theorem. The final declarations in `Verified` use proofs of the spectral and representation-theoretic inputs. Their transitive axiom dependencies are limited to the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 The project uses Lean 4.35.0 and [mathlib at 56a0058](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). The Lean sources of [Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors](https://github.com/ixixi/invariant-tensor-rank/tree/c514cbc690f52348b7eb5829a9b6792c8b4e13e4) are included at that fixed revision under [vendor/invariant-tensor-rank](vendor/invariant-tensor-rank). All mathematical dependencies beyond mathlib are included locally. The project also builds the selected modules of [OpenAI Math](vendor/OAI), [FixedPointTheorems](vendor/FixedPointTheorems) and [TauCeti](vendor/TauCeti) from source. Each directory records the upstream revision, license, local changes and per-file hashes.
 
