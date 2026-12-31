@@ -28,6 +28,8 @@ For general fixed alphabets the paper compares the cost with ordinary ranks of a
 
 ## Reproduction
 
+The Lean 4 proofs of the [threshold and matrix results](#mathematical-inputs-and-their-proofs) assume no unproved external theorem. The final declarations in `Verified` use proofs of the spectral and representation-theoretic inputs. Their transitive axiom dependencies are limited to the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 The project uses Lean 4.35.0 and [mathlib at 56a0058](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). The Lean sources of [Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors](https://github.com/ixixi/invariant-tensor-rank/tree/c514cbc690f52348b7eb5829a9b6792c8b4e13e4) are included at that fixed revision under [vendor/invariant-tensor-rank](vendor/invariant-tensor-rank). All mathematical dependencies beyond mathlib are included locally. The project also builds the selected modules of [OpenAI Math](vendor/OAI), [FixedPointTheorems](vendor/FixedPointTheorems) and [TauCeti](vendor/TauCeti) from source. Each directory records the upstream revision, license, local changes and per-file hashes.
 
 Run these commands from the repository root. Allow time for the first build of the external libraries.
@@ -88,7 +90,7 @@ The length hypotheses collected in `Ready` are proved eventually in `eventually_
 
 ## Mathematical inputs and their proofs
 
-The intermediate results separate general facts from their applications to the thresholds. Their final applications are in the subnamespace `Verified`. The four entry points below have exactly the hypotheses on the parameters in the paper. The verification command checks the proofs and reports only `propext`, `Classical.choice` and `Quot.sound` among their transitive axioms.
+The four entry points below have exactly the hypotheses on the parameters in the paper.
 
 | Result | Entry point under `CommonGeneratorThresholds` |
 | --- | --- |
