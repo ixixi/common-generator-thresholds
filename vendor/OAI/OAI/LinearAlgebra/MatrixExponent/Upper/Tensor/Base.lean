@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Coefficients
-import OAI.LinearAlgebra.MatrixMultiplication.Tensor.ComplexTensorRestrictionComposition
-import Mathlib.Basic.NNReal.Defs
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Coefficients
+public import OAI.LinearAlgebra.MatrixMultiplication.Tensor.ComplexTensorRestrictionComposition
+public import Mathlib.Basic.NNReal.Defs
+
+@[expose] public section
 
 open OAI.LinearAlgebra.MatrixExponent OAI.LinearAlgebra.TensorSpectrum
 

@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.BlockProducts
-import OAI.LinearAlgebra.MatrixExponent.CircuitCost
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Ring
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.BlockProducts
+public import OAI.LinearAlgebra.MatrixExponent.CircuitCost
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Recursion on blocks and zero padding

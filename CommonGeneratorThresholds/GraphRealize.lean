@@ -1,8 +1,12 @@
-import CommonGeneratorThresholds.GraphSplit
-import CommonGeneratorThresholds.RawGrouping
-import CommonGeneratorThresholds.RawSpectrum
-import CommonGeneratorThresholds.RawPointBridge
-import OAI.LinearAlgebra.SpectralBooks.CutSpectrum
+module
+
+public import CommonGeneratorThresholds.GraphSplit
+public import CommonGeneratorThresholds.RawGrouping
+public import CommonGeneratorThresholds.RawSpectrum
+public import CommonGeneratorThresholds.RawPointBridge
+public import OAI.LinearAlgebra.SpectralBooks.CutSpectrum
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.GraphSplit

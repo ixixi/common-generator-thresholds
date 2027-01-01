@@ -1,5 +1,10 @@
-import Mathlib.LinearAlgebra.Lagrange
-import OAI.LinearAlgebra.SpectralBooks.InterpolationSupport
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.LinearAlgebra.Lagrange
+public import OAI.LinearAlgebra.SpectralBooks.InterpolationSupport
+
+@[expose] public section
 
 /-!
 # Interpolation for the common-label restriction

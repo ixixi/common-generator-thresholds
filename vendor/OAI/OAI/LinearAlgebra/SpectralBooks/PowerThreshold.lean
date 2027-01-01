@@ -1,6 +1,11 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 namespace OAI
 /-! # Amplifying a strict gap by tensor powers

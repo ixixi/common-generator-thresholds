@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Prices.Space
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Extra
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Placements
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Transport
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Space
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Extra
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Placements
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Transport
+
+@[expose] public section
 
 /-!
 # Price determination at geodesic sites

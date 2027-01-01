@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixMultiplication.Tensor.ComplexTensor
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.Tactic.Choose
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixMultiplication.Tensor.ComplexTensor
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Tactic.Choose
+
+@[expose] public section
 
 /-! # Rank of tensors in a finitely generated span -/
 

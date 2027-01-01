@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.RankCriterion
-import OAI.LinearAlgebra.MatrixExponent.Descent
-import OAI.LinearAlgebra.MatrixExponent.RankPower
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.RankCriterion
+public import OAI.LinearAlgebra.MatrixExponent.Descent
+public import OAI.LinearAlgebra.MatrixExponent.RankPower
+
+@[expose] public section
 
 /-!
 # Invariance under field extension

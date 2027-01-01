@@ -1,7 +1,12 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Nat.Log
-import Mathlib.Tactic.GCongr
-import OAI.LinearAlgebra.MatrixExponent.Processor.Labels
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Tactic.GCongr
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Labels
+
+@[expose] public section
 
 section
 /-! # Uniform polynomial bounds with a variable base -/

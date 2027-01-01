@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.DimensionLaw
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.DimensionLaw
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+
+@[expose] public section
 
 /-! # Natural diagonal evaluations
 

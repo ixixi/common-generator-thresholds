@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.PowerSpan
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.PowerSpan
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+
+@[expose] public section
 
 /-! # A polynomial dimension bound for the span of coordinate powers
 

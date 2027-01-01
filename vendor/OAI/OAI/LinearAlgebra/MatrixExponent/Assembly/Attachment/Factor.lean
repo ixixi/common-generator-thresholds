@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Frame
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Frame
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
+
+@[expose] public section
 
 /-! # Pulling a scalar factor through the attached border -/
 

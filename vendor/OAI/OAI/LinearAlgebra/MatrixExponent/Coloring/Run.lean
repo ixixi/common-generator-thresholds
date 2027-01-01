@@ -1,12 +1,17 @@
 -- Modified for CGT on 2026-12-30. Increase the heartbeat limit for one proof under Lean 4.35.
-import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Shift
-import OAI.LinearAlgebra.MatrixExponent.Control.BucketNet
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Add
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Matching
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Edges
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Chart
-import OAI.LinearAlgebra.MatrixExponent.Routing.Parameters
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Shift
+public import OAI.LinearAlgebra.MatrixExponent.Control.BucketNet
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Add
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Matching
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Edges
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Chart
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Parameters
+
+@[expose] public section
 
 section
 /-! # Comparing the sizes of two colour classes -/

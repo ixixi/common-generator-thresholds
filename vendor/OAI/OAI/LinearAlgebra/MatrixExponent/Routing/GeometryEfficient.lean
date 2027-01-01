@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
-import OAI.LinearAlgebra.MatrixExponent.Routing.Parameters
-import OAI.LinearAlgebra.MatrixExponent.Routing.Partitions
-import Mathlib.GroupTheory.Perm.ViaEmbedding
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Parameters
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Partitions
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+
+@[expose] public section
 
 /-!
 # Near-linear controllers on packed addresses

@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.SpectralBooks.TensorSemiring
-import OAI.LinearAlgebra.SpectralBooks.SiteSpectrum
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Data.Fintype.Lattice
-import Mathlib.Tactic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.TensorSemiring
+public import OAI.LinearAlgebra.SpectralBooks.SiteSpectrum
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Data.Fintype.Lattice
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! # Spectral price of an ordinary sum
 

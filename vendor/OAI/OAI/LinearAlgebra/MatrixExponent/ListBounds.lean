@@ -1,4 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-!
 # Bounds on independent lists

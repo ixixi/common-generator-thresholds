@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.SiteFlattening
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.SumDef
-import OAI.LinearAlgebra.SpectralBooks.BlockDiagRank
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.SiteFlattening
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.SumDef
+public import OAI.LinearAlgebra.SpectralBooks.BlockDiagRank
+
+@[expose] public section
 
 /-! # Additivity of bipartite flattening rank
 

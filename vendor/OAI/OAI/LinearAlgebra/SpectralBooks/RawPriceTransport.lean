@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.TensorGrouping
-import OAI.LinearAlgebra.SpectralBooks.WireTransport
-import OAI.LinearAlgebra.SpectralBooks.WireSymmetry
-import OAI.LinearAlgebra.SpectralBooks.SiteTransportChain
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.TensorGrouping
+public import OAI.LinearAlgebra.SpectralBooks.WireTransport
+public import OAI.LinearAlgebra.SpectralBooks.WireSymmetry
+public import OAI.LinearAlgebra.SpectralBooks.SiteTransportChain
+
+@[expose] public section
 
 /-! # Transport and collapse for an actual spectral point
 

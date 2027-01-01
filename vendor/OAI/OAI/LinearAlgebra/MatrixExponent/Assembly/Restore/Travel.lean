@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Packing.RestoreCost
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Restore.Spans
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Bins
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
-import OAI.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Packing.RestoreCost
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Restore.Spans
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Bins
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
+
+@[expose] public section
 
 /-! # A single path through the full and short trees of a tether -/
 

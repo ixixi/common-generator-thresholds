@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.Crossing
-import OAI.LinearAlgebra.SpectralBooks.SourceRestrictions
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.Crossing
+public import OAI.LinearAlgebra.SpectralBooks.SourceRestrictions
+
+@[expose] public section
 
 /-! # Site coordinates for the one-site increment
 

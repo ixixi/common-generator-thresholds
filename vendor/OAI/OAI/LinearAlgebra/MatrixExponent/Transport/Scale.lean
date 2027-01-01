@@ -1,12 +1,17 @@
-import OAI.LinearAlgebra.MatrixExponent.Transport.Table
-import OAI.LinearAlgebra.MatrixExponent.Install.Weight
-import OAI.LinearAlgebra.MatrixExponent.Tagged.Array
-import OAI.LinearAlgebra.MatrixExponent.Tagged.SortBack
-import OAI.LinearAlgebra.MatrixExponent.Transport.System
-import OAI.LinearAlgebra.MatrixExponent.Install.SumOut
-import OAI.LinearAlgebra.MatrixExponent.AdjacentDuplicates
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecificLimits.Normed
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Transport.Table
+public import OAI.LinearAlgebra.MatrixExponent.Install.Weight
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.Array
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.SortBack
+public import OAI.LinearAlgebra.MatrixExponent.Transport.System
+public import OAI.LinearAlgebra.MatrixExponent.Install.SumOut
+public import OAI.LinearAlgebra.MatrixExponent.AdjacentDuplicates
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 
 /-!
 # Preparing the exterior records and the permutation

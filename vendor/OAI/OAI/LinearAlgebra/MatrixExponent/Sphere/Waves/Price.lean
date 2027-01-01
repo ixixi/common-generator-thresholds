@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Boundary
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Scenario
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Proof.Initial
-import OAI.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Select
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Compact
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Boundary
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Scenario
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Proof.Initial
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Select
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Compact
+
+@[expose] public section
 
 /-!
 # A fixed partition for an entire wave

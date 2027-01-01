@@ -1,16 +1,21 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Speedup.Dense
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Folding.Transfer
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Interior.Fill
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Tactic.NormNum.Prime
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Price
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Bounds
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Sums.Model
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Dual
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Speedup.Strict
-import OAI.LinearAlgebra.TensorSpectrum.TagWords
-import OAI.LinearAlgebra.TensorSpectrum.TagGrowth
-import Mathlib.Analysis.Convex.StdSimplex
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Speedup.Dense
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Folding.Transfer
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Interior.Fill
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Tactic.NormNum.Prime
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Price
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Bounds
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Sums.Model
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Dual
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Speedup.Strict
+public import OAI.LinearAlgebra.TensorSpectrum.TagWords
+public import OAI.LinearAlgebra.TensorSpectrum.TagGrowth
+public import Mathlib.Analysis.Convex.StdSimplex
+
+@[expose] public section
 
 universe u
 

@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAI.LinearAlgebra.MatrixExponent.Packing.HostReset
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Checks
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Restore.Rate
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
+public import OAI.LinearAlgebra.MatrixExponent.Packing.HostReset
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Checks
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Restore.Rate
+
+@[expose] public section
 
 /-! # Exposed spans after a host reset -/
 

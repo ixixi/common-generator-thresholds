@@ -1,19 +1,24 @@
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import OAI.LinearAlgebra.MatrixExponent.Spectrum.Comparison
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Rank
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Positivity
-import OAI.LinearAlgebra.MatrixExponent.Prices.Space
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Place
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Fintype.Perm
-import OAI.LinearAlgebra.MatrixExponent.Routing.Partitions
-import Mathlib.Data.Nat.Log
-import Mathlib.Logic.Equiv.Fintype
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import OAI.LinearAlgebra.MatrixExponent.Spectrum.Comparison
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Rank
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Positivity
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Space
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Place
+public import Mathlib.Tactic.Ring
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Data.Fintype.Perm
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Partitions
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Logic.Equiv.Fintype
+
+@[expose] public section
 
 /-!
 # Paying for outstanding requests

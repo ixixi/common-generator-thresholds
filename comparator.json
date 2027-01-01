@@ -1,0 +1,16 @@
+{
+  "challenge_module": "PalomarCGT.Challenge",
+  "solution_module": "PalomarCGT.Solution",
+  "theorem_names": [
+    "PalomarCGT.binary_matrices",
+    "PalomarCGT.two_active",
+    "PalomarCGT.three_binary",
+    "PalomarCGT.many_jumps",
+    "PalomarCGT.three_active"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

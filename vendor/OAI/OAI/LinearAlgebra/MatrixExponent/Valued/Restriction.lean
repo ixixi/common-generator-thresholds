@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Semiring
-import Mathlib.Algebra.Ring.Subring.Basic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Semiring
+public import Mathlib.Algebra.Ring.Subring.Basic
+
+@[expose] public section
 
 /-!
 # Restrictions with entries in a subring

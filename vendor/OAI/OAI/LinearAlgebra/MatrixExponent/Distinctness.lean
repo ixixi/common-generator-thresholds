@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.AdjacentDuplicates
-import OAI.LinearAlgebra.MatrixExponent.Batcher
-import OAI.LinearAlgebra.MatrixExponent.CompareExchange
-import OAI.LinearAlgebra.MatrixExponent.BitonicMerge
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.AdjacentDuplicates
+public import OAI.LinearAlgebra.MatrixExponent.Batcher
+public import OAI.LinearAlgebra.MatrixExponent.CompareExchange
+public import OAI.LinearAlgebra.MatrixExponent.BitonicMerge
+
+@[expose] public section
 
 /-! # Initial exact network for element distinctness -/
 

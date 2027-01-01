@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Add
-import OAI.LinearAlgebra.MatrixExponent.Tagged.Array
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Transform
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Header
-import OAI.LinearAlgebra.MatrixExponent.Install.SumOut
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Pieces
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Add
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.Array
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Transform
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Header
+public import OAI.LinearAlgebra.MatrixExponent.Install.SumOut
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Pieces
+
+@[expose] public section
 
 section
 /-! # Exclusive prefix sums of modular addresses -/

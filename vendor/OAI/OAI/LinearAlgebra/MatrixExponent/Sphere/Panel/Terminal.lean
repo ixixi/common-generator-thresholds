@@ -1,15 +1,20 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Prepare.Parcel
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Serial
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Pattern
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Window
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Wave
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Depth
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Scenario
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Concentration.Kits
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Initial
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Wiring
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Prepare.Parcel
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Serial
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Pattern
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Window
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Wave
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Depth
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Scenario
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Concentration.Kits
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Initial
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Wiring
+
+@[expose] public section
 
 /-!
 # Carrying the two exterior lists to a frozen collector

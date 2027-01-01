@@ -1,4 +1,8 @@
-import CommonGeneratorThresholds.RawPolyRow
+module
+
+public import CommonGeneratorThresholds.RawPolyRow
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.CP

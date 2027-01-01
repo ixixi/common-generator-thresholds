@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.MaskDiagonalPrice
-import OAI.LinearAlgebra.SpectralBooks.TriangleAPFormat
-import OAI.LinearAlgebra.SpectralBooks.DiagonalProduct
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.MaskDiagonalPrice
+public import OAI.LinearAlgebra.SpectralBooks.TriangleAPFormat
+public import OAI.LinearAlgebra.SpectralBooks.DiagonalProduct
+
+@[expose] public section
 
 /-! # The diagonal inside the arithmetic-progression tensor
 

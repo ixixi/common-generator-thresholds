@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Vector
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Pad
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
-import OAI.LinearAlgebra.MatrixExponent.Shaving.Defs
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Seats
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Vector
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Pad
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
+public import OAI.LinearAlgebra.MatrixExponent.Shaving.Defs
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Seats
+
+@[expose] public section
 
 section
 /-!

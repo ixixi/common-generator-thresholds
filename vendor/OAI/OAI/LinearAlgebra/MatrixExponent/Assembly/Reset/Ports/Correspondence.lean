@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Raw.Local
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Repost
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Move
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Routes
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Raw.Local
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Repost
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Move
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Routes
+
+@[expose] public section
 
 /-! # Transporting the equality checks of exceptional paths -/
 

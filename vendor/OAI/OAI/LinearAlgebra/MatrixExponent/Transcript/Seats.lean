@@ -1,10 +1,15 @@
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Positivity
-import OAI.LinearAlgebra.MatrixExponent.Install.Weight
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Present
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Positivity
+public import OAI.LinearAlgebra.MatrixExponent.Install.Weight
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Present
+
+@[expose] public section
 
 section
 /-!

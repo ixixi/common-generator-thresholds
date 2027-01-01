@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Coefficients
-import OAI.LinearAlgebra.MatrixExponent.Upper.PolynomialDegeneration
-import Mathlib.Algebra.Polynomial.Degree.Defs
-import Mathlib.Algebra.Polynomial.Eval.Coeff
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Coefficients
+public import OAI.LinearAlgebra.MatrixExponent.Upper.PolynomialDegeneration
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import Mathlib.Algebra.Polynomial.Eval.Coeff
+
+@[expose] public section
 
 open OAI.LinearAlgebra.MatrixExponent OAI.LinearAlgebra.TensorSpectrum
 

@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.Tensor
-import OAI.LinearAlgebra.MatrixMultiplication.Tensor.ComplexTensorBatching
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.Tensor
+public import OAI.LinearAlgebra.MatrixMultiplication.Tensor.ComplexTensorBatching
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 /-! # Spectral evaluation and tensor rank
 

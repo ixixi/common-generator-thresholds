@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Seam
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Interpolation
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Private.Preparation
-import Mathlib.Data.Fin.Tuple.Basic
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Private.Install
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Seam
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Interpolation
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Private.Preparation
+public import Mathlib.Data.Fin.Tuple.Basic
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Private.Install
+
+@[expose] public section
 
 /-!
 # Sewn pairs of sphere forms

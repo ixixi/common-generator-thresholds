@@ -1,8 +1,12 @@
-import CommonGeneratorThresholds.RawTag
-import CommonGeneratorThresholds.RawPolyBlocks
-import CommonGeneratorThresholds.RawPolyCombine
-import CommonGeneratorThresholds.RawPolyGrowth
-import CommonGeneratorThresholds.RawSpectrum
+module
+
+public import CommonGeneratorThresholds.RawTag
+public import CommonGeneratorThresholds.RawPolyBlocks
+public import CommonGeneratorThresholds.RawPolyCombine
+public import CommonGeneratorThresholds.RawPolyGrowth
+public import CommonGeneratorThresholds.RawSpectrum
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

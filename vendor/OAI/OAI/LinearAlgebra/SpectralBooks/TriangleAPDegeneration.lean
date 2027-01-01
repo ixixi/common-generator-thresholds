@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.GeometricRestriction
-import OAI.LinearAlgebra.SpectralBooks.TriangleAPFormat
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.GeometricRestriction
+public import OAI.LinearAlgebra.SpectralBooks.TriangleAPFormat
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+
+@[expose] public section
 
 /-! # Specializing the wire triangle to arithmetic-progression support
 

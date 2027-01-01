@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Matching
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Serial
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Matching
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Serial
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
+
+@[expose] public section
 
 /-!
 # Emitting raw history keys

@@ -28,6 +28,24 @@ Subtracting $(N+1)^2$ recovers the ordinary rational rank of square matrix multi
 
 For general fixed alphabets the paper compares the cost with ordinary ranks of augmented hypergraph tensors. For all sufficiently large $N$, finitely many hypergraph exponent inequalities characterize a basis of the sublevel span, including at equality. Evaluating these inequalities can itself be hard. For more than two legs of alphabet sizes $d_i$, the range $N\ge\max(9,2+\max_i d_i)$ and $1\le u<N(N-3)/2$ admits a basis criterion involving one unevaluated cubic asymptotic rank. In both the full-word and prescribed-content settings a single ordered pure basis achieves a factor strictly below four at every threshold.
 
+## Palomar comparison
+
+The [paper revision](https://github.com/ixixi/common-generator-thresholds/tree/c1be71cdf32ba4a67ef93e515c6dddb7a4ebfb3a) contains the original Lean development. This comparison keeps the paper and its source unchanged. The [Challenge](PalomarCGT/Challenge.lean) imports seven mathlib modules. The [Solution](PalomarCGT/Solution.lean) connects the five statements in [comparator.json](comparator.json) to the proofs in this repository. The [formalization record](formalization.yaml) describes their sources, assumptions, authorship and review.
+
+| Declaration in `PalomarCGT` | Result | Main Lean input under `CommonGeneratorThresholds` |
+| --- | --- | --- |
+| `binary_matrices` | Equation (2) for two binary alphabets, including the endpoint $N=9$. | [`Verified.sharp_binary_recovery`](CommonGeneratorThresholds/VerifiedMatrix.lean) |
+| `two_active` | Theorem 1.3 with exactly two active alphabets. Rounding down preserves the exponent. | [`phase_two`](CommonGeneratorThresholds/Phase.lean) |
+| `three_binary` | Theorem 1.4 and Proposition 10.1 with three binary active alphabets. The first six plateaux, the first fractional jump, and a jump in every $(n,n+1/2]$ for integers $n$ from four onwards. | [`Verified.phase_binary` and `Verified.early_table_cells`](CommonGeneratorThresholds/VerifiedSpectrum.lean) |
+| `many_jumps` | Theorem 1.4 with at least three active alphabets. For some $c>0$, every open interval $(n,n+1)$ contains at least $c\sqrt n$ jumps once the integer $n$ is sufficiently large. | [`Verified.phase_many`](CommonGeneratorThresholds/VerifiedSpectrum.lean) |
+| `three_active` | Theorems 11.1–11.3 with three active alphabets. Finite maximum, rationality of values and jump locations, initial plateau length and jump count bounds. | [`Verified.three_thresholds` and `Verified.phase_count_upper`](CommonGeneratorThresholds/VerifiedThresholds.lean) |
+
+All alphabets are finite and nonempty. The statement minimizes over a single rational generating set for all fields of characteristic zero in an arbitrary fixed universe. The proof identifies this minimum with the cost defined using rational projections. For multiplication the three index pairs are $(a,b)$, $(a,j)$ and $(b,j)$. For every growth statement [`polynomial_cost_rate`](CommonGeneratorThresholds/Compare.lean) supplies the exponent at each fixed $s$ with any positive error in the exponent. A jump means a positive gap above every earlier value on the nonnegative axis. Singleton alphabets do not count as active.
+
+The comparison covers the five rows above. The sublevel basis, the general integer formula, the full matrix spectrum, the deficit estimates and the ordered-basis results remain in the accompanying development. Only the five theorem bodies in the Challenge have deliberate proof placeholders.
+
+The original code is available under the [Apache License 2.0](LICENSE). The [paper](https://doi.org/10.5281/zenodo.25785499) and its LaTeX source are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Lean and its dependencies retain their own licenses. The selected sources of [OpenAI Math](vendor/OAI/LICENSE) and [TauCeti](vendor/TauCeti/LICENSE) retain Apache-2.0, and [FixedPointTheorems](vendor/FixedPointTheorems/LICENSE) retains MIT. The compatibility patch from OpenAI Math is credited in its [source notes](vendor/FixedPointTheorems/README.md). The module conversion affects OpenAI Math and FixedPointTheorems. Their source tables give both upstream and included hashes.
+
 ## Reproduction
 
 The project uses Lean 4.35.0 and [mathlib at 56a0058](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). The Lean sources of [Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors](https://github.com/ixixi/invariant-tensor-rank/tree/c514cbc690f52348b7eb5829a9b6792c8b4e13e4) are included at that fixed revision under [vendor/invariant-tensor-rank](vendor/invariant-tensor-rank). All mathematical dependencies beyond mathlib are included locally. The project also builds the selected modules of [OpenAI Math](vendor/OAI), [FixedPointTheorems](vendor/FixedPointTheorems) and [TauCeti](vendor/TauCeti) from source. Each directory records the upstream revision, license, local changes and per-file hashes.
@@ -38,6 +56,8 @@ Run these commands from the repository root. Allow time for the first build of t
 (cd vendor/invariant-tensor-rank && sha256sum -c ../SHA256SUMS)
 lake build
 lake env lean checks/Verify.lean
+lake build PalomarCGT.Challenge PalomarCGT.Solution
+lake comparator --config=comparator.json
 (cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex)
 ```
 

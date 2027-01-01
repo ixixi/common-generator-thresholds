@@ -1,8 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Convex.Slope
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Minimum.FaceZero
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Convex.Slope
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Minimum.FaceZero
+
+@[expose] public section
 
 section
 /-!

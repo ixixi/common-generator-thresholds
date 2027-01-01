@@ -1,10 +1,15 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fin.Basic
-import OAI.LinearAlgebra.MatrixExponent.Lookup.Scan
-import OAI.LinearAlgebra.MatrixExponent.Tagged.Array
-import OAI.LinearAlgebra.MatrixExponent.Install.Weight
-import OAI.LinearAlgebra.MatrixExponent.Control.Address
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fin.Basic
+public import OAI.LinearAlgebra.MatrixExponent.Lookup.Scan
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.Array
+public import OAI.LinearAlgebra.MatrixExponent.Install.Weight
+public import OAI.LinearAlgebra.MatrixExponent.Control.Address
+
+@[expose] public section
 
 section
 /-! # Occurrence ranks in a finite sequence -/

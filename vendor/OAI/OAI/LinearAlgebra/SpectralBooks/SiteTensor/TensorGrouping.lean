@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.SpectralBooks.TensorGroupRaw
-import OAI.LinearAlgebra.SpectralBooks.TensorGroupAdd
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Diagonal
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.DiagonalEmbedding
-import OAI.LinearAlgebra.SpectralBooks.RawLogPrice
-import OAI.LinearAlgebra.SpectralBooks.NatSpectralExponent
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.TensorGroupRaw
+public import OAI.LinearAlgebra.SpectralBooks.TensorGroupAdd
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Diagonal
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.DiagonalEmbedding
+public import OAI.LinearAlgebra.SpectralBooks.RawLogPrice
+public import OAI.LinearAlgebra.SpectralBooks.NatSpectralExponent
+
+@[expose] public section
 
 /-! # Grouping placed tensors on restriction classes
 

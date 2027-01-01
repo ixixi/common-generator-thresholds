@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.Doubling
-import OAI.LinearAlgebra.SpectralBooks.Spectrum
-import OAI.LinearAlgebra.SpectralBooks.StrictComparison
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.Doubling
+public import OAI.LinearAlgebra.SpectralBooks.Spectrum
+public import OAI.LinearAlgebra.SpectralBooks.StrictComparison
+
+@[expose] public section
 
 /-!
 # Doubling via the normalized spectrum

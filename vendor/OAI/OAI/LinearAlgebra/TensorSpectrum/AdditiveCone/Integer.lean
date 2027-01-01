@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.TensorSpectrum.AdditiveCone.Rational
-import OAI.LinearAlgebra.TensorSpectrum.AdditiveCone.Denominators
-import Mathlib.Data.Rat.BigOperators
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.TensorSpectrum.AdditiveCone.Rational
+public import OAI.LinearAlgebra.TensorSpectrum.AdditiveCone.Denominators
+public import Mathlib.Data.Rat.BigOperators
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # Integer finite obstruction

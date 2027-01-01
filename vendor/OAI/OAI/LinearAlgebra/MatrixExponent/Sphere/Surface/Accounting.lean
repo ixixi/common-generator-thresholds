@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Pull
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Ledger
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Pull
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Ledger
+
+@[expose] public section
 
 /-! # A crossing in two adjacent cells -/
 

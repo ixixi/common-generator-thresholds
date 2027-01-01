@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
-import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Serial
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Serial
+
+@[expose] public section
 
 /-!
 # Keeping frozen tables while the core moves

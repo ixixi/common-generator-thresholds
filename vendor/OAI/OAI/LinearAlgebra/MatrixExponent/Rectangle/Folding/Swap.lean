@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Folding.Transfer
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Pairing
-import OAI.LinearAlgebra.MatrixExponent.Upper.Tensor.Semiring
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Poly
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Folding.Transfer
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Pairing
+public import OAI.LinearAlgebra.MatrixExponent.Upper.Tensor.Semiring
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Poly
+
+@[expose] public section
 
 /-!
 # Graded actions on nested blocks

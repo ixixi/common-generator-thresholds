@@ -1,6 +1,10 @@
-import CommonGeneratorThresholds.RawPolyDefs
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import CommonGeneratorThresholds.RawPolyDefs
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.CP

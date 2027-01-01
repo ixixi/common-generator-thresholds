@@ -1,11 +1,16 @@
-import OAI.LinearAlgebra.MatrixExponent.Valued.Restriction
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Semiring
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Rank
-import OAI.LinearAlgebra.MatrixExponent.Prices.Padding
-import Mathlib.Logic.Equiv.Prod
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
-import OAI.LinearAlgebra.MatrixExponent.Prices.Tensor
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Valued.Restriction
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Semiring
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Rank
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Padding
+public import Mathlib.Logic.Equiv.Prod
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Tensor
+
+@[expose] public section
 
 /-! # The integral restriction semiring -/
 

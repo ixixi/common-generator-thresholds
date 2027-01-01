@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Install.Ledger
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Remnants
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Install.Ledger
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Remnants
+
+@[expose] public section
 
 /-! # Inserting a finite family of isolated scalar tables -/
 

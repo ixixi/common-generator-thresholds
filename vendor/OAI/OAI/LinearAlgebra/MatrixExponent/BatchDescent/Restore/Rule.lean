@@ -1,16 +1,21 @@
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Elect
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Correspondence
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Attachment.WriteNet
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Described
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Eval
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Carry
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Transform
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat.HeaderCost
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Elect
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Correspondence
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Attachment.WriteNet
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Described
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Eval
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Carry
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Transform
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat.HeaderCost
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
+
+@[expose] public section
 
 /-! # Load, width and table budgets of the elected reset -/
 

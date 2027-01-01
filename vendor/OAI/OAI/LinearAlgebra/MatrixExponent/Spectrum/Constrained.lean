@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.TensorSpectrum.Multiplicative.Character
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.TensorSpectrum.Multiplicative.Character
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+@[expose] public section
 
 /-!
 # Multiplicative states with linear inequalities

@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawProfiles
-import OAI.LinearAlgebra.SpectralBooks.ConcreteSpectrum
+module
+
+public import CommonGeneratorThresholds.RawProfiles
+public import OAI.LinearAlgebra.SpectralBooks.ConcreteSpectrum
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

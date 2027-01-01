@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Matching
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Shift
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Matching
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Shift
+
+@[expose] public section
 
 /-!
 # Parallel bisection of a regular bipartite graph

@@ -1,12 +1,17 @@
-import OAI.LinearAlgebra.MatrixExponent.Packing.Occupancy
-import Mathlib.Algebra.BigOperators.Field
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Rule
-import OAI.LinearAlgebra.MatrixExponent.Packing.ResetLocation
-import OAI.LinearAlgebra.MatrixExponent.Packing.TetherHost
-import OAI.LinearAlgebra.MatrixExponent.Packing.RestoreCost
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
-import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
-import OAI.LinearAlgebra.MatrixExponent.Packing.Projection
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Occupancy
+public import Mathlib.Algebra.BigOperators.Field
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Rule
+public import OAI.LinearAlgebra.MatrixExponent.Packing.ResetLocation
+public import OAI.LinearAlgebra.MatrixExponent.Packing.TetherHost
+public import OAI.LinearAlgebra.MatrixExponent.Packing.RestoreCost
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Projection
+
+@[expose] public section
 
 section
 /-!

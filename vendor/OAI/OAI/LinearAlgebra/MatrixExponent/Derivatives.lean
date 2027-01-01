@@ -1,7 +1,12 @@
-import Mathlib.Algebra.DualNumber
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.RingTheory.Localization.FractionRing
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Algebra.DualNumber
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.RingTheory.Derivation.Basic
+public import Mathlib.RingTheory.Localization.FractionRing
+
+@[expose] public section
 
 /-!
 # Partial derivatives at the generic point

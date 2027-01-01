@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Add
-import OAI.LinearAlgebra.MatrixExponent.Processor.Labels
-import OAI.LinearAlgebra.MatrixExponent.Processor.Guard
-import OAI.LinearAlgebra.MatrixExponent.Control.BucketNet
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Add
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Labels
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Guard
+public import OAI.LinearAlgebra.MatrixExponent.Control.BucketNet
+
+@[expose] public section
 
 section
 /-!

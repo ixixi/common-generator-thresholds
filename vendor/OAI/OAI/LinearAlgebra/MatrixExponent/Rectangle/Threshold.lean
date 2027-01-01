@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Threshold.Model
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.Calculus.DSlope
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Threshold.Model
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.Calculus.DSlope
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
+@[expose] public section
 
 section
 /-! # Optimizing the amount trimmed from the logarithmic output lengths -/

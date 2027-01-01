@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawTagOptimize
-import CommonGeneratorThresholds.RawTagSeparation
+module
+
+public import CommonGeneratorThresholds.RawTagOptimize
+public import CommonGeneratorThresholds.RawTagSeparation
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.CP

@@ -25,3 +25,7 @@ srcDir = "vendor/FixedPointTheorems"
 [[lean_lib]]
 name = "OAI"
 srcDir = "vendor/OAI"
+
+[[lean_lib]]
+name = "PalomarCGT"
+globs = ["PalomarCGT.+"]

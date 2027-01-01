@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
-import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Bins
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Canonical
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Replacement
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Seats
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Bins
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Canonical
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Replacement
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Seats
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
+
+@[expose] public section
 
 section
 /-! # Local replacement of a stack of identical tables -/

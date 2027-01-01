@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Protocol.Frame
-import OAI.LinearAlgebra.MatrixExponent.Install.SumOut
-import OAI.LinearAlgebra.MatrixExponent.Routing.Round
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Protocol.Frame
+public import OAI.LinearAlgebra.MatrixExponent.Install.SumOut
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Round
+
+@[expose] public section
 
 /-!
 # Named tensor requests

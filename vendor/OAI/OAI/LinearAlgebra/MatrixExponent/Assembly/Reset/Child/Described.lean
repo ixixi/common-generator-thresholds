@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Eval
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Factor
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Volumes
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Apply
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Headers
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Eval
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Factor
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Volumes
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Apply
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Headers
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
+
+@[expose] public section
 
 /-!
 # Relocating frozen stations after a reset

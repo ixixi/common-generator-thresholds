@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.SpanTiles
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Terminal.ContractRates
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Terminal.DictionaryHeaders
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.SpanTiles
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Terminal.ContractRates
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Terminal.DictionaryHeaders
+
+@[expose] public section
 
 /-! # Emitting a script whose contacts are part of the input -/
 

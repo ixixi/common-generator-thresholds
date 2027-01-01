@@ -1,14 +1,19 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Interior.Model
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Speedup.Dense
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Interior.Model
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Speedup.Dense
+
+@[expose] public section
 
 /-! # Private formulas and shared measurements -/
 

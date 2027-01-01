@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Prepare.Status
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Group.ChildPaths
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Compact
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Prepare.Status
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Group.ChildPaths
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Compact
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
+
+@[expose] public section
 
 /-!
 # Transmitting the grouped sheets

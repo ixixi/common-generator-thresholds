@@ -1,19 +1,24 @@
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Local
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Normalize
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Pad
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Wave
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Seats
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Analysis.Real.Sqrt
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Serial
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Install
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Frame
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAI.LinearAlgebra.MatrixExponent.Packing.RestoreCost
-import OAI.LinearAlgebra.MatrixExponent.Radix.WideTag
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Prepare.Status
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Local
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Normalize
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Pad
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Wave
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Seats
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Real.Sqrt
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Serial
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Install
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Frame
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
+public import OAI.LinearAlgebra.MatrixExponent.Packing.RestoreCost
+public import OAI.LinearAlgebra.MatrixExponent.Radix.WideTag
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Prepare.Status
+
+@[expose] public section
 
 /-! # Retaining station identities when reducing a raw diagram -/
 

@@ -1,7 +1,12 @@
 -- Modified for compilation with Lean 4.35.0. See SOURCES.tsv for upstream hashes.
-import Mathlib.Dynamics.FixedPoints.Basic
-import FixedPointTheorems.apply_cubical_sperner
-import FixedPointTheorems.convex_homeos
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Dynamics.FixedPoints.Basic
+public import FixedPointTheorems.apply_cubical_sperner
+public import FixedPointTheorems.convex_homeos
+
+@[expose] public section
 
 /-!
 # Brouwer's fixed-point theorem

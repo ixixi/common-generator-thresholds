@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Factor
-import OAI.LinearAlgebra.MatrixExponent.Assembly.FreezeInput.Retain
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAI.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Frame
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Factor
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.FreezeInput.Retain
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Frame
+
+@[expose] public section
 
 /-! # Uniqueness of the moved span corresponding to a given old span -/
 

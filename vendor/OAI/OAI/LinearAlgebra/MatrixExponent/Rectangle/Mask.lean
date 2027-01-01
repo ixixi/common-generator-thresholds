@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Weights
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Weights
+
+@[expose] public section
 
 /-! # Output-cell restrictions of a weighted product -/
 

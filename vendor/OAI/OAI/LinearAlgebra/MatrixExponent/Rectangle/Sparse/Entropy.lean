@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.UpperBound
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Sparse.Law
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Dual
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Surplus
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.UpperBound
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Sparse.Law
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Dual
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Surplus
+
+@[expose] public section
 
 section
 /-!

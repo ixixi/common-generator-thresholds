@@ -1,15 +1,20 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Gaps
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Model
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Linarith
-import OAI.LinearAlgebra.MatrixExponent.BlockProducts
-import Mathlib.LinearAlgebra.Vandermonde
-import OAI.LinearAlgebra.MatrixExponent.CircuitCost
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Possible
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.TreePossible
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Dual
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Bounds
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Surplus
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Gaps
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Model
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Linarith
+public import OAI.LinearAlgebra.MatrixExponent.BlockProducts
+public import Mathlib.LinearAlgebra.Vandermonde
+public import OAI.LinearAlgebra.MatrixExponent.CircuitCost
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Possible
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.TreePossible
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Dual
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Bounds
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Surplus
+
+@[expose] public section
 
 /-!
 # Finite support from a Shannon entropy bound

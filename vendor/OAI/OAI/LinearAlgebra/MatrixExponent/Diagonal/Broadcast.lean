@@ -1,15 +1,20 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Log
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.Replay
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.TemplateSize
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.Fixing
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.Bounds
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.Input
-import OAI.LinearAlgebra.MatrixExponent.Tagged.Array
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Seats
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Present
-import OAI.LinearAlgebra.MatrixExponent.Tagged.Reduction
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Log
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.Replay
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.TemplateSize
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.Fixing
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.Input
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.Array
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Seats
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Present
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.Reduction
+
+@[expose] public section
 
 section
 /-! # Choosing processor, batch, and broadcast lengths -/

@@ -1,16 +1,21 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Terminal
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Pass
-import OAI.LinearAlgebra.MatrixExponent.Assembly.SpanTiles
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Border
-import OAI.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
-import OAI.LinearAlgebra.MatrixExponent.Assembly.SpanSupplies
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Price
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Shipment
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Scenario
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Cardinality
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Shapes
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Shipment.Bound
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Terminal
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Pass
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.SpanTiles
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Border
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.SpanSupplies
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Price
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Shipment
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Scenario
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Cardinality
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Shapes
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Shipment.Bound
+
+@[expose] public section
 
 /-!
 # Detecting the child that carries the exterior

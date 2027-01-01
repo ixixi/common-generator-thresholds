@@ -1,14 +1,19 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Geometry.SimpleLift
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Gaps
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Model
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Speedup.Dense
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Mask
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.FiniteModel
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Price
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Geometry.Jacobian
-import Mathlib.Algebra.BigOperators.Fin
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Geometry.SimpleLift
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Gaps
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Model
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Speedup.Dense
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Mask
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.FiniteModel
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Price
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Geometry.Jacobian
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 universe u
 

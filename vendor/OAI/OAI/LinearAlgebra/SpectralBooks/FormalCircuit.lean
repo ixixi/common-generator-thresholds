@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.MatrixMultiplication.Arithmetic.NaiveAlgorithm
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixMultiplication.Arithmetic.NaiveAlgorithm
+
+@[expose] public section
 
 /-! # Formal polynomial semantics for division-free arithmetic circuits
 

@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.CompareExchange
-import Mathlib.Data.Matrix.Block
-import Mathlib.Data.Nat.Log
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import OAI.LinearAlgebra.MatrixExponent.Network.Dense
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.CompareExchange
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.Data.Nat.Log
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import OAI.LinearAlgebra.MatrixExponent.Network.Dense
+
+@[expose] public section
 
 section
 namespace OAI.LinearAlgebra.MatrixExponent

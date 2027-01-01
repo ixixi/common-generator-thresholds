@@ -1,2 +1,4 @@
-import CommonGeneratorThresholds.RawDeterminant
-import CommonGeneratorThresholds.RawTripling
+module
+
+public import CommonGeneratorThresholds.RawDeterminant
+public import CommonGeneratorThresholds.RawTripling

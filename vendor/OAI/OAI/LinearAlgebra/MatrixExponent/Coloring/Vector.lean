@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Install.Weight
-import OAI.LinearAlgebra.MatrixExponent.Control.Address
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Install.Weight
+public import OAI.LinearAlgebra.MatrixExponent.Control.Address
+
+@[expose] public section
 
 /-!
 # Circuits on encoded data

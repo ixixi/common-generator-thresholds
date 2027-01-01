@@ -1,4 +1,8 @@
-import CommonGeneratorThresholds.RawTagWords
+module
+
+public import CommonGeneratorThresholds.RawTagWords
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.CP

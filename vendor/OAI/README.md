@@ -6,7 +6,9 @@ The separate FixedPointTheorems dependency is from [Harfe's repository](https://
 
 ## Changes for CGT
 
-The files below carry change notices. Other included Lean files are byte-for-byte copies of the upstream library.
+For the Palomar comparison, all 656 included files have been ported to the Lean module system. Each carries a notice. The port adds module headers, public imports and exposed public sections. Two files also import private declarations from three modules for the existing `open private` commands.
+
+The following nine files also contain the earlier Lean 4.35 compatibility changes in [the paper revision](https://github.com/ixixi/common-generator-thresholds/tree/c1be71cdf32ba4a67ef93e515c6dddb7a4ebfb3a/vendor/OAI).
 
 - `OAI/LinearAlgebra/MatrixExponent/Assembly/FreezeInput/Retain.lean`
 - `OAI/LinearAlgebra/MatrixExponent/Coloring/Run.lean`

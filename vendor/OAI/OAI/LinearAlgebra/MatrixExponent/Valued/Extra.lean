@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Placements
-import OAI.LinearAlgebra.MatrixExponent.Valued.Uniform
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Extra
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Placements
+public import OAI.LinearAlgebra.MatrixExponent.Valued.Uniform
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Extra
+
+@[expose] public section
 
 /-! # Transport of valued prices by wires over the base field -/
 

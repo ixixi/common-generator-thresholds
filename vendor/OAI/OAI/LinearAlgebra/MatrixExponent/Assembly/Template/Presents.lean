@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Group.Model
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Dense
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Bins
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Serial
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Local
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Group.ChildPaths
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Group.Model
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Dense
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Bins
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Serial
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Local
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Group.ChildPaths
+
+@[expose] public section
 
 /-!
 # A uniform representation of intermediate core networks

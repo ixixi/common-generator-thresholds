@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.Tensor
-import OAI.LinearAlgebra.SpectralBooks.MatrixMinors
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.Tensor
+public import OAI.LinearAlgebra.SpectralBooks.MatrixMinors
+
+@[expose] public section
 
 /-! # Flattening lower bounds in finite rectangular formats
 

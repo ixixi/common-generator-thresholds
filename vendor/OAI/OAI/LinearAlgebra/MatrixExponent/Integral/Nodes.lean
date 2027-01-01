@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Integral.Model
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.Algebra.MvPolynomial.Eval
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Integral.Model
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.Algebra.MvPolynomial.Eval
+
+@[expose] public section
 
 /-!
 # Integral nodes for arbitrarily long interpolation

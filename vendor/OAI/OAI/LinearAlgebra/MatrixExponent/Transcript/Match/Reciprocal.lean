@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Match.Runs
-import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Add
-import OAI.LinearAlgebra.MatrixExponent.Packing.Suffix
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Match.Runs
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Add
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Suffix
+
+@[expose] public section
 
 section
 /-! # Sorting the two sides of a matching by source, then item or bin -/

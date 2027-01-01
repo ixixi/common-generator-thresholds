@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Shaving.FieldStage
-import Mathlib.Analysis.SpecificLimits.Normed
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Shaving.FieldStage
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 
 section
 /-!

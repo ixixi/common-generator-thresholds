@@ -1,16 +1,21 @@
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Costs
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Wave
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Cardinality
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Reset.WindowCost
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Beat.Fanout
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Headers
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Attachment.WriteNet
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Reset.Label
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Carry
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Pass
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Shipment
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Restart
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Subround
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Costs
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Wave
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Cardinality
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Reset.WindowCost
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Beat.Fanout
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Headers
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Attachment.WriteNet
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Reset.Label
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Carry
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Pass
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Shipment
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Restart
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Subround
+
+@[expose] public section
 
 /-!
 # One working subfield and a common range of round widths

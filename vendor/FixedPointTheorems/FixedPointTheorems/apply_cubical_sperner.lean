@@ -1,7 +1,12 @@
 -- Modified for compilation with Lean 4.35.0. See SOURCES.tsv for upstream hashes.
-import Mathlib.Analysis.Convex.Intrinsic
-import Mathlib.Topology.Defs.Basic
-import FixedPointTheorems.cubical_sperner
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Analysis.Convex.Intrinsic
+public import Mathlib.Topology.Defs.Basic
+public import FixedPointTheorems.cubical_sperner
+
+@[expose] public section
 
 /-!
 # Fixed points in the unit cube

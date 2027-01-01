@@ -1,11 +1,16 @@
-import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.Algebra.BigOperators.Fin
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Geometry.Cuts
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Geometry.Jacobian
-import Mathlib.RingTheory.Spectrum.Prime.Chevalley
-import Mathlib.RingTheory.Spectrum.Prime.Noetherian
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Root
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Multi.Radial
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.Algebra.BigOperators.Fin
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Geometry.Cuts
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Geometry.Jacobian
+public import Mathlib.RingTheory.Spectrum.Prime.Chevalley
+public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Root
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Multi.Radial
+
+@[expose] public section
 
 universe u
 

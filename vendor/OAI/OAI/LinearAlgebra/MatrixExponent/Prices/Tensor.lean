@@ -1,11 +1,16 @@
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Tactic.Ring
-import OAI.LinearAlgebra.MatrixExponent.Prices.Padding
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import OAI.LinearAlgebra.MatrixExponent.Spectrum.Constrained
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Rank
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Tactic.Ring
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Padding
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import OAI.LinearAlgebra.MatrixExponent.Spectrum.Constrained
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Rank
+
+@[expose] public section
 
 section
 /-!

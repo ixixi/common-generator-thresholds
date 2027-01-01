@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.SiteFlattening
-import OAI.LinearAlgebra.SpectralBooks.KroneckerRank
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.SiteFlattening
+public import OAI.LinearAlgebra.SpectralBooks.KroneckerRank
+
+@[expose] public section
 
 /-! # Multiplicativity of matrix rank across a cut of tensor sites -/
 

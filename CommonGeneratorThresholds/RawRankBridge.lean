@@ -1,5 +1,9 @@
-import InvariantTensorRank.Asymptotic
-import OAI.LinearAlgebra.SpectralBooks.StrassenRank
+module
+
+public import InvariantTensorRank.Asymptotic
+public import OAI.LinearAlgebra.SpectralBooks.StrassenRank
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

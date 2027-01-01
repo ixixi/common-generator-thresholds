@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Select
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
-import OAI.LinearAlgebra.MatrixExponent.Processor.Labels
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Match.Reciprocal
-import Mathlib.Algebra.BigOperators.Fin
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Select
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Labels
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Match.Reciprocal
+public import Mathlib.Algebra.BigOperators.Fin
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
+
+@[expose] public section
 
 /-!
 # The exterior payload bank of a stage

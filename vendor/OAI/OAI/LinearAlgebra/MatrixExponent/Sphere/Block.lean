@@ -1,13 +1,18 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Private.Preparation
-import Mathlib.Algebra.Order.BigOperators.Group.List
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Seam
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Interpolation
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Algebra.Algebra.Basic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Private.Preparation
+public import Mathlib.Algebra.Order.BigOperators.Group.List
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Seam
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Interpolation
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Algebra.Algebra.Basic
+
+@[expose] public section
 
 section
 /-!

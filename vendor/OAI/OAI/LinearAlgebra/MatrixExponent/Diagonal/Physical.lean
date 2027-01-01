@@ -1,12 +1,17 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Group.Fin.Basic
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Order.Interval.Finset.Fin
-import Mathlib.Tactic.Linarith
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.TemplateSize
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.AlphabetCode
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Group.Fin.Basic
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Order.Interval.Finset.Fin
+public import Mathlib.Tactic.Linarith
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.TemplateSize
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.AlphabetCode
+
+@[expose] public section
 
 section
 /-!

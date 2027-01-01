@@ -1,15 +1,20 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Rows
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Scale
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Pairing
-import OAI.LinearAlgebra.MatrixExponent.Prices.Fields
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import OAI.LinearAlgebra.MatrixExponent.UpperBound
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Face.Contact
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Arms
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Multi.Count
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Rows
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Scale
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Pairing
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Fields
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import OAI.LinearAlgebra.MatrixExponent.UpperBound
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Face.Contact
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Arms
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Multi.Count
+
+@[expose] public section
 
 section
 /-! # Passing discrete concavity and tripling to a continuum profile -/

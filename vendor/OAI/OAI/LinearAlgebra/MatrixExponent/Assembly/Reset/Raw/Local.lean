@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Routes
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Prefix
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Repost
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Move
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Routes
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Prefix
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Repost
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Move
+
+@[expose] public section
 
 /-! # Consistency of the reserved slot of a matched good unit -/
 

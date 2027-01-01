@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Pull
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Vector
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.Hub
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Seating
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Pull
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Vector
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.Hub
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Seating
+
+@[expose] public section
 
 /-!
 # One selector word per global profile

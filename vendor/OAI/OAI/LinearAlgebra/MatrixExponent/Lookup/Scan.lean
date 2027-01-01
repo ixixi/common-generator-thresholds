@@ -1,14 +1,19 @@
 -- Modified for CGT on 2026-12-30. Lean 4.35 closes the conversion in eq_net directly.
-import OAI.LinearAlgebra.MatrixExponent.Lookup.Defs
-import OAI.LinearAlgebra.MatrixExponent.Lookup.Counter
-import OAI.LinearAlgebra.MatrixExponent.CompareExchange
-import OAI.LinearAlgebra.MatrixExponent.AdjacentDuplicates
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Permute
-import OAI.LinearAlgebra.MatrixExponent.Tagged.Array
-import OAI.LinearAlgebra.MatrixExponent.Tagged.SortOne
-import OAI.LinearAlgebra.MatrixExponent.BitonicMerge
-import OAI.LinearAlgebra.MatrixExponent.Lookup.ShortTag
-import Mathlib.Data.Finset.Sort
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Lookup.Defs
+public import OAI.LinearAlgebra.MatrixExponent.Lookup.Counter
+public import OAI.LinearAlgebra.MatrixExponent.CompareExchange
+public import OAI.LinearAlgebra.MatrixExponent.AdjacentDuplicates
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Permute
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.Array
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.SortOne
+public import OAI.LinearAlgebra.MatrixExponent.BitonicMerge
+public import OAI.LinearAlgebra.MatrixExponent.Lookup.ShortTag
+public import Mathlib.Data.Finset.Sort
+
+@[expose] public section
 
 section
 /-! # Grouping the queries gives a sorted permutation of the input rows -/

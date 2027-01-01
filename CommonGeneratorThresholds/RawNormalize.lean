@@ -1,6 +1,10 @@
-import CommonGeneratorThresholds.RawPadding
-import CommonGeneratorThresholds.RawGrouping
-import OAI.LinearAlgebra.SpectralBooks.SubsetNormalizedPoint
+module
+
+public import CommonGeneratorThresholds.RawPadding
+public import CommonGeneratorThresholds.RawGrouping
+public import OAI.LinearAlgebra.SpectralBooks.SubsetNormalizedPoint
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.SpectralBooks.Crossing
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.Crossing
+
+@[expose] public section
 
 /-! # Direct sums in coordinates
 

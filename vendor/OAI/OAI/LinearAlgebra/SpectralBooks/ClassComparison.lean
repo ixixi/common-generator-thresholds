@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Nonzero
-import OAI.LinearAlgebra.SpectralBooks.PriceSelection
-import OAI.LinearAlgebra.SpectralBooks.ComparisonExpansion
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Nonzero
+public import OAI.LinearAlgebra.SpectralBooks.PriceSelection
+public import OAI.LinearAlgebra.SpectralBooks.ComparisonExpansion
+
+@[expose] public section
 
 /-!
 # Strict comparison on the nonzero tensor classes

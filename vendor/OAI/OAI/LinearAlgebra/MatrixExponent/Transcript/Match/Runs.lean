@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Vector
-import OAI.LinearAlgebra.MatrixExponent.Control.BucketNet
-import OAI.LinearAlgebra.MatrixExponent.Packing.Suffix
-import OAI.LinearAlgebra.MatrixExponent.Packing.Budget
-import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Vector
+public import OAI.LinearAlgebra.MatrixExponent.Control.BucketNet
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Suffix
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Budget
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
+
+@[expose] public section
 
 section
 /-! # Matching by source and occurrence rank -/

@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.Increment
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Tactic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.Increment
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! # Passing from finite diagonal labels to the one-site increment inequality -/
 

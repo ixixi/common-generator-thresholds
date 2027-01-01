@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Weights
-import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
-import Mathlib.RingTheory.Jacobson.Ring
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Weights
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
+public import Mathlib.RingTheory.Jacobson.Ring
+
+@[expose] public section
 
 /-!
 # Specializing a rank decomposition

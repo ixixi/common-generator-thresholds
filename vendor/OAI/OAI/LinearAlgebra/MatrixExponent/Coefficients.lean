@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Sparse.Law
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Mask
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Pairing
-import OAI.LinearAlgebra.TensorSpectrum.Additive.RankAnalysis
-import OAI.LinearAlgebra.MatrixExponent.LocalTensor
-import OAI.LinearAlgebra.MatrixMultiplication.Tensor.ComplexMatrixTensor
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Sparse.Law
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Mask
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Pairing
+public import OAI.LinearAlgebra.TensorSpectrum.Additive.RankAnalysis
+public import OAI.LinearAlgebra.MatrixExponent.LocalTensor
+public import OAI.LinearAlgebra.MatrixMultiplication.Tensor.ComplexMatrixTensor
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+
+@[expose] public section
 
 /-!
 # Choosing coefficients for the upper bound

@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Entry
-import OAI.LinearAlgebra.MatrixExponent.Packing.FieldLift
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAI.LinearAlgebra.MatrixExponent.Packing.RestoreCost
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Group.Model
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Entry
+public import OAI.LinearAlgebra.MatrixExponent.Packing.FieldLift
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
+public import OAI.LinearAlgebra.MatrixExponent.Packing.RestoreCost
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Group.Model
+
+@[expose] public section
 
 /-!
 # Standardized factors of a wire-saving step

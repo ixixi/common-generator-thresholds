@@ -1,4 +1,8 @@
-import CommonGeneratorThresholds.RawProfiles
+module
+
+public import CommonGeneratorThresholds.RawProfiles
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.CP

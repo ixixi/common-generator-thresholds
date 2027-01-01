@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Install.ControlWeight
-import OAI.LinearAlgebra.MatrixExponent.Protocol.Alignment
-import OAI.LinearAlgebra.MatrixExponent.Transport.System
-import OAI.LinearAlgebra.MatrixExponent.Tagged.Tags
-import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
-import OAI.LinearAlgebra.MatrixExponent.Install.SumOut
-import OAI.LinearAlgebra.MatrixExponent.Install.Products
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Install.ControlWeight
+public import OAI.LinearAlgebra.MatrixExponent.Protocol.Alignment
+public import OAI.LinearAlgebra.MatrixExponent.Transport.System
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.Tags
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
+public import OAI.LinearAlgebra.MatrixExponent.Install.SumOut
+public import OAI.LinearAlgebra.MatrixExponent.Install.Products
+
+@[expose] public section
 
 /-! # A finite menu of masked local kernels -/
 

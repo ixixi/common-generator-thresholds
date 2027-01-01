@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawPolyDefs
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import CommonGeneratorThresholds.RawPolyDefs
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.CP

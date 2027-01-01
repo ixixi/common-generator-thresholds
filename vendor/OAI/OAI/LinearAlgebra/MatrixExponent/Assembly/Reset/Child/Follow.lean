@@ -1,13 +1,18 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Width
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Group.Model
-import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Routes
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Mixer.Choice
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Mixer.Apply
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reads
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Group.ChildPaths
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Width
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Group.Model
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Routes
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Mixer.Choice
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Mixer.Apply
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reads
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Group.ChildPaths
+
+@[expose] public section
 
 /-! # Addressing the hardware attached to each parent host -/
 

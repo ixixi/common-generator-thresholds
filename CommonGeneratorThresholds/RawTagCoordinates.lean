@@ -1,4 +1,8 @@
-import CommonGeneratorThresholds.RawTagWeights
+module
+
+public import CommonGeneratorThresholds.RawTagWeights
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.CP.Separation

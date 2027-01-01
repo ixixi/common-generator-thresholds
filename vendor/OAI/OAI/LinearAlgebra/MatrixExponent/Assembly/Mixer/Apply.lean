@@ -1,12 +1,17 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Matching
-import OAI.LinearAlgebra.MatrixExponent.Packing.BadBases
-import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
-import OAI.LinearAlgebra.MatrixExponent.Mixer.Score
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import OAI.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
-import OAI.LinearAlgebra.MatrixExponent.Packing.Budget
-import OAI.LinearAlgebra.MatrixExponent.Packing.ResetLocation
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Matching
+public import OAI.LinearAlgebra.MatrixExponent.Packing.BadBases
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
+public import OAI.LinearAlgebra.MatrixExponent.Mixer.Score
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Budget
+public import OAI.LinearAlgebra.MatrixExponent.Packing.ResetLocation
+
+@[expose] public section
 
 /-!
 # Applying a single linear mixer in every host row

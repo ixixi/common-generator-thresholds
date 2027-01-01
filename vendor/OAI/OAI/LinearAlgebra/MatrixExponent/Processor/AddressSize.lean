@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Processor.Skip
-import OAI.LinearAlgebra.MatrixExponent.Processor.DispatchSize
-import OAI.LinearAlgebra.MatrixExponent.Processor.Labels
-import OAI.LinearAlgebra.MatrixExponent.Processor.Guard
-import OAI.LinearAlgebra.MatrixExponent.Processor.Capacity
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Skip
+public import OAI.LinearAlgebra.MatrixExponent.Processor.DispatchSize
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Labels
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Guard
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Capacity
+
+@[expose] public section
 
 /-!
 # Numbering encoded records

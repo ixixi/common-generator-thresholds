@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Levels.Passage
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Pass
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Levels.Log
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Prepare.Status
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Stack.Mates
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Sweep
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Levels.Passage
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Pass
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Levels.Log
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Prepare.Status
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Stack.Mates
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Sweep
+
+@[expose] public section
 
 /-!
 # Keeping the dependence on prior labels linear

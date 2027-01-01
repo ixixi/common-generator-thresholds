@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.PriceSelection
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Nonzero
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.PriceSelection
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Nonzero
+
+@[expose] public section
 
 /-!
 # Scaled logarithmic prices on finite-site tensor classes

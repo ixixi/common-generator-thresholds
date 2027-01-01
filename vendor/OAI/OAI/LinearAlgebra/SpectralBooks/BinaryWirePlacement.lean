@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.BookRank
-import OAI.LinearAlgebra.SpectralBooks.WireEvaluation
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.BookRank
+public import OAI.LinearAlgebra.SpectralBooks.WireEvaluation
+
+@[expose] public section
 
 /-! # Recovering placed wires from binary distances
 

@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Compilation
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Encoded
-import OAI.LinearAlgebra.MatrixExponent.Processor.Resistance
-import OAI.LinearAlgebra.MatrixExponent.Tagged.Reduction
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Compilation
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Encoded
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Resistance
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.Reduction
+
+@[expose] public section
 
 /-!
 # Exact many-list hardness over finite fields

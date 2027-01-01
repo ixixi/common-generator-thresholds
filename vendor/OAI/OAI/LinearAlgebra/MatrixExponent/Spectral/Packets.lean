@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Spectral.CubeGadget
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.CubeGadget
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
+
+@[expose] public section
 
 /-!
 # Exact six-site and cube packets

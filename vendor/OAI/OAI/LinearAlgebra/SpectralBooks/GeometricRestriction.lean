@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.SpectralBooks.PolynomialOverhead
-import OAI.LinearAlgebra.SpectralBooks.RestrictionProfiles
-import OAI.LinearAlgebra.SpectralBooks.ScalarSpanDescent
-import OAI.LinearAlgebra.SpectralBooks.SpanValue
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.PolynomialOverhead
+public import OAI.LinearAlgebra.SpectralBooks.RestrictionProfiles
+public import OAI.LinearAlgebra.SpectralBooks.ScalarSpanDescent
+public import OAI.LinearAlgebra.SpectralBooks.SpanValue
+
+@[expose] public section
 
 /-! # Ground-field spectral values respect geometric border restriction
 

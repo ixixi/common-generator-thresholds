@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.SpectralBooks.SpectralSpace
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.SpectralSpace
+
+@[expose] public section
 
 /-! # Grouping local indices along a placement
 

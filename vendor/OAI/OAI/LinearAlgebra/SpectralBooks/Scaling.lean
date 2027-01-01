@@ -1,6 +1,11 @@
 -- Modified for CGT on 2026-12-30. Use only the required mathlib modules.
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Data.Matrix.Basic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Data.Matrix.Basic
+
+@[expose] public section
 
 /-! # Logarithmic scaling of rectangular wire dimensions -/
 

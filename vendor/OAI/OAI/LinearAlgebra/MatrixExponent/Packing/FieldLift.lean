@@ -1,11 +1,16 @@
-import OAI.LinearAlgebra.MatrixExponent.Packing.ResetLocation
-import OAI.LinearAlgebra.MatrixExponent.Packing.Suffix
-import OAI.LinearAlgebra.MatrixExponent.Packing.Occupancy
-import OAI.LinearAlgebra.MatrixExponent.Packing.Projection
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
-import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Replacement
-import OAI.LinearAlgebra.MatrixExponent.Packing.HostReset
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Packing.ResetLocation
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Suffix
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Occupancy
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Projection
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Replacement
+public import OAI.LinearAlgebra.MatrixExponent.Packing.HostReset
+
+@[expose] public section
 
 /-!
 # Packing and matching one dyadic group

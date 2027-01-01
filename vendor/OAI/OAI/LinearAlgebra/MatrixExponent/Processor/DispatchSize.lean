@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.Physical
-import OAI.LinearAlgebra.MatrixExponent.Processor.Guard
-import OAI.LinearAlgebra.MatrixExponent.Processor.Capacity
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import OAI.LinearAlgebra.MatrixExponent.Install.ControlWeight
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.Physical
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Guard
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Capacity
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import OAI.LinearAlgebra.MatrixExponent.Install.ControlWeight
+
+@[expose] public section
 
 /-!
 # Reading encoded symbols at a worker

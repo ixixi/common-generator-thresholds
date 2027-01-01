@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Block
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Seam
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Block
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Seam
+
+@[expose] public section
 
 
 /-!

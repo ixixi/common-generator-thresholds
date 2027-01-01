@@ -1,6 +1,11 @@
 -- Modified for compilation with Lean 4.35.0. See SOURCES.tsv for upstream hashes.
-import Mathlib.Analysis.Convex.Intrinsic
-import Mathlib.Analysis.Convex.GaugeRescale
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Analysis.Convex.Intrinsic
+public import Mathlib.Analysis.Convex.GaugeRescale
+
+@[expose] public section
 
 /-!
 # Homeomorphisms of compact convex sets

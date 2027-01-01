@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawMask
-import OAI.LinearAlgebra.SpectralBooks.MaskDiagonalPrice
+module
+
+public import CommonGeneratorThresholds.RawMask
+public import OAI.LinearAlgebra.SpectralBooks.MaskDiagonalPrice
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

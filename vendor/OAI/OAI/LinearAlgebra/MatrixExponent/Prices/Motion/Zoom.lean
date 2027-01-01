@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.TreePrice
-import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.FourArms
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Transport
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Span
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Placements
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Model
-import OAI.LinearAlgebra.MatrixExponent.Prices.Space
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.TreePrice
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.FourArms
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Transport
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Span
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Placements
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Model
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Space
+
+@[expose] public section
 
 /-! # Realizing the leaf distances as limits of translated points -/
 

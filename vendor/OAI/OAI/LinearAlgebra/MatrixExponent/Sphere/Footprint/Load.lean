@@ -1,11 +1,16 @@
-import Mathlib.Logic.Relation
-import Mathlib.Data.Finset.Union
-import Mathlib.Data.Nat.Pairing
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Data.Fintype.Sort
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Accounting
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Logic.Relation
+public import Mathlib.Data.Finset.Union
+public import Mathlib.Data.Nat.Pairing
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Data.Fintype.Sort
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Accounting
+
+@[expose] public section
 
 /-!
 # Connectivity of the ordinary information carried by moving stations

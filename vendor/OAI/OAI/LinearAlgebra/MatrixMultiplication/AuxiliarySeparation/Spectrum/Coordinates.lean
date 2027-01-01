@@ -1,5 +1,10 @@
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.Basic.Real.Basic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace OAI
 

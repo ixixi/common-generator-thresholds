@@ -1,9 +1,14 @@
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fin.Tuple.Basic
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Depth
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Accounting
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Cardinality
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fin.Tuple.Basic
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Depth
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Accounting
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Cardinality
+
+@[expose] public section
 
 /-!
 # Recording a sequence with few interruptions

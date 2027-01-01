@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Ops
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Quotient
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Sum
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.AddLaws
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.MulLaws
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Distrib
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Ops
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Quotient
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Sum
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.AddLaws
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.MulLaws
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Distrib
+
+@[expose] public section
 
 /-! # The semiring of tensors up to mutual restriction
 

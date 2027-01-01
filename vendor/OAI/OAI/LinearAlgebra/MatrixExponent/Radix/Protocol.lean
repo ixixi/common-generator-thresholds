@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.MatrixExponent.Radix.WideTag
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Radix.WideTag
+
+@[expose] public section
 
 /-! # Cost of installing the smaller tagged-permutation calls -/
 

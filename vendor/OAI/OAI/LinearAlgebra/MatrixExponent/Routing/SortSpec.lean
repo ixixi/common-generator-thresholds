@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Tagged.Tags
-import OAI.LinearAlgebra.MatrixExponent.Radix.Defs
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Permute
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.Tags
+public import OAI.LinearAlgebra.MatrixExponent.Radix.Defs
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Permute
+
+@[expose] public section
 
 /-! # The tagged-permutation and stable-sort tensors of Theorem 3.1 -/
 

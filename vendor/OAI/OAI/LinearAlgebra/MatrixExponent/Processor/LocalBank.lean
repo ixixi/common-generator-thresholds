@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.MatrixExponent.Processor.PacketNet
-import OAI.LinearAlgebra.MatrixExponent.Processor.LocalReceive
-import OAI.LinearAlgebra.MatrixExponent.Processor.Capacity
-import OAI.LinearAlgebra.MatrixExponent.Processor.Guard
-import OAI.LinearAlgebra.MatrixExponent.Processor.Vector.Cases
-import OAI.LinearAlgebra.MatrixExponent.Processor.Skip
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Processor.PacketNet
+public import OAI.LinearAlgebra.MatrixExponent.Processor.LocalReceive
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Capacity
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Guard
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Vector.Cases
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Skip
+
+@[expose] public section
 
 /-!
 # Uniform classes and their member order

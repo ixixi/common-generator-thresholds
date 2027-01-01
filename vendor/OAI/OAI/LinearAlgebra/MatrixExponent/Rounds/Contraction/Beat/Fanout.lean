@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Volumes
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Compact
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reads
-import OAI.LinearAlgebra.MatrixExponent.Shaving.FieldStage
-import OAI.LinearAlgebra.MatrixExponent.Packing.Beat
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Volumes
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Compact
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reads
+public import OAI.LinearAlgebra.MatrixExponent.Shaving.FieldStage
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Beat
+
+@[expose] public section
 
 /-! # The dyadic banks and their child channels fit the sorting range -/
 

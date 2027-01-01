@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.TriangleAPComparison
-import OAI.LinearAlgebra.SpectralBooks.TriangleWirePrice
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.TriangleAPComparison
+public import OAI.LinearAlgebra.SpectralBooks.TriangleWirePrice
+
+@[expose] public section
 
 /-! # The triangle diagonal is bounded above by its semiperimeter
 

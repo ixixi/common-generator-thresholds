@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.Zoom
-import OAI.LinearAlgebra.MatrixExponent.FieldExtension
-import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.TreePrice
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Face.Contact
-import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.Rigidity
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Arms
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Geometry.Ray
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.Zoom
+public import OAI.LinearAlgebra.MatrixExponent.FieldExtension
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.TreePrice
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Face.Contact
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.Rigidity
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Arms
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Geometry.Ray
+
+@[expose] public section
 
 section
 /-!

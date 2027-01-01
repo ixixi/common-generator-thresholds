@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.View
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Accounting
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Cardinality
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.View
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Accounting
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Cardinality
+
+@[expose] public section
 
 /-!
 # Reusing short key names

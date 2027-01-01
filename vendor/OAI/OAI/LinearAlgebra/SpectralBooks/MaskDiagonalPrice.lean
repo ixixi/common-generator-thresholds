@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.MaskDiagonal
-import OAI.LinearAlgebra.SpectralBooks.NatSpectralExponent
-import OAI.LinearAlgebra.SpectralBooks.RawLogPrice
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.MaskDiagonal
+public import OAI.LinearAlgebra.SpectralBooks.NatSpectralExponent
+public import OAI.LinearAlgebra.SpectralBooks.RawLogPrice
+
+@[expose] public section
 
 /-! # Prices of partial diagonals on a fixed set of sites
 

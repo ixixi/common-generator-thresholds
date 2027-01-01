@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.PriceOrdinary
-import OAI.LinearAlgebra.SpectralBooks.TriangleAPFormat
-import OAI.LinearAlgebra.SpectralBooks.PlacedSpectralWires
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.PriceOrdinary
+public import OAI.LinearAlgebra.SpectralBooks.TriangleAPFormat
+public import OAI.LinearAlgebra.SpectralBooks.PlacedSpectralWires
+
+@[expose] public section
 
 /-! # The price of a three-wire tensor
 

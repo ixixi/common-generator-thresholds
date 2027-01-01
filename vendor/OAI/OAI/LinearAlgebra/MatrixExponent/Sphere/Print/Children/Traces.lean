@@ -1,9 +1,15 @@
 -- Modified for CGT on 2026-12-30. Import the open private command explicitly.
-import Batteries.Tactic.OpenPrivate
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Pins
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.History
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Host
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Wave
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Pins
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.History
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Host
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Wave
+import all OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Trie
+
+@[expose] public section
 
 /-! Recover adjacency from the two node addresses and data local to their roots. -/
 

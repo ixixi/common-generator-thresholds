@@ -1,14 +1,19 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.EquivFin
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Pieces
-import Mathlib.Logic.Equiv.Fin.Basic
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Plan
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.PortRelay
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Exterior.Supply
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.EquivFin
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Pieces
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Plan
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.PortRelay
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Exterior.Supply
+
+@[expose] public section
 
 /-!
 # Padding exterior stacks to whole rows

@@ -1,16 +1,21 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.Algebra
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Data.EReal.Operations
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.Module
-import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryTerms
-import Mathlib.Algebra.Order.Monoid.Prod
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Block
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Placements
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Span
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Tactic.Module
+public import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryTerms
+public import Mathlib.Algebra.Order.Monoid.Prod
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Block
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Placements
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Span
+
+@[expose] public section
 
 section
 /-!

@@ -1,9 +1,14 @@
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
-import Mathlib.Data.Finset.Image
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Window
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Cardinality
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Select
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
+public import Mathlib.Data.Finset.Image
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Window
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Cardinality
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Select
+
+@[expose] public section
 
 /-!
 # One selector per occurrence

@@ -1,11 +1,16 @@
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Vector
-import OAI.LinearAlgebra.MatrixExponent.Routing.Algorithm.Code
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Shift
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Formula
-import OAI.LinearAlgebra.MatrixExponent.Routing.Control.Decor
-import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryControl
-import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
-import OAI.LinearAlgebra.MatrixExponent.Transport.System
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Vector
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Algorithm.Code
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Shift
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Formula
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Control.Decor
+public import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryControl
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
+public import OAI.LinearAlgebra.MatrixExponent.Transport.System
+
+@[expose] public section
 
 section
 /-!

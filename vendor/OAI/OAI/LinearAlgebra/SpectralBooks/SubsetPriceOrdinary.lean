@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.SpectralBooks.PriceOrdinary
-import OAI.LinearAlgebra.SpectralBooks.ConcreteSpectrum
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Diagonal
-import OAI.LinearAlgebra.SpectralBooks.TrivialSlotsAdd
-import OAI.LinearAlgebra.SpectralBooks.PartialDiagonal
-import OAI.LinearAlgebra.SpectralBooks.SubadditiveSpectralBound
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.PriceOrdinary
+public import OAI.LinearAlgebra.SpectralBooks.ConcreteSpectrum
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Diagonal
+public import OAI.LinearAlgebra.SpectralBooks.TrivialSlotsAdd
+public import OAI.LinearAlgebra.SpectralBooks.PartialDiagonal
+public import OAI.LinearAlgebra.SpectralBooks.SubadditiveSpectralBound
+
+@[expose] public section
 
 /-! # Ordinary sums priced by the diagonal of their support
 

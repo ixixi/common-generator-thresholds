@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawPointBridge
-import CommonGeneratorThresholds.RawRankBridge
+module
+
+public import CommonGeneratorThresholds.RawPointBridge
+public import CommonGeneratorThresholds.RawRankBridge
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Weights
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Weights
+
+@[expose] public section
 
 /-! # Completion counts and conditional entropies on the uniform support -/
 

@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Shows
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Payload.Price
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Prepare.Status
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Compact
-import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Scales
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Work
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Price.Allowance
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Shows
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Payload.Price
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Prepare.Status
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Compact
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Scales
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Work
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Price.Allowance
+
+@[expose] public section
 
 /-! # Publishing a term of the printed expansion -/
 

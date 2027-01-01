@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.ScaleSlope
-import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryTerms
-import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.TreePrice
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.ScaleSlope
+public import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryTerms
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.TreePrice
+
+@[expose] public section
 
 /-!
 # First displacement in a decreasing filtration of isometric actions

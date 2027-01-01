@@ -1,9 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Log
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Pieces
-import Mathlib.Algebra.BigOperators.Fin
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Log
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Pieces
+public import Mathlib.Algebra.BigOperators.Fin
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
+
+@[expose] public section
 
 section
 /-!

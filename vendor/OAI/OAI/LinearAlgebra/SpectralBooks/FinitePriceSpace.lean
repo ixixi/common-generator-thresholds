@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.SpectralBooks.FinitePlacementDiameter
-import OAI.LinearAlgebra.SpectralBooks.FinitePlacementNormalization
-import OAI.LinearAlgebra.SpectralBooks.PriceMetricQuotient
-import OAI.LinearAlgebra.SpectralBooks.TensorGroupCompose
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.FinitePlacementDiameter
+public import OAI.LinearAlgebra.SpectralBooks.FinitePlacementNormalization
+public import OAI.LinearAlgebra.SpectralBooks.PriceMetricQuotient
+public import OAI.LinearAlgebra.SpectralBooks.TensorGroupCompose
+
+@[expose] public section
 
 /-! # A finite spectral price as a metric spectral space
 

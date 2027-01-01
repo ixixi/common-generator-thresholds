@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.MatrixExponent.Spectrum.Comparison
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Spectrum.Comparison
+
+@[expose] public section
 
 section
 /-! # Uniform exponent savings on the spectrum -/

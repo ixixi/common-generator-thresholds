@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Shows
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Boundary
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Terminal
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Children.Correct
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Shows
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Boundary
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Terminal
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Children.Correct
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
+
+@[expose] public section
 
 /-! # Locating an exterior collector by its original station name -/
 

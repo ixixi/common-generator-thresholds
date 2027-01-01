@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Processor.Handle
-import OAI.LinearAlgebra.MatrixExponent.Processor.DispatchSize
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.Broadcast
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Handle
+public import OAI.LinearAlgebra.MatrixExponent.Processor.DispatchSize
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.Broadcast
+
+@[expose] public section
 
 section
 /-! # Finite size estimates before the working width is chosen -/

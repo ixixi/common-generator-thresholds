@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawWireTriangle
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Support
+module
+
+public import CommonGeneratorThresholds.RawWireTriangle
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Support
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

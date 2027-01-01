@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Children.Traces
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Pins
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.History
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Children.Traces
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Pins
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.History
+
+@[expose] public section
 
 /-! # A directed, unit-width presentation of the full ordered diagram -/
 

@@ -1,11 +1,16 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Wiring
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Presentation
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Price
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Children.Correct
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Wave
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Terminal
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Children.Traces
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Wiring
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Presentation
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Price
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Children.Correct
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Wave
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Terminal
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Children.Traces
+
+@[expose] public section
 
 /-! # A uniform dictionary for terminal station and relay tables -/
 

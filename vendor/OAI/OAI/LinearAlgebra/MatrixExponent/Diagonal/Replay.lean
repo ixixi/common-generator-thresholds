@@ -1,11 +1,16 @@
-import OAI.LinearAlgebra.MatrixExponent.CompareExchange
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.Input
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.Physical
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Basic
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.Cuts
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.AlphabetCode
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.TemplateSize
-import OAI.LinearAlgebra.MatrixExponent.Diagonal.Fixing
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.CompareExchange
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.Input
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.Physical
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Basic
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.Cuts
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.AlphabetCode
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.TemplateSize
+public import OAI.LinearAlgebra.MatrixExponent.Diagonal.Fixing
+
+@[expose] public section
 
 /-!
 # Substitution in a closed network of processors

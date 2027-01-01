@@ -1,14 +1,19 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Plant.Decoded
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Seam
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Algebra.Order.Chebyshev
-import OAI.LinearAlgebra.MatrixExponent.Prices.Fields
-import OAI.LinearAlgebra.MatrixExponent.Prices.MovingForms
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Private.Preparation
-import OAI.LinearAlgebra.MatrixExponent.Spectrum.Comparison
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Seating
-import OAI.LinearAlgebra.MatrixExponent.Prices.WireRecovery
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Plant.Decoded
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Seam
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Algebra.Order.Chebyshev
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Fields
+public import OAI.LinearAlgebra.MatrixExponent.Prices.MovingForms
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Private.Preparation
+public import OAI.LinearAlgebra.MatrixExponent.Spectrum.Comparison
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Seating
+public import OAI.LinearAlgebra.MatrixExponent.Prices.WireRecovery
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-! # Splitting a homogeneous state into consecutive groups of species -/
 

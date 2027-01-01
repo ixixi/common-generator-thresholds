@@ -1,4 +1,8 @@
-import CommonGeneratorThresholds.RawPointBridge
+module
+
+public import CommonGeneratorThresholds.RawPointBridge
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Coefficients
-import OAI.LinearAlgebra.MatrixExponent.Upper.Character.ChargedSeparation
-import OAI.LinearAlgebra.MatrixExponent.Upper.Character.DotsPower
-import OAI.LinearAlgebra.MatrixExponent.Upper.TagTensorWords
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Coefficients
+public import OAI.LinearAlgebra.MatrixExponent.Upper.Character.ChargedSeparation
+public import OAI.LinearAlgebra.MatrixExponent.Upper.Character.DotsPower
+public import OAI.LinearAlgebra.MatrixExponent.Upper.TagTensorWords
+
+@[expose] public section
 
 open OAI.LinearAlgebra.MatrixExponent OAI.LinearAlgebra.TensorSpectrum
 

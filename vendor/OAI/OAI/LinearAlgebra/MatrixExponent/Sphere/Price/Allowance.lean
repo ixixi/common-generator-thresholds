@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Weight
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Proof.Accept
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Decoding
-import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Scales
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Scenario
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Prepare.Status
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Weight
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Proof.Accept
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Decoding
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Scales
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Scenario
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Prepare.Status
+
+@[expose] public section
 
 /-! # Per-cell credit certificates for every term of the expansion -/
 

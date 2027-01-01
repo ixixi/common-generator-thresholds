@@ -1,14 +1,19 @@
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Beat.Fanout
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.ShortNet
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Apply
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Elect
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Factor
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Attachment.WriteNet
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Correspondence
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Beat.Fanout
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.ShortNet
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Apply
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Elect
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Sweep
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.Factor
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Attachment.WriteNet
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Correspondence
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
+
+@[expose] public section
 
 /-! # Record and payload widths after reattachment -/
 

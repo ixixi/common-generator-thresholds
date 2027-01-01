@@ -1,6 +1,11 @@
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.TensorProduct.Matrix
-import Mathlib.RingTheory.Flat.Basic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.TensorProduct.Matrix
+public import Mathlib.RingTheory.Flat.Basic
+
+@[expose] public section
 
 /-! # Rank of a Kronecker product
 

@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Rows
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Dual
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Price
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Sparse.Law
-import OAI.LinearAlgebra.TensorSpectrum.TagGrowth
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Mask
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Rows
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Dual
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Price
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Sparse.Law
+public import OAI.LinearAlgebra.TensorSpectrum.TagGrowth
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Mask
+
+@[expose] public section
 
 /-!
 # Geometric border rank

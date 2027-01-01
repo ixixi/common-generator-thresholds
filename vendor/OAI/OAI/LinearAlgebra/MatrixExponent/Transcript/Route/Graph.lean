@@ -1,11 +1,16 @@
-import OAI.LinearAlgebra.MatrixExponent.Tagged.SortBack
-import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
-import OAI.LinearAlgebra.MatrixExponent.Install.Weight
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
-import OAI.LinearAlgebra.MatrixExponent.Transcript.RAM.Calls
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Cost
-import OAI.LinearAlgebra.MatrixExponent.Shaving.Defs
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.SortBack
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
+public import OAI.LinearAlgebra.MatrixExponent.Install.Weight
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Choices
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.RAM.Calls
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Cost
+public import OAI.LinearAlgebra.MatrixExponent.Shaving.Defs
+
+@[expose] public section
 
 /-! # Verifying a deterministic controller on two named tapes -/
 

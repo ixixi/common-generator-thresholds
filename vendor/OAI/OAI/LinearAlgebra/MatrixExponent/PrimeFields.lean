@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.FieldExtension
-import Mathlib.Algebra.Algebra.ZMod
-import Mathlib.Algebra.Field.ZMod
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.FieldExtension
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-!
 # Reduction to prime fields

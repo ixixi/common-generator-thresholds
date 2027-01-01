@@ -1,9 +1,14 @@
-import Mathlib.Algebra.BigOperators.Field
-import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.FourArms
-import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.TreePrice
-import OAI.LinearAlgebra.MatrixExponent.Prices.Chord
-import Mathlib.Order.Filter.Cocardinal
-import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.Zoom
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Algebra.BigOperators.Field
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.FourArms
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.TreePrice
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Chord
+public import Mathlib.Order.Filter.Cocardinal
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.Zoom
+
+@[expose] public section
 
 /-! # Submean tests on a valuation disk -/
 

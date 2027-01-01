@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Prefix
-import OAI.LinearAlgebra.MatrixExponent.Packing.TetherHost
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Repost
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Dense
-import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Prefix
+public import OAI.LinearAlgebra.MatrixExponent.Packing.TetherHost
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Repost
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Dense
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.Hop
+
+@[expose] public section
 
 section
 /-! # The local product at a rotor and its gathering trees -/

@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixMultiplication.ComplexArithmetic.Complexity
-import OAI.LinearAlgebra.MatrixMultiplication.Tensor.ComplexTensorBatching
-import Mathlib.Tactic.SplitIfs
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixMultiplication.ComplexArithmetic.Complexity
+public import OAI.LinearAlgebra.MatrixMultiplication.Tensor.ComplexTensorBatching
+public import Mathlib.Tactic.SplitIfs
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+
+@[expose] public section
 
 namespace OAI
 

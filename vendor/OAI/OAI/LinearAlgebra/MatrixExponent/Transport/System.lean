@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Pad
-import OAI.LinearAlgebra.MatrixExponent.Install.Weight
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Pad
+public import OAI.LinearAlgebra.MatrixExponent.Install.Weight
+
+@[expose] public section
 
 /-!
 # Local realization of a permutation

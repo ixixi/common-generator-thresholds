@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixMultiplication.Tensor.ComplexMatrixTensor
-import Mathlib.LinearAlgebra.Matrix.Rank
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixMultiplication.Tensor.ComplexMatrixTensor
+public import Mathlib.LinearAlgebra.Matrix.Rank
+
+@[expose] public section
 
 namespace OAI
 

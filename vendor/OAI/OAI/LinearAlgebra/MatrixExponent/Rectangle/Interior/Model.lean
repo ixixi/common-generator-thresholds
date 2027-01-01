@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Model
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Model
+
+@[expose] public section
 
 /-! # Bilinear formulas with a private product for each output -/
 

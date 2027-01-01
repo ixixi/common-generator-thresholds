@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.MatrixExponent.Processor.LocalBank
-import OAI.LinearAlgebra.MatrixExponent.Processor.FetchSlot
-import OAI.LinearAlgebra.MatrixExponent.Processor.Capacity
-import OAI.LinearAlgebra.MatrixExponent.Processor.PinIndexRead
-import OAI.LinearAlgebra.MatrixExponent.Processor.Slots
-import OAI.LinearAlgebra.MatrixExponent.Processor.Vector.Cases
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Processor.LocalBank
+public import OAI.LinearAlgebra.MatrixExponent.Processor.FetchSlot
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Capacity
+public import OAI.LinearAlgebra.MatrixExponent.Processor.PinIndexRead
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Slots
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Vector.Cases
+
+@[expose] public section
 
 /-! # A worker as a sum over local bits and independent class kernels -/
 

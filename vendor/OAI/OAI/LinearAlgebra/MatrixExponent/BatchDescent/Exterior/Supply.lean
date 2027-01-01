@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Transform
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Transform
+
+@[expose] public section
 
 /-!
 # Matching active rows with multiplicity

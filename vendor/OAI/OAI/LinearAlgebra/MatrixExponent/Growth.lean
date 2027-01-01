@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.BlockRecursion
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Bounds
-import Mathlib.Data.Nat.Log
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.BlockRecursion
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Bounds
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-!
 # From a fixed block to every dimension

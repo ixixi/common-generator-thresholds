@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Lookup.Counter
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Permute
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Lookup.Counter
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Permute
+
+@[expose] public section
 
 /-! # Little-endian binary addresses -/
 

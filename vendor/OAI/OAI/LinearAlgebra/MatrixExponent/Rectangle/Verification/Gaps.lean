@@ -1,6 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Model
-import Mathlib.Data.Fin.Tuple.Basic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Verification.Model
+public import Mathlib.Data.Fin.Tuple.Basic
+
+@[expose] public section
 
 /-!
 # Restricting a public seed to finitely many outcomes

@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawPolyRow
-import CommonGeneratorThresholds.RawCopositiveSum
+module
+
+public import CommonGeneratorThresholds.RawPolyRow
+public import CommonGeneratorThresholds.RawCopositiveSum
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.CP

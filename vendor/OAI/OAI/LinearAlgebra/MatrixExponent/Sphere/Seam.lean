@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Private.Preparation
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Finset.Sort
-import Mathlib.Tactic.NormNum
-import Mathlib.Analysis.Real.Sqrt
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Private.Preparation
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
 
 section
 /-! # Scaling, restriction and change of coefficients for pairing sums -/

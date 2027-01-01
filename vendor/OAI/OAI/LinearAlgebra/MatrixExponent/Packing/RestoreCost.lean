@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Packing.TetherHost
-import OAI.LinearAlgebra.MatrixExponent.Packing.Occupancy
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
-import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
-import Mathlib.Tactic.Linarith
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Packing.TetherHost
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Occupancy
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # Routing exceptional units through their two contact trees

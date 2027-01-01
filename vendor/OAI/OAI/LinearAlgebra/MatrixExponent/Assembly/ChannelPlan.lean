@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
-import Mathlib.GroupTheory.Perm.ViaEmbedding
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Hold
-import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Graph
-import OAI.LinearAlgebra.MatrixExponent.Install.Products
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Hold
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Graph
+public import OAI.LinearAlgebra.MatrixExponent.Install.Products
+
+@[expose] public section
 
 /-!
 # A controlled payload transfer

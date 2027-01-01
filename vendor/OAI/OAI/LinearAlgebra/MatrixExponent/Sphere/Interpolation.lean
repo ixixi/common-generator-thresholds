@@ -1,12 +1,17 @@
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Data.Nat.Choose.Vandermonde
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.LinearAlgebra.Dual.Lemmas
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 section
 /-!

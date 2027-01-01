@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Normalize
-import OAI.LinearAlgebra.MatrixExponent.Processor.Labels
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Encode
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Restore.Spans
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Pad
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Normalize
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Labels
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Encode
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Restore.Spans
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Pad
+
+@[expose] public section
 
 /-! # Endpoints retained by loop removal -/
 

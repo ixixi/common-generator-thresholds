@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Dense
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Dense
+
+@[expose] public section
 
 /-!
 # Encoding the active atoms and local wire spans

@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Volumes
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Restore.Travel
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Restore.Answer
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reads
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.BoardPush
-import OAI.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Volumes
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Restore.Travel
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Restore.Answer
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.Reads
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.BoardPush
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.AppendAddress
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
+
+@[expose] public section
 
 /-! # Computing the restoration masks once per host -/
 

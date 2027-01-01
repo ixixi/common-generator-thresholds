@@ -1,9 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Elect
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack.StartBound
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Encoded
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Phase.ResetRate
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Elect
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Stack.StartBound
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Encoded
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Phase.ResetRate
+
+@[expose] public section
 
 section
 /-!

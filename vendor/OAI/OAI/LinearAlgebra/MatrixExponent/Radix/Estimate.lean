@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Radix.Budget
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Radix.Budget
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-!
 # From wide records to logarithmic-width tagged permutations

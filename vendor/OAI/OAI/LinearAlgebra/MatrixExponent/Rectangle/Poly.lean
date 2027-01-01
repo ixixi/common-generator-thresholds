@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Upper.Character.Tag
-import OAI.LinearAlgebra.MatrixExponent.Upper.Character.PolynomialDegeneration
-import OAI.LinearAlgebra.MatrixExponent.Upper.TagPolynomialBranches
-import OAI.LinearAlgebra.MatrixExponent.Upper.Character.PermutationPowers
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Weighted
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Upper.Character.Tag
+public import OAI.LinearAlgebra.MatrixExponent.Upper.Character.PolynomialDegeneration
+public import OAI.LinearAlgebra.MatrixExponent.Upper.TagPolynomialBranches
+public import OAI.LinearAlgebra.MatrixExponent.Upper.Character.PermutationPowers
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Weighted
+
+@[expose] public section
 
 /-!
 # The weighted growth bound for actual tensor characters

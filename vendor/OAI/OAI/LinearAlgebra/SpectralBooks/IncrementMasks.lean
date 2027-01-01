@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.IncrementRestriction
-import OAI.LinearAlgebra.SpectralBooks.MaskDiagonal
-import OAI.LinearAlgebra.SpectralBooks.PriceOrdinary
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.IncrementRestriction
+public import OAI.LinearAlgebra.SpectralBooks.MaskDiagonal
+public import OAI.LinearAlgebra.SpectralBooks.PriceOrdinary
+
+@[expose] public section
 
 /-! # Factoring the source and target of the common-label degeneration
 

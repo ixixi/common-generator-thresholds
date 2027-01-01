@@ -1,6 +1,11 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.LinearAlgebra.Dual.Lemmas
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 namespace OAI
 

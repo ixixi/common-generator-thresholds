@@ -1,7 +1,12 @@
 -- Modified for CGT on 2026-12-30. Restore the polynomial import explicitly.
-import Mathlib.Algebra.MvPolynomial.Basic
-import OAI.LinearAlgebra.MatrixMultiplication.Arithmetic.Complexity
-import Lean.Elab.Tactic.Omega
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import OAI.LinearAlgebra.MatrixMultiplication.Arithmetic.Complexity
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 namespace OAI
 

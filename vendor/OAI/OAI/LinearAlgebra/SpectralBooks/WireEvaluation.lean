@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.DimensionLaw
-import OAI.LinearAlgebra.SpectralBooks.SpectralPoint
-import OAI.LinearAlgebra.SpectralBooks.WireProduct
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.DimensionLaw
+public import OAI.LinearAlgebra.SpectralBooks.SpectralPoint
+public import OAI.LinearAlgebra.SpectralBooks.WireProduct
+
+@[expose] public section
 
 /-! # The price of each matrix multiplication wire
 

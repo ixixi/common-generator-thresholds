@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Packing.Occupancy
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Nat.Log
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Seats
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Replacement
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Pad
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Occupancy
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Nat.Log
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Seats
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Replacement
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Pad
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Path
+
+@[expose] public section
 
 /-!
 # Transposing a stack of parallel ports

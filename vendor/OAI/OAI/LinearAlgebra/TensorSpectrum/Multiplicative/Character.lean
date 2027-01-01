@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.TensorSpectrum.Multiplicative.FixedPoint
-import OAI.LinearAlgebra.TensorSpectrum.Multiplicative.Finite
-import OAI.LinearAlgebra.TensorSpectrum.Multiplicative.States
-import Mathlib.Basic.NNReal.Defs
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.TensorSpectrum.Multiplicative.FixedPoint
+public import OAI.LinearAlgebra.TensorSpectrum.Multiplicative.Finite
+public import OAI.LinearAlgebra.TensorSpectrum.Multiplicative.States
+public import Mathlib.Basic.NNReal.Defs
+
+@[expose] public section
 
 /-!
 # Multiplicativity of a compact convex tensor-state space

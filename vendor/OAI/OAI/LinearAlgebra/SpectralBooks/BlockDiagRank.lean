@@ -1,4 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.Rank
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+
+@[expose] public section
 
 /-! # Ranks of matrices with two independent blocks -/
 

@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Install.Ledger
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Install.Owners
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Initial
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.View
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Install.Ledger
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Install.Owners
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Initial
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.View
+
+@[expose] public section
 
 /-!
 # Ordering initial data by local keys

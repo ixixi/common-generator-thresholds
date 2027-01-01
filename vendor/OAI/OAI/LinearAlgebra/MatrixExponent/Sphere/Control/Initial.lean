@@ -1,13 +1,18 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Update
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.History
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Install.Ledger
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Reorder
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Install.Owners
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Depth
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.Hub
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.View
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Concentration.Kits
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Update
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.History
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Install.Ledger
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Reorder
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Install.Owners
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Restore
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Depth
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.Hub
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.View
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Concentration.Kits
+
+@[expose] public section
 
 /-!
 # The finite alphabet of each ordinary key

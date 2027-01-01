@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawProfiles
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Transport
+module
+
+public import CommonGeneratorThresholds.RawProfiles
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Transport
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

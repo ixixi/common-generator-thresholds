@@ -1,15 +1,20 @@
-import Mathlib.Combinatorics.Hall.Finite
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Fintype.Perm
-import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryTerms
-import Mathlib.GroupTheory.GroupAction.Basic
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Algebra.Group.End
-import Mathlib.Algebra.Group.Pi.Basic
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Logic.Equiv.Prod
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Combinatorics.Hall.Finite
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Fintype.Perm
+public import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryTerms
+public import Mathlib.GroupTheory.GroupAction.Basic
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Algebra.Group.End
+public import Mathlib.Algebra.Group.Pi.Basic
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Logic.Equiv.Prod
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 section
 /-!

@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.MatrixExponent.Tagged.Array
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Permute
-import OAI.LinearAlgebra.MatrixExponent.Batcher
-import OAI.LinearAlgebra.MatrixExponent.BitonicMerge
-import OAI.LinearAlgebra.MatrixExponent.CompareExchange
-import OAI.LinearAlgebra.MatrixExponent.AdjacentDuplicates
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.Array
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Permute
+public import OAI.LinearAlgebra.MatrixExponent.Batcher
+public import OAI.LinearAlgebra.MatrixExponent.BitonicMerge
+public import OAI.LinearAlgebra.MatrixExponent.CompareExchange
+public import OAI.LinearAlgebra.MatrixExponent.AdjacentDuplicates
+
+@[expose] public section
 
 section
 /-! # Verifying a large permutation by sorting both lists -/

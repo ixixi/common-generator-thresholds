@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.VerifiedSpectrum
-import CommonGeneratorThresholds.VerifiedMulti
+module
+
+public import CommonGeneratorThresholds.VerifiedSpectrum
+public import CommonGeneratorThresholds.VerifiedMulti
+
+@[expose] public section
 
 /-! Witnesses and direct corollaries for the finite transitions and the spectral comparison. -/
 noncomputable section

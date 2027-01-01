@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Valued.Extension
-import OAI.LinearAlgebra.MatrixExponent.Valued.Extra
-import OAI.LinearAlgebra.MatrixExponent.Prices.Fields
-import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.ScaleSlope
-import OAI.LinearAlgebra.MatrixExponent.Valued.Uniform
-import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryComparison
-import Mathlib.Analysis.MeanInequalities
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Valued.Extension
+public import OAI.LinearAlgebra.MatrixExponent.Valued.Extra
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Fields
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.ScaleSlope
+public import OAI.LinearAlgebra.MatrixExponent.Valued.Uniform
+public import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryComparison
+public import Mathlib.Analysis.MeanInequalities
+
+@[expose] public section
 
 /-!
 # Assignments of added sites at fixed scale

@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Boundary
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Exterior
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Origin
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Shows
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Verifier.Caps
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Ledger.Quota
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Boundary
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Exterior
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Origin
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Shows
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Verifier.Caps
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Ledger.Quota
+
+@[expose] public section
 
 /-!
 # Reading the geometry from a finite tag and length words

@@ -1,13 +1,18 @@
-import OAI.LinearAlgebra.MatrixExponent.Routing.Round
-import OAI.LinearAlgebra.MatrixExponent.Control.BucketNet
-import OAI.LinearAlgebra.MatrixExponent.Control.Ranks
-import OAI.LinearAlgebra.MatrixExponent.Control.Address
-import OAI.LinearAlgebra.MatrixExponent.Install.Products
-import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryComparison
-import OAI.LinearAlgebra.MatrixExponent.Routing.Control.Decor
-import OAI.LinearAlgebra.MatrixExponent.Routing.Parameters
-import OAI.LinearAlgebra.MatrixExponent.Control.Named
-import OAI.LinearAlgebra.MatrixExponent.Install.SumOut
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Round
+public import OAI.LinearAlgebra.MatrixExponent.Control.BucketNet
+public import OAI.LinearAlgebra.MatrixExponent.Control.Ranks
+public import OAI.LinearAlgebra.MatrixExponent.Control.Address
+public import OAI.LinearAlgebra.MatrixExponent.Install.Products
+public import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryComparison
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Control.Decor
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Parameters
+public import OAI.LinearAlgebra.MatrixExponent.Control.Named
+public import OAI.LinearAlgebra.MatrixExponent.Install.SumOut
+
+@[expose] public section
 
 section
 /-! # Rounding repetition counts for a scalable substitution -/

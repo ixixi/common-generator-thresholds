@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Hold
-import OAI.LinearAlgebra.MatrixExponent.Assembly.RetagStore
-import OAI.LinearAlgebra.MatrixExponent.Assembly.ChannelPlan
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Hold
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.RetagStore
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.ChannelPlan
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Neighborhood
+
+@[expose] public section
 
 section
 /-! Truncate or zero-extend little-endian addresses. -/

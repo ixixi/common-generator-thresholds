@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawPointBridge
-import OAI.LinearAlgebra.SpectralBooks.MaskDiagonal
+module
+
+public import CommonGeneratorThresholds.RawPointBridge
+public import OAI.LinearAlgebra.SpectralBooks.MaskDiagonal
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

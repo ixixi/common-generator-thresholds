@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Frame
+
+@[expose] public section
 
 /-!
 # The graph interface to local concentration

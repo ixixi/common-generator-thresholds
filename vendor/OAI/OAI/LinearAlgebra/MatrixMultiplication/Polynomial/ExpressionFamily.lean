@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixMultiplication.Arithmetic.Programs
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.EquivFin
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixMultiplication.Arithmetic.Programs
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawWireExponent
-import OAI.LinearAlgebra.MatrixExponent.FieldFormula
+module
+
+public import CommonGeneratorThresholds.RawWireExponent
+public import OAI.LinearAlgebra.MatrixExponent.FieldFormula
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

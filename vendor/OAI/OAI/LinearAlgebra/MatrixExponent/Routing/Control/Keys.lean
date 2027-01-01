@@ -1,12 +1,17 @@
 -- Modified for CGT on 2026-12-30. The arguments to ULift.ext are implicit in Lean 4.35.
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.EquivFin
-import OAI.LinearAlgebra.MatrixExponent.Routing.Control.Decor
-import OAI.LinearAlgebra.MatrixExponent.Routing.Packets
-import OAI.LinearAlgebra.MatrixExponent.Protocol.Frame
-import OAI.LinearAlgebra.MatrixExponent.Routing.Parameters
-import OAI.LinearAlgebra.MatrixExponent.Protocol.Alignment
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.EquivFin
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Control.Decor
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Packets
+public import OAI.LinearAlgebra.MatrixExponent.Protocol.Frame
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Parameters
+public import OAI.LinearAlgebra.MatrixExponent.Protocol.Alignment
+
+@[expose] public section
 
 /-!
 # Ordering disjoint blocks by local keys

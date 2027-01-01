@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Construct
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Price.Run
-import OAI.LinearAlgebra.MatrixExponent.Shaving.Network
-import OAI.LinearAlgebra.MatrixExponent.Valued.Shared
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Construct
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Price.Run
+public import OAI.LinearAlgebra.MatrixExponent.Shaving.Network
+public import OAI.LinearAlgebra.MatrixExponent.Valued.Shared
+
+@[expose] public section
 
 /-! # Compression of tensor powers over finite fields -/
 

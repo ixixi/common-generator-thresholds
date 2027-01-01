@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Routing.Partitions
-import Mathlib.Topology.Instances.Real.Lemmas
-import OAI.LinearAlgebra.MatrixExponent.Prices.Finite
-import OAI.LinearAlgebra.MatrixExponent.Prices.Fields
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Partitions
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Finite
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Fields
+
+@[expose] public section
 
 section
 /-!

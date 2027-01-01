@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Permute
-import OAI.LinearAlgebra.MatrixExponent.CompareExchange
-import OAI.LinearAlgebra.MatrixExponent.Network.Dense
-import Mathlib.Logic.Equiv.Fin.Basic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Permute
+public import OAI.LinearAlgebra.MatrixExponent.CompareExchange
+public import OAI.LinearAlgebra.MatrixExponent.Network.Dense
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 section
 /-!

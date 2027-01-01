@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Beat.Fanout
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Scale
-import OAI.LinearAlgebra.MatrixExponent.Assembly.SpanSupplies
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Volumes
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.ShortNet
-import OAI.LinearAlgebra.MatrixExponent.Packing.Beat
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Beat.Fanout
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Scale
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.SpanSupplies
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Volumes
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Attachment.ShortNet
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Beat
+
+@[expose] public section
 
 /-! # Relaxing the degree and resource allowances after a contraction -/
 

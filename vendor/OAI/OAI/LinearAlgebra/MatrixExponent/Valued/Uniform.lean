@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.MatrixExponent.Valued.StarWeights
-import OAI.LinearAlgebra.MatrixExponent.Prices.Tensor
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Place
-import OAI.LinearAlgebra.MatrixExponent.Prices.Sync
-import Mathlib.Order.Filter.Cocardinal
-import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.Rigidity
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Valued.StarWeights
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Tensor
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Place
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Sync
+public import Mathlib.Order.Filter.Cocardinal
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.Rigidity
+
+@[expose] public section
 
 /-!
 # A discounted state

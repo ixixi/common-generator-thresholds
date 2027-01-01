@@ -1,10 +1,17 @@
 -- Modified for CGT on 2026-12-30. Import the open private command explicitly.
-import Batteries.Tactic.OpenPrivate
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Squares
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.History
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Pins
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Host
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Shows
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Squares
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Order.History
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Pins
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Host
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Shows
+import all OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Angular
+import all OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Load
+
+@[expose] public section
 
 /-! # Charges of all chunk and station positions at one cell -/
 

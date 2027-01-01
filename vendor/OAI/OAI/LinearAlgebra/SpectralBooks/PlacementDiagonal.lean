@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.MaskDiagonal
-import OAI.LinearAlgebra.SpectralBooks.SpectralDiagonal
-import Mathlib.Data.Finset.Image
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.MaskDiagonal
+public import OAI.LinearAlgebra.SpectralBooks.SpectralDiagonal
+public import Mathlib.Data.Finset.Image
+
+@[expose] public section
 
 /-! # Partial diagonals at a finite placement
 

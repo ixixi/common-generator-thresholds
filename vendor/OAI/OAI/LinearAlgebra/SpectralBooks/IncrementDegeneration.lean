@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.Increment
-import Mathlib.Algebra.Polynomial.Eval.Defs
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.Increment
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+
+@[expose] public section
 
 /-!
 # Local diagonal specializations for the common-label increment

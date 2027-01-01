@@ -1,9 +1,13 @@
-import CommonGeneratorThresholds.RawCompact
-import CommonGeneratorThresholds.RawNormalize
-import CommonGeneratorThresholds.RawDual
-import CommonGeneratorThresholds.RawGraph
-import CommonGeneratorThresholds.RawCopositive
-import CommonGeneratorThresholds.RawOrdered
+module
+
+public import CommonGeneratorThresholds.RawCompact
+public import CommonGeneratorThresholds.RawNormalize
+public import CommonGeneratorThresholds.RawDual
+public import CommonGeneratorThresholds.RawGraph
+public import CommonGeneratorThresholds.RawCopositive
+public import CommonGeneratorThresholds.RawOrdered
+
+@[expose] public section
 
 namespace CommonGeneratorThresholds
 

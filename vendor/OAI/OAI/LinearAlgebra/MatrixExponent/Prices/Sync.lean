@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Prices.Tensor
-import Mathlib.Algebra.Polynomial.Eval.Defs
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Tensor
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+
+@[expose] public section
 
 /-! # Synchronizing one polynomial parameter at a single new site -/
 

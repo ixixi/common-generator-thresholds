@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Coloring.Edges
-import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.Edges
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
+
+@[expose] public section
 
 noncomputable section
 

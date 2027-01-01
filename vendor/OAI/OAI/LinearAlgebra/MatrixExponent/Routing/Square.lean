@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Routing.Dual
-import OAI.LinearAlgebra.MatrixExponent.Valued.Shared
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Dual
+public import OAI.LinearAlgebra.MatrixExponent.Valued.Shared
+
+@[expose] public section
 
 /-! # Stable sorting under a strict square saving -/
 

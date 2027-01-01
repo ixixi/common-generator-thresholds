@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.MatrixExponent.FunctionNetwork
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.FunctionNetwork
+
+@[expose] public section
 
 /-!
 # Sorting dictionary and query records

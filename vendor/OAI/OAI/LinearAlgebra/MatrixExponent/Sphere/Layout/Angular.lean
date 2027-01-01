@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Squares
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Squares
+
+@[expose] public section
 
 /-!
 # Summing widths at cells and throughout the surface

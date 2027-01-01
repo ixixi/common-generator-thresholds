@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Verifier.Caps
-import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Weight
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Proof.Initial
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Exterior
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Origin
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Copy.Overlay
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Decoding
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Verifier.Caps
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Weight
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Proof.Initial
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Exterior
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Origin
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Copy.Overlay
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Decoding
+
+@[expose] public section
 
 /-! A certified expansion supplies bounded local credits for every branch. -/
 

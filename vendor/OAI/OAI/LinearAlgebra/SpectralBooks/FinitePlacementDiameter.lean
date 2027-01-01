@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.RawPriceTransport
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Push
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.RawPriceTransport
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Push
+
+@[expose] public section
 
 /-! # Wire distance is bounded by the price of a diagonal
 

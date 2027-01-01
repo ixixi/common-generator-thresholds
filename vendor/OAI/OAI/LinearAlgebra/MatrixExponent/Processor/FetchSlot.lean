@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Processor.PinIndexRead
-import OAI.LinearAlgebra.MatrixExponent.Processor.Slots
-import OAI.LinearAlgebra.MatrixExponent.Processor.Vector.Cases
-import OAI.LinearAlgebra.MatrixExponent.Processor.LocalBank
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Processor.PinIndexRead
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Slots
+public import OAI.LinearAlgebra.MatrixExponent.Processor.Vector.Cases
+public import OAI.LinearAlgebra.MatrixExponent.Processor.LocalBank
+
+@[expose] public section
 
 /-! # Reading old physical bits at either endpoint -/
 

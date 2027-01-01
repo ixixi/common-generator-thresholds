@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawPointBridge
-import OAI.LinearAlgebra.SpectralBooks.TrivialSlots
+module
+
+public import CommonGeneratorThresholds.RawPointBridge
+public import OAI.LinearAlgebra.SpectralBooks.TrivialSlots
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

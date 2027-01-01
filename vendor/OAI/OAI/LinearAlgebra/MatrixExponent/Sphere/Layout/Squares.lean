@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Sharing
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Host
-import OAI.LinearAlgebra.MatrixExponent.Packing.Occupancy
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Cardinality
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Sharing
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Host
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Occupancy
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Surface.Cardinality
+
+@[expose] public section
 
 /-! # Width and incident bundle counts for ordinary keys -/
 

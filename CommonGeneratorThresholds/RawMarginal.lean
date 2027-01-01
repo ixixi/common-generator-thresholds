@@ -1,7 +1,11 @@
-import CommonGeneratorThresholds.RawMask
-import OAI.LinearAlgebra.SpectralBooks.FinitePriceSpace
-import OAI.LinearAlgebra.SpectralBooks.IntersectingSubmodularity
-import OAI.LinearAlgebra.SpectralBooks.TriangleSemiperimeter
+module
+
+public import CommonGeneratorThresholds.RawMask
+public import OAI.LinearAlgebra.SpectralBooks.FinitePriceSpace
+public import OAI.LinearAlgebra.SpectralBooks.IntersectingSubmodularity
+public import OAI.LinearAlgebra.SpectralBooks.TriangleSemiperimeter
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

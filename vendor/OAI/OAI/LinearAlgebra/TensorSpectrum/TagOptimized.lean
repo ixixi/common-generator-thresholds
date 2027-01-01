@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.TensorSpectrum.TagWords
-import OAI.LinearAlgebra.TensorSpectrum.TagGrowth
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.TensorSpectrum.TagWords
+public import OAI.LinearAlgebra.TensorSpectrum.TagGrowth
+
+@[expose] public section
 
 /-!
 # Optimizing the finite-fiber tag bound

@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Routing.Uniform.System
-import OAI.LinearAlgebra.MatrixExponent.Spectrum.Comparison
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Placements
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Uniform.System
+public import OAI.LinearAlgebra.MatrixExponent.Spectrum.Comparison
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Placements
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+@[expose] public section
 
 /-!
 # Local substitutions including selector cost

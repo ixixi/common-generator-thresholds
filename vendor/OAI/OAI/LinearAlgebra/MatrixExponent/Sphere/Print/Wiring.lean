@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Window
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Children.Correct
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Presentation
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Children.Traces
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Window
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Children.Correct
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Presentation
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Children.Traces
+
+@[expose] public section
 
 /-!
 # Reading a short neighbor address from colors

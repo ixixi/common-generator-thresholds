@@ -1,13 +1,18 @@
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Rank
-import Mathlib.LinearAlgebra.Vandermonde
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Rows
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Wire
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Speedup.Dense
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Price
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Scale
-import OAI.LinearAlgebra.MatrixExponent.Prices.Chord
-import OAI.LinearAlgebra.MatrixExponent.Spectral.Place
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Rank
+public import Mathlib.LinearAlgebra.Vandermonde
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Rows
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Wire
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Speedup.Dense
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Price
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Scale
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Chord
+public import OAI.LinearAlgebra.MatrixExponent.Spectral.Place
+
+@[expose] public section
 
 /-!
 # Polynomial multiplication with many input lengths

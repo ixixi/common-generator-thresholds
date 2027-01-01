@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Replacement
-import Mathlib.Algebra.BigOperators.Ring.Finset
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Replacement
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 section
 /-! # Subdivision preserves the contraction in every characteristic -/

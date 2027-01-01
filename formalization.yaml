@@ -1,0 +1,234 @@
+version: v0.4
+project:
+  name: Integer and Fractional Rank Thresholds for Common Generators of Permutation-Invariant Tensors
+  description: >-
+    How many rational pure tensors suffice to span all invariant arrays
+    of asymptotic rank at most N^s? The indices on each axis are words
+    of length N over a fixed finite nonempty alphabet. Invariance means
+    that one permutation of the N positions acts simultaneously on all
+    axes. The same generators must work over every field of characteristic
+    zero. For fixed s ≥ 0 the least number grows as N^{F(s)+o(1)}.
+    Call an axis active if it has at least two letters. With two active
+    axes F is constant between consecutive integers. With three binary
+    active axes the first fractional jump occurs at 9/2, from 6 to 49/8.
+    With at least three active axes every sufficiently late open unit
+    interval (n,n+1) contains Ω(√n) jumps. With exactly three, let m ≤ q ≤ p
+    be the active alphabet sizes minus one. A finite maximum gives F for
+    every nonnegative real argument. The values and jump locations are
+    rational. The initial plateau at n has length pq/n + O(n^{-3/2}).
+    Every fixed window (n+a,n+b), 0 < a < b < 1, contains Ω(n^{11/10})
+    jumps for all large n, improving to Ω(n^{7/6}) if pq is a square.
+    There are O(n^{7/4}) in (n,n+1). For two binary alphabets the cost
+    at either finite threshold N−1 or N equals (N+1)^2 plus the ordinary
+    rational rank of square matrix multiplication of size N−1 for N ≥ 9.
+  authors: [YURI ODAGIRI]
+  responsible_maintainers: [YURI ODAGIRI]
+  license: Apache-2.0
+classification:
+  arxiv: [math.RA, cs.CC, math.CO]
+  msc2020: [15A69, 15A72, 20C30]
+sources:
+  - title: Integer and Fractional Rank Thresholds for Common Generators of Permutation-Invariant Tensors
+    authors: [YURI ODAGIRI]
+    type: paper
+    id: https://doi.org/10.5281/zenodo.25785499
+    relationship: formalizes
+    location: Definition 1.1, Theorems 1.2–1.5, equation (2), Proposition 10.1 and Theorems 11.1–11.3
+    license: CC-BY-4.0
+    note: >-
+      The preprint and development grew together. The paper is included
+      in this repository. See https://hexagonmath.org/abs/2612.12127v1
+      for the authorship disclosure. The alignment lists the selected parts.
+  - title: Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors
+    authors: [YURI ODAGIRI]
+    type: paper
+    id: https://github.com/ixixi/invariant-tensor-rank/tree/c514cbc690f52348b7eb5829a9b6792c8b4e13e4
+    relationship: adapts
+    note: >-
+      The preceding paper supplies incidence expansion and extraction
+      results. The present work uses them to describe the span of a rank
+      sublevel and to bound the number of rational generators.
+  - title: Asymptotic Spectral Geometry and the Complexity of Tensors
+    authors: [H. Zhou]
+    type: paper
+    id: https://arxiv.org/abs/2611.38525v3
+    location: Sections 2–5, in particular Lemmas 3.2 and 4.17
+    relationship: adapts
+    note: >-
+      Section 9.2 of the preprint specifies the graph, spectral and
+      grouping results. The proof implements the rational cases needed
+      for the comparison and supplies the inputs to the spectral argument.
+  - title: Asymptotic Rank of Weighted Graph Tensors via Completely Positive Bounds
+    authors: [H. Zhou]
+    type: paper
+    id: https://arxiv.org/abs/2610.34273v3
+    location: Sections 3–5
+    relationship: adapts
+    note: RawCopositive uses the separation and polynomial multiplication arguments for rational tensors.
+  - title: The exponents for rectangular matrix multiplication are also tight
+    authors: [V. Vassilevska Williams]
+    type: paper
+    id: https://people.csail.mit.edu/virgi/rectangularmultopt.pdf
+    location: Theorem 1, Corollary 2 and Sections 4–4.1
+    relationship: adapts
+    note: >-
+      The spectral argument uses the rectangular exponent formula over
+      the rationals. The proof connects rational tensor rank to the
+      circuit exponent in the OpenAI Math development.
+  - title: The Representation Theory of the Symmetric Groups
+    authors: [G. D. James]
+    type: book
+    id: https://www-users.cse.umn.edu/~webb/oldteaching/Year2010-11/the-representation-theory-of-the-symmetric-groups-SLN.pdf
+    relationship: background
+    note: >-
+      See Sections 5 and 6 of the preprint for the two matrix arguments.
+      The sharp cutoff uses rational Specht modules and the classification
+      of the small degrees needed here.
+related_formalizations:
+  - id: https://github.com/ixixi/common-generator-thresholds/tree/c1be71cdf32ba4a67ef93e515c6dddb7a4ebfb3a
+    relationship: builds-on
+    note: >-
+      The paper revision supplies the proofs. This comparison adds
+      independent statements, connects their definitions to the library
+      and ports the remaining legacy sources to Lean modules.
+  - id: https://github.com/ixixi/invariant-tensor-rank/tree/c514cbc690f52348b7eb5829a9b6792c8b4e13e4
+    relationship: builds-on
+    note: The local Lake dependency contains the original Lean sources for the incidence results.
+  - id: https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean
+    relationship: adapts
+    note: >-
+      Selected source modules for asymptotic spectra and the rectangular
+      exponent. The local copy includes Lean 4.35 compatibility changes
+      and module headers. See vendor/OAI for credits and hashes.
+  - id: https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838
+    relationship: adapts
+    note: >-
+      Five modules on fixed points include the OpenAI Math compatibility
+      patch, adjustments to imports and a proof, and module headers.
+  - id: https://github.com/TauCetiProject/TauCeti/tree/040e460d13a512f97280ca701265d75f71114490
+    relationship: builds-on
+    note: Selected modules on standard tableaux, Specht modules and Weyl modules are unchanged.
+  - id: https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679
+    relationship: builds-on
+    note: Provides the algebra, ordered structures, analysis and finite sets used in the statements.
+status:
+  scope: >-
+    The five results selected in comparator.json give a finite matrix
+    identity, the two-axis rounding rule and the fractional jump results.
+    Counts refer to proof and definition dependencies, excluding the five
+    deliberate holes in PalomarCGT.Challenge. The exact finite rank of
+    square multiplication and the optimal exponent for the jump count
+    remain open in this work. Overall priority is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: PalomarCGT.binary_matrices
+      file: PalomarCGT/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarCGT.two_active
+      file: PalomarCGT/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarCGT.three_binary
+      file: PalomarCGT/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarCGT.many_jumps
+      file: PalomarCGT/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarCGT.three_active
+      file: PalomarCGT/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: >-
+        Lean 4.35.0, Lake and mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.
+        GPT-6 prepared this comparison. The paper credits OpenAI Codex
+        for contributions to proofs, formalization and writing.
+    - method: other
+      framework: ChatGPT
+      tool_setup: >-
+        Proposed questions and initial arguments including private
+        positions, shared edges and fractional jumps.
+    - method: other
+      framework: External language model
+      tool_setup: >-
+        Review of earlier drafts led to revisions and further work on
+        the three-axis results and the proofs of the mathematical inputs.
+        The record does not identify a model version for these reviews.
+  notes: >-
+    YURI ODAGIRI directed the project. AI systems generated most of this work.
+    The role of AI in the main development is also recorded with the preprint.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    The human contributor checked and understood some parts of the work.
+    Only AI agents reviewed the Lean code. Reviews of the paper and original
+    development preceded this module port and the comparison files.
+fidelity:
+  divergences: >-
+    Fields of characteristic zero range over one arbitrary fixed universe
+    at a time. Decidable equality is used for the finite indexing types.
+    The challenge takes minima directly over decompositions and generating
+    sets. The solution proves agreement with the rational hull formulation
+    and identifies the coefficient and input legs of multiplication.
+    Growth is for fixed s with arbitrary positive exponent error. The
+    sublevel basis, the general integer envelope and matrix spectrum, the
+    remaining quantitative deficit estimates and the ordered-basis results
+    are outside the selection.
+acknowledgements: >-
+  Lean, mathlib and their dependencies retain their respective licenses.
+  OpenAI Math and TauCeti are distributed under Apache-2.0, FixedPointTheorems
+  under MIT, and the paper and its LaTeX source under CC BY 4.0.
+alignment:
+  namespace: PalomarCGT
+  statements:
+    - source: Theorem 1.5, binary specialization in equation (2)
+      lean: PalomarCGT.binary_matrices
+      module: PalomarCGT.Solution
+      status: proved
+      note: >-
+        For two binary alphabets and N = h+1 ≥ 9 the costs at h and h+1
+        equal (h+2)^2 plus the ordinary rational multiplication rank at h.
+    - source: Theorem 1.3, two active alphabets
+      lean: PalomarCGT.two_active
+      module: PalomarCGT.Solution
+      status: proved
+      note: >-
+        Replacing s by its floor leaves the growth exponent unchanged.
+        Every jump is at an integer. Singleton axes are allowed.
+    - source: Theorem 1.4, first assertion, and Proposition 10.1
+      lean: PalomarCGT.three_binary
+      module: PalomarCGT.Solution
+      status: proved
+      note: >-
+        Exactly three active alphabets, each binary. The six intervals
+        cover [0,5), the first fractional jump is at 9/2, and every
+        interval (n,n+1/2] for integral n ≥ 4 contains a jump.
+    - source: Theorem 1.4, growth of the number of jumps
+      lean: PalomarCGT.many_jumps
+      module: PalomarCGT.Solution
+      status: proved
+      note: With at least three active alphabets the count in (n,n+1) is finite and eventually at least c√n for some c > 0.
+    - source: Theorems 11.1, 11.2 and 11.3
+      lean: PalomarCGT.three_active
+      module: PalomarCGT.Solution
+      status: proved
+      note: >-
+        For exactly three active alphabets the same F satisfies the finite
+        maximum formula, rationality, the initial plateau estimate and the
+        three jump count bounds. The upper bound on (n,n+1) is independent
+        of the fixed window used in the lower bounds.

@@ -1,6 +1,10 @@
-import CommonGeneratorThresholds.GraphInduction
-import CommonGeneratorThresholds.GraphRealize
-import CommonGeneratorThresholds.RawMarginal
+module
+
+public import CommonGeneratorThresholds.GraphInduction
+public import CommonGeneratorThresholds.GraphRealize
+public import CommonGeneratorThresholds.RawMarginal
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Packing.Occupancy
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
-import OAI.LinearAlgebra.MatrixExponent.Packing.BadBases
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Pad
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Occupancy
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
+public import OAI.LinearAlgebra.MatrixExponent.Packing.BadBases
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Pad
+
+@[expose] public section
 
 section
 /-!

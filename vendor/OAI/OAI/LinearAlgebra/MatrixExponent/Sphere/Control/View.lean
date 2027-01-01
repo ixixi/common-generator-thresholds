@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Reorder
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Depth
-import Mathlib.Data.Fin.Tuple.Basic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Reorder
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Depth
+public import Mathlib.Data.Fin.Tuple.Basic
+
+@[expose] public section
 
 /-! # A uniform fusion script -/
 

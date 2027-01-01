@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Plan
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Transform
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Plan
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Transform
+
+@[expose] public section
 
 /-!
 # Splitting posted diagrams into ordered pieces

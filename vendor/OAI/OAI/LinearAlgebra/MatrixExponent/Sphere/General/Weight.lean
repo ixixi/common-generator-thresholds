@@ -1,11 +1,16 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Ballot
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Terminal
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Exterior
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Shapes
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Price
-import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Scales
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Scenario
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Ballot
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Terminal
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Exterior
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Panel.Shapes
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Price
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Scales
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Scenario
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Access
+
+@[expose] public section
 
 /-! # Occupied-cell indices for printed profiles -/
 

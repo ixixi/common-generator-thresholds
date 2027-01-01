@@ -1,6 +1,11 @@
-import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
-import Mathlib.Algebra.Order.Monoid.Defs
-import Mathlib.Tactic.Ring
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
+public import Mathlib.Algebra.Order.Monoid.Defs
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Removing an additive catalyst from strict comparison

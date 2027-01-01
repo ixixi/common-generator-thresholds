@@ -1,13 +1,18 @@
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Data.Fintype.EquivFin
-import OAI.LinearAlgebra.MatrixExponent.Install.Weight
-import OAI.LinearAlgebra.MatrixExponent.Install.Products
-import Mathlib.Data.Fintype.Option
-import OAI.LinearAlgebra.MatrixExponent.Install.Close
-import OAI.LinearAlgebra.MatrixExponent.Control.Named
-import OAI.LinearAlgebra.MatrixExponent.Control.BucketNet
-import Mathlib.Data.Nat.Log
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Combinatorics.Pigeonhole
+public import Mathlib.Data.Fintype.EquivFin
+public import OAI.LinearAlgebra.MatrixExponent.Install.Weight
+public import OAI.LinearAlgebra.MatrixExponent.Install.Products
+public import Mathlib.Data.Fintype.Option
+public import OAI.LinearAlgebra.MatrixExponent.Install.Close
+public import OAI.LinearAlgebra.MatrixExponent.Control.Named
+public import OAI.LinearAlgebra.MatrixExponent.Control.BucketNet
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 section
 /-! # Packing whole fibres into bins of twice the average capacity -/

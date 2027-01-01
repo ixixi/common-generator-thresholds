@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Raw
-import Mathlib.LinearAlgebra.Matrix.Rank
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Raw
+public import Mathlib.LinearAlgebra.Matrix.Rank
+
+@[expose] public section
 
 /-! # Matrix flattenings of finite-party coefficient tensors -/
 

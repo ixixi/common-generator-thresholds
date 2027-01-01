@@ -1,4 +1,9 @@
-import OAI.LinearAlgebra.MatrixExponent.Install.Products
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Install.Products
+
+@[expose] public section
 
 /-!
 # Selecting a network by a fixed number of control bits

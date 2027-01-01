@@ -1,10 +1,15 @@
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Proof.Initial
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Origin
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Price
-import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Ballot
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Boundary
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Encode
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Initial
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Proof.Initial
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Origin
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Waves.Price
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.General.Ballot
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Geometry.Boundary
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Layout.Encode
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Control.Initial
+
+@[expose] public section
 
 /-! # Passing from checked integer quotas to physical diagram bounds -/
 

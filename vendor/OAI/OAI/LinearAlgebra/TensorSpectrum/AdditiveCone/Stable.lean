@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.TensorSpectrum.AdditiveCone.Integer
-import OAI.LinearAlgebra.TensorSpectrum.AdditiveCone.StableGroup
-import Mathlib.Algebra.BigOperators.Module
-import Mathlib.Algebra.Module.BigOperators
-import Mathlib.Algebra.Module.NatInt
-import Mathlib.Tactic.Abel
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.TensorSpectrum.AdditiveCone.Integer
+public import OAI.LinearAlgebra.TensorSpectrum.AdditiveCone.StableGroup
+public import Mathlib.Algebra.BigOperators.Module
+public import Mathlib.Algebra.Module.BigOperators
+public import Mathlib.Algebra.Module.NatInt
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Integer cone certificates evaluate in the actual additive group completion.
 The resulting equality supplies a catalyst; no cancellation law for the

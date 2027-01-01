@@ -1,7 +1,12 @@
 -- Modified for compilation with Lean 4.35.0. See SOURCES.tsv for upstream hashes.
-import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Algebra.BigOperators.Ring.Nat
-import Mathlib.Tactic
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Algebra.BigOperators.Ring.Nat
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Cubical simplices and boundary incidence

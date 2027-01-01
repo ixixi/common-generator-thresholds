@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat.HeaderCost
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Issue
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.TraceNet
-import OAI.LinearAlgebra.MatrixExponent.Assembly.SpanSupplies
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Beat.HeaderCost
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Issue
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Trail.TraceNet
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.SpanSupplies
+
+@[expose] public section
 
 /-! # Preparation cost with common addresses and short per-block records -/
 

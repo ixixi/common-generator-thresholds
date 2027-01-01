@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawPolySlices
-import CommonGeneratorThresholds.RawPolyBound
+module
+
+public import CommonGeneratorThresholds.RawPolySlices
+public import CommonGeneratorThresholds.RawPolyBound
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.CP

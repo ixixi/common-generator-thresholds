@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Costs
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Select
-import OAI.LinearAlgebra.MatrixExponent.Shaving.FieldStage
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Costs
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Select
+public import OAI.LinearAlgebra.MatrixExponent.Shaving.FieldStage
+
+@[expose] public section
 
 /-!
 # Installing the expansion as one network

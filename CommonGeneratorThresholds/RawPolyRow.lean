@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawPolyBound
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Rows
+module
+
+public import CommonGeneratorThresholds.RawPolyBound
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Rows
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.CP

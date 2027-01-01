@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Diagram.Pad
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
-import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Seating
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Match.Reciprocal
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Diagram.Pad
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Boundary
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Print.Seating
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Match.Reciprocal
+
+@[expose] public section
 
 /-!
 # Real and padding bits of a directed bundle

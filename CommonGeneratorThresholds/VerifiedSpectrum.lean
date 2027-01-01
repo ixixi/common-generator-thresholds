@@ -1,6 +1,10 @@
-import CommonGeneratorThresholds.ThresholdLaw
-import CommonGeneratorThresholds.RawApplication
-import CommonGeneratorThresholds.RawLaws
+module
+
+public import CommonGeneratorThresholds.ThresholdLaw
+public import CommonGeneratorThresholds.RawApplication
+public import CommonGeneratorThresholds.RawLaws
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.Verified

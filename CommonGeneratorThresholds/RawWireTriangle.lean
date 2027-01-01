@@ -1,6 +1,10 @@
-import CommonGeneratorThresholds.RawGrouping
-import CommonGeneratorThresholds.RawWire
-import CommonGeneratorThresholds.ZhouLaws
+module
+
+public import CommonGeneratorThresholds.RawGrouping
+public import CommonGeneratorThresholds.RawWire
+public import CommonGeneratorThresholds.ZhouLaws
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds

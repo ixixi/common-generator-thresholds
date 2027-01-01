@@ -1,8 +1,13 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
-import Mathlib.Order.Preorder.Finite
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import OAI.LinearAlgebra.MatrixExponent.Coloring.VectorSort
+public import Mathlib.Order.Preorder.Finite
+
+@[expose] public section
 
 section
 /-!

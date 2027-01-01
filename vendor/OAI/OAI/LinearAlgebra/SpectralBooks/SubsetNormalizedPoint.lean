@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.SubsetPriceOrdinary
-import OAI.LinearAlgebra.SpectralBooks.SpectralNormalization
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.SubsetPriceOrdinary
+public import OAI.LinearAlgebra.SpectralBooks.SpectralNormalization
+
+@[expose] public section
 
 /-!
 # The spectral point on a noncollapsed subset of sites

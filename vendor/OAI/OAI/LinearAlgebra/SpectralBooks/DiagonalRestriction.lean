@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.IncrementDegeneration
-import OAI.LinearAlgebra.SpectralBooks.SourceRestrictions
-import OAI.LinearAlgebra.SpectralBooks.ZariskiCurve
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.IncrementDegeneration
+public import OAI.LinearAlgebra.SpectralBooks.SourceRestrictions
+public import OAI.LinearAlgebra.SpectralBooks.ZariskiCurve
+
+@[expose] public section
 
 /-! # Degenerating to the product of independent diagonals
 

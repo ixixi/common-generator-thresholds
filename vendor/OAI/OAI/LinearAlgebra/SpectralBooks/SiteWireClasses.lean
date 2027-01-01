@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.SpectralBooks.MaskDiagonalPrice
-import OAI.LinearAlgebra.SpectralBooks.SiteRankFunctional
-import OAI.LinearAlgebra.SpectralBooks.WireProduct
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.MaskDiagonalPrice
+public import OAI.LinearAlgebra.SpectralBooks.SiteRankFunctional
+public import OAI.LinearAlgebra.SpectralBooks.WireProduct
+
+@[expose] public section
 
 /-! # Three-site wire classes as partial diagonals -/
 

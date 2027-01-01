@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Support
-import OAI.LinearAlgebra.MatrixExponent.Upper.Character.DotsPower
-import OAI.LinearAlgebra.MatrixExponent.Upper.Tensor.FlatteningOrder
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Support
+public import OAI.LinearAlgebra.MatrixExponent.Upper.Character.DotsPower
+public import OAI.LinearAlgebra.MatrixExponent.Upper.Tensor.FlatteningOrder
+
+@[expose] public section
 
 /-!
 # From the character estimate to rectangular algorithms

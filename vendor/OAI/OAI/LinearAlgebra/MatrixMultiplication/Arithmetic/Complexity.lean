@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixMultiplication.Model
-import OAI.LinearAlgebra.MatrixMultiplication.ComplexArithmetic.Complexity
-import Mathlib.Algebra.Order.Floor.Semiring
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixMultiplication.Model
+public import OAI.LinearAlgebra.MatrixMultiplication.ComplexArithmetic.Complexity
+public import Mathlib.Algebra.Order.Floor.Semiring
+
+@[expose] public section
 
 namespace OAI
 

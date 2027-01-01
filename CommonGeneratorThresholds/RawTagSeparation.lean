@@ -1,7 +1,11 @@
-import CommonGeneratorThresholds.RawTagBlocks
-import CommonGeneratorThresholds.RawTagCoordinates
-import CommonGeneratorThresholds.RawDigit
-import CommonGeneratorThresholds.RawGrade
+module
+
+public import CommonGeneratorThresholds.RawTagBlocks
+public import CommonGeneratorThresholds.RawTagCoordinates
+public import CommonGeneratorThresholds.RawDigit
+public import CommonGeneratorThresholds.RawGrade
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.CP

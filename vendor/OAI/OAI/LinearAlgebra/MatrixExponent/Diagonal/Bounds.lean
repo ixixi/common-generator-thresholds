@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.MatrixExponent.Tagged.Hard
-import OAI.LinearAlgebra.MatrixExponent.Shaving.Defs
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.Hard
+public import OAI.LinearAlgebra.MatrixExponent.Shaving.Defs
+
+@[expose] public section
 
 /-! # The two size estimates in the tagged-permutation argument -/
 

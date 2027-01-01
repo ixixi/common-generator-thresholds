@@ -1,12 +1,17 @@
-import Mathlib.Data.Nat.Log
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
-import OAI.LinearAlgebra.MatrixExponent.Tagged.SortBack
-import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Packets
-import Mathlib.GroupTheory.Perm.ViaEmbedding
-import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Dictionary
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.SortBack
+public import OAI.LinearAlgebra.MatrixExponent.Transcript.Route.Packets
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+public import OAI.LinearAlgebra.MatrixExponent.Assembly.Compute
+
+@[expose] public section
 
 section
 /-! # Budget for packing calls with a common table label -/

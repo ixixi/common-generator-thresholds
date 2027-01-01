@@ -1,5 +1,10 @@
-import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Raw
-import OAI.LinearAlgebra.SpectralBooks.Spectrum
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Raw
+public import OAI.LinearAlgebra.SpectralBooks.Spectrum
+
+@[expose] public section
 
 /-!
 # Finite-party diagonal bounds and simultaneous extension constraints

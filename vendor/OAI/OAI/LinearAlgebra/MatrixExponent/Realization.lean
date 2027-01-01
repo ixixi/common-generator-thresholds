@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Obstruction
-import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Hard
-import OAI.LinearAlgebra.MatrixExponent.Rounds.Install
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Obstruction
+public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Hard
+public import OAI.LinearAlgebra.MatrixExponent.Rounds.Install
+
+@[expose] public section
 
 /-!
 # Reduction to the compression installation

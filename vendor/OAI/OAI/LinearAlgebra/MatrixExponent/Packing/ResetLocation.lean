@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.Packing.BadBases
-import OAI.LinearAlgebra.MatrixExponent.Packing.Reservations
-import OAI.LinearAlgebra.MatrixExponent.Packing.Delivery
-import OAI.LinearAlgebra.MatrixExponent.Packing.Suffix
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Packing.BadBases
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Reservations
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Delivery
+public import OAI.LinearAlgebra.MatrixExponent.Packing.Suffix
+
+@[expose] public section
 
 /-!
 # Selecting bases and a common mixer

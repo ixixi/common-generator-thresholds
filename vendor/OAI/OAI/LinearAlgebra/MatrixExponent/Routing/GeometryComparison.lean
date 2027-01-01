@@ -1,9 +1,14 @@
-import OAI.LinearAlgebra.MatrixExponent.Routing.Round
-import OAI.LinearAlgebra.MatrixExponent.Routing.GeometrySector
-import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.ScaleSlope
-import OAI.LinearAlgebra.MatrixExponent.Sphere.Crossing.Form
-import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryJets
-import OAI.LinearAlgebra.MatrixExponent.Sphere.FusedTerms
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Round
+public import OAI.LinearAlgebra.MatrixExponent.Routing.GeometrySector
+public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.ScaleSlope
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.Crossing.Form
+public import OAI.LinearAlgebra.MatrixExponent.Routing.GeometryJets
+public import OAI.LinearAlgebra.MatrixExponent.Sphere.FusedTerms
+
+@[expose] public section
 
 /-!
 # A fixed schedule of local interventions

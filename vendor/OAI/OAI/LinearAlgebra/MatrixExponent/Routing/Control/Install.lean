@@ -1,8 +1,13 @@
-import OAI.LinearAlgebra.MatrixExponent.Routing.Control.Rig
-import OAI.LinearAlgebra.MatrixExponent.Protocol.Focus
-import OAI.LinearAlgebra.MatrixExponent.Transport.Table
-import OAI.LinearAlgebra.MatrixExponent.Protocol.Wired
-import OAI.LinearAlgebra.MatrixExponent.Routing.Packets
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Control.Rig
+public import OAI.LinearAlgebra.MatrixExponent.Protocol.Focus
+public import OAI.LinearAlgebra.MatrixExponent.Transport.Table
+public import OAI.LinearAlgebra.MatrixExponent.Protocol.Wired
+public import OAI.LinearAlgebra.MatrixExponent.Routing.Packets
+
+@[expose] public section
 
 /-!
 # Local profiles of a branch

@@ -1,9 +1,14 @@
-import Mathlib.Topology.Instances.NNReal.Lemmas
-import Mathlib.Topology.Order.Compact
-import OAI.LinearAlgebra.TensorSpectrum.Additive.Catalyst
-import OAI.LinearAlgebra.TensorSpectrum.AdditiveCone.Encoding
-import OAI.LinearAlgebra.TensorSpectrum.Multiplicative.Character
-import Mathlib.RingTheory.Congruence.Defs
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import Mathlib.Topology.Instances.NNReal.Lemmas
+public import Mathlib.Topology.Order.Compact
+public import OAI.LinearAlgebra.TensorSpectrum.Additive.Catalyst
+public import OAI.LinearAlgebra.TensorSpectrum.AdditiveCone.Encoding
+public import OAI.LinearAlgebra.TensorSpectrum.Multiplicative.Character
+public import Mathlib.RingTheory.Congruence.Defs
+
+@[expose] public section
 
 section
 /-! # Pointwise compactness of the spectrum -/

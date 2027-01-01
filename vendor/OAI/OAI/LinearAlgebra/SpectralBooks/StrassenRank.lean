@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.SpectralBooks.GroundFieldComparison
-import OAI.LinearAlgebra.SpectralBooks.CutSpectrum
-import OAI.LinearAlgebra.SpectralBooks.PowerThreshold
-import OAI.LinearAlgebra.SpectralBooks.RankLimit
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.SpectralBooks.GroundFieldComparison
+public import OAI.LinearAlgebra.SpectralBooks.CutSpectrum
+public import OAI.LinearAlgebra.SpectralBooks.PowerThreshold
+public import OAI.LinearAlgebra.SpectralBooks.RankLimit
+
+@[expose] public section
 
 namespace OAI
 /-!

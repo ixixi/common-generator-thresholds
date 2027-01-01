@@ -1,7 +1,12 @@
-import OAI.LinearAlgebra.MatrixExponent.CircuitCost
-import OAI.LinearAlgebra.MatrixExponent.Bilinearize
-import OAI.LinearAlgebra.MatrixExponent.Rectangle.Sparse.Law
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.CircuitCost
+public import OAI.LinearAlgebra.MatrixExponent.Bilinearize
+public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Sparse.Law
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-! # Universal arithmetic bounds and the coordinate planes -/
 

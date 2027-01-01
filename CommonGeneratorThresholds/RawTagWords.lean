@@ -1,5 +1,9 @@
-import CommonGeneratorThresholds.RawPolyDefs
-import OAI.LinearAlgebra.TensorSpectrum.TagOptimized
+module
+
+public import CommonGeneratorThresholds.RawPolyDefs
+public import OAI.LinearAlgebra.TensorSpectrum.TagOptimized
+
+@[expose] public section
 
 noncomputable section
 namespace CommonGeneratorThresholds.CP

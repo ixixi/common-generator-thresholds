@@ -1,6 +1,11 @@
-import OAI.LinearAlgebra.MatrixExponent.Install.Products
-import OAI.LinearAlgebra.MatrixExponent.Tagged.SortBack
-import Mathlib.Data.List.OfFn
+-- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
+module
+
+public import OAI.LinearAlgebra.MatrixExponent.Install.Products
+public import OAI.LinearAlgebra.MatrixExponent.Tagged.SortBack
+public import Mathlib.Data.List.OfFn
+
+@[expose] public section
 
 section
 /-!
