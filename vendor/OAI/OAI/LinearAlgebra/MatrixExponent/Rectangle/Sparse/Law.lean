@@ -1,3 +1,4 @@
+-- Modified for CGT on 2027-01-01. Retain private helpers used by public declarations.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
@@ -13,6 +14,9 @@ public import OAI.LinearAlgebra.TensorSpectrum.TagWords
 public import Mathlib.Algebra.BigOperators.Field
 public import OAI.LinearAlgebra.TensorSpectrum.TagEntropy
 public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Mask
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 

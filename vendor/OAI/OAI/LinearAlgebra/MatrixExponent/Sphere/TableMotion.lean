@@ -1,9 +1,13 @@
+-- Modified for CGT on 2027-01-01. Adjust visibility and specify three multiplicity functions.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
 public import OAI.LinearAlgebra.MatrixExponent.Sphere.Block
 public import OAI.LinearAlgebra.MatrixExponent.Sphere.Private.Preparation
 public import OAI.LinearAlgebra.MatrixExponent.Sphere.Coupled
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 
@@ -373,7 +377,7 @@ theorem coeff_at_seam (p l : ℕ) [ExpChar F p] (z : F) (ha : z ^ (p ^ l) ∈ A)
   have h := coupled_coeff p l z (numerator A xs) (numerator B ys) q (denominatorPoly B ys)
     (weight xs / 2) 0 hq hB j
   have hA : (X - Polynomial.C (z ^ (p ^ l))) ^ (weight xs / 2) * q = denominatorPoly A xs :=
-    (poles_split _ ha).symm
+    (poles_split (fun _ => weight xs / 2) ha).symm
   simpa only [hA, pow_zero, one_mul, pairedCoeff, sphereCoeff] using h
 
 theorem recover_sphere (V : Finset F) (hV : Disjoint V B) (d : ℕ)
@@ -616,8 +620,8 @@ theorem insertion_step (z : F) (hA : z ^ (p ^ l) ∈ A) (hB : z ∈ B)
   have h₁ : q₁.eval (z ^ (p ^ l)) ≠ 0 := poles_eval _ (notMem_erase _ _)
   have h₂ : q₂.eval z ≠ 0 := poles_eval _ (notMem_erase _ _)
   have h := coupled_coeff p l z (numerator A u) (numerator B v) q₁ q₂ d e h₁ h₂ j
-  have ha : (X - C (z ^ (p ^ l))) ^ d * q₁ = denominatorPoly A u := (poles_split _ hA).symm
-  have hb : (X - C z) ^ e * q₂ = denominatorPoly B v := (poles_split _ hB).symm
+  have ha : (X - C (z ^ (p ^ l))) ^ d * q₁ = denominatorPoly A u := (poles_split (fun _ => d) hA).symm
+  have hb : (X - C z) ^ e * q₂ = denominatorPoly B v := (poles_split (fun _ => e) hB).symm
   dsimp only at h
   rw [ha, hb] at h
   unfold pairedCoeff

@@ -1,6 +1,7 @@
 module
 
 public import CommonGeneratorThresholds.RawPolyDefs
+public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Analysis.SpecificLimits.Basic
 
 @[expose] public section

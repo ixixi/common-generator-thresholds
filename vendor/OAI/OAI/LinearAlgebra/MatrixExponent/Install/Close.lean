@@ -1,3 +1,4 @@
+-- Modified for CGT on 2027-01-01. Retain private helpers used by public declarations.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
@@ -12,6 +13,9 @@ public import OAI.LinearAlgebra.MatrixExponent.Radix.Protocol
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import OAI.LinearAlgebra.MatrixExponent.Control.Address
 public import Mathlib.Logic.Equiv.Fin.Basic
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 

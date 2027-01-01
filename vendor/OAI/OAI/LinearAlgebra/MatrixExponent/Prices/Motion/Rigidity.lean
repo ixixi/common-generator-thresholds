@@ -1,3 +1,4 @@
+-- Modified for CGT on 2027-01-01. Retain private helpers used by public declarations.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
@@ -7,6 +8,9 @@ public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.TreePrice
 public import OAI.LinearAlgebra.MatrixExponent.Prices.Chord
 public import Mathlib.Order.Filter.Cocardinal
 public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.Zoom
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 

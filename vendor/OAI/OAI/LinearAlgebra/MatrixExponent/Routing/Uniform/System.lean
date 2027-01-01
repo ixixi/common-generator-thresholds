@@ -1,3 +1,4 @@
+-- Modified for CGT on 2027-01-01. Retain private helpers used by public declarations.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
@@ -17,6 +18,9 @@ public import Mathlib.Data.Fintype.Perm
 public import OAI.LinearAlgebra.MatrixExponent.Routing.Partitions
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Logic.Equiv.Fintype
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 

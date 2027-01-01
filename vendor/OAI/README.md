@@ -8,6 +8,8 @@ The separate FixedPointTheorems dependency is from [Harfe's repository](https://
 
 For the Palomar comparison, all 656 included files have been ported to the Lean module system. Each carries a notice. The port adds module headers, public imports and exposed public sections. Two files also import private declarations from three modules for the existing `open private` commands.
 
+Files with private helpers use Lean's local `backward.privateInPublic` option so public declarations can refer to the original private names. The corresponding visibility warnings are disabled in those files. Modules using `Finset.sum_div` import `Mathlib.Algebra.BigOperators.Field` directly. In [TableMotion](OAI/LinearAlgebra/MatrixExponent/Sphere/TableMotion.lean), three applications of `poles_split` give the constant multiplicity function explicitly. These adjustments preserve the mathematical statements.
+
 The following nine files also contain the earlier Lean 4.35 compatibility changes in [the paper revision](https://github.com/ixixi/common-generator-thresholds/tree/c1be71cdf32ba4a67ef93e515c6dddb7a4ebfb3a/vendor/OAI).
 
 - `OAI/LinearAlgebra/MatrixExponent/Assembly/FreezeInput/Retain.lean`

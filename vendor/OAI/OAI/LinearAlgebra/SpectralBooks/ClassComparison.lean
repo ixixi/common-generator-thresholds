@@ -1,9 +1,13 @@
+-- Modified for CGT on 2027-01-01. Retain private helpers used by public declarations.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
 public import OAI.LinearAlgebra.SpectralBooks.SiteTensor.Nonzero
 public import OAI.LinearAlgebra.SpectralBooks.PriceSelection
 public import OAI.LinearAlgebra.SpectralBooks.ComparisonExpansion
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 

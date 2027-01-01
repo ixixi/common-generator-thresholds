@@ -1,3 +1,4 @@
+-- Modified for CGT on 2027-01-01. Retain private helpers used by public declarations.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
@@ -11,6 +12,9 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Basic.Real.Basic
 public import OAI.LinearAlgebra.MatrixExponent.Spectral.Rank
 public import OAI.LinearAlgebra.MatrixExponent.Spectral.Wire
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 

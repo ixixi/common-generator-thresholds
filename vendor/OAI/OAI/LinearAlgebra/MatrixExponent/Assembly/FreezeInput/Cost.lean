@@ -1,3 +1,4 @@
+-- Modified for CGT on 2027-01-01. Retain private helpers used by public declarations.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
@@ -5,6 +6,9 @@ public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Pass
 public import OAI.LinearAlgebra.MatrixExponent.Assembly.FreezeInput.Retain
 public import OAI.LinearAlgebra.MatrixExponent.Rounds.Contraction.Shipment
 public import OAI.LinearAlgebra.MatrixExponent.Processor.Labels
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 

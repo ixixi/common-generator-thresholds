@@ -1,3 +1,4 @@
+-- Modified for CGT on 2027-01-01. Retain private helpers used by public declarations.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
@@ -14,6 +15,9 @@ public import Mathlib.Algebra.Order.Monoid.Prod
 public import OAI.LinearAlgebra.MatrixExponent.Sphere.Block
 public import OAI.LinearAlgebra.MatrixExponent.Spectral.Placements
 public import OAI.LinearAlgebra.MatrixExponent.Spectral.Span
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 

@@ -1,3 +1,4 @@
+-- Modified for CGT on 2027-01-01. Adjust visibility and import finite sums over fields.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
@@ -5,7 +6,11 @@ public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Multi.Count
 public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Pairing
 public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Border.Price
 public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Profile.Root
+public import Mathlib.Algebra.BigOperators.Field
 public import OAI.LinearAlgebra.TensorSpectrum.TagGrowth
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 

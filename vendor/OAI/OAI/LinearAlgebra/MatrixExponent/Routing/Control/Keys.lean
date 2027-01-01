@@ -1,3 +1,4 @@
+-- Modified for CGT on 2027-01-01. Retain private helpers used by public declarations.
 -- Modified for CGT on 2026-12-30. The arguments to ULift.ext are implicit in Lean 4.35.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
@@ -10,6 +11,9 @@ public import OAI.LinearAlgebra.MatrixExponent.Routing.Packets
 public import OAI.LinearAlgebra.MatrixExponent.Protocol.Frame
 public import OAI.LinearAlgebra.MatrixExponent.Routing.Parameters
 public import OAI.LinearAlgebra.MatrixExponent.Protocol.Alignment
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 

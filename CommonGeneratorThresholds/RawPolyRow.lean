@@ -3,6 +3,9 @@ module
 public import CommonGeneratorThresholds.RawPolyBound
 public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Rows
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 @[expose] public section
 
 noncomputable section

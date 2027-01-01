@@ -4,6 +4,9 @@ public import CommonGeneratorThresholds.RawPolyDefs
 public import Mathlib.LinearAlgebra.Vandermonde
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 @[expose] public section
 
 noncomputable section

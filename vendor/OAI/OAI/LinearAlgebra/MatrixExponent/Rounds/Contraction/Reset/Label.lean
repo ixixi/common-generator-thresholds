@@ -1,3 +1,4 @@
+-- Modified for CGT on 2027-01-01. Retain private helpers used by public declarations.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
@@ -12,6 +13,9 @@ public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Child.Follow
 public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Attachment.WriteNet
 public import OAI.LinearAlgebra.MatrixExponent.Assembly.Reset.Ports.Correspondence
 public import OAI.LinearAlgebra.MatrixExponent.Assembly.History.FaceNames
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 

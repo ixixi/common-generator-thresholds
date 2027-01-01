@@ -1,3 +1,4 @@
+-- Modified for CGT on 2027-01-01. Adjust visibility and import finite sums over fields.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
@@ -12,7 +13,11 @@ public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.Rigidity
 public import OAI.LinearAlgebra.MatrixExponent.Prices.Motion.Tripod
 public import OAI.LinearAlgebra.MatrixExponent.Rectangle.Dual
 public import Mathlib.RingTheory.Algebraic.Cardinality
+public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 

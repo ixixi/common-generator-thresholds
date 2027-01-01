@@ -1,3 +1,4 @@
+-- Modified for CGT on 2027-01-01. Import finite sums over fields.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
@@ -5,6 +6,7 @@ public import OAI.LinearAlgebra.MatrixMultiplication.AuxiliarySeparation.Convex.
 public import OAI.LinearAlgebra.MatrixMultiplication.AuxiliarySeparation.Convex.RationalDenominators
 public import Mathlib.Analysis.Convex.Caratheodory
 public import Mathlib.Geometry.Convex.Cone.Pointed
+public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Tactic
 
 @[expose] public section

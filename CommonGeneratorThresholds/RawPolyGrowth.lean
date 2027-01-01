@@ -3,6 +3,9 @@ module
 public import CommonGeneratorThresholds.RawPolyRow
 public import CommonGeneratorThresholds.RawCopositiveSum
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 @[expose] public section
 
 noncomputable section

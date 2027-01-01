@@ -2,6 +2,9 @@ module
 
 public import CommonGeneratorThresholds.RawPolyDefs
 
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 @[expose] public section
 
 noncomputable section

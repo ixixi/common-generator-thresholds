@@ -1,3 +1,4 @@
+-- Modified for CGT on 2027-01-01. Retain private helpers used by public declarations.
 -- Modified for CGT on 2026-12-30 to use the Lean 4.35 module system.
 module
 
@@ -11,6 +12,9 @@ public import OAI.LinearAlgebra.MatrixExponent.Assembly.Template.Presents
 public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Phase.ResetRate
 public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Sweep
 public import OAI.LinearAlgebra.MatrixExponent.BatchDescent.Restore.Elect
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 @[expose] public section
 
